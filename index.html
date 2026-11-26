@@ -261,6 +261,17 @@ rect.sel{fill:#FFFFFF12;}
 .mo-hrv .band{position:absolute;left:0;right:0;background:#22C55E1F;border-top:1px dashed #22C55E55;border-bottom:1px dashed #22C55E55;}
 .mo-hrv .low{position:absolute;left:0;right:0;border-top:1px dashed var(--z5);}
 .mo-hrv .pt{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;}
+.mo-fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;margin-top:6px;}
+.mo-fg div{text-align:center;}
+.mo-fg svg{width:62px;height:62px;display:block;margin:0 auto;}
+.mo-fg span{display:block;font-size:9px;color:var(--sub);margin-top:2px;line-height:1.25;}
+.mo-sd{display:flex;align-items:center;gap:14px;}
+.mo-sd svg{width:118px;height:118px;flex:none;}
+.mo-sd ul{list-style:none;margin:0;padding:0;font-size:11px;flex:1;}
+.mo-sd li{display:flex;align-items:center;gap:6px;padding:3px 0;}
+.mo-sd li i{width:9px;height:9px;border-radius:50%;flex:none;}
+.mo-sd li b{margin-left:auto;font-weight:700;}
+.mo-sd li em{font-style:normal;color:var(--sub);font-size:9px;width:30px;text-align:right;}
 </style>
 </head>
 
@@ -1246,7 +1257,7 @@ function morningHTML() {
 <div class="mo-ring">${moRing(Q.score, moCol(Q.score, [25, 50, 75]))}<div class="k">Prontidão</div><div class="q" style="color:${moCol(Q.score, [25, 50, 75])}">${moTr(Q.level)}</div></div></div>`;
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
-  if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div class="mo-f"><span>${n}</span><span class="t"><i style="width:${F[k]}%;background:${moCol(F[k], [20, 40, 70])}"></i></span><b>${F[k]}%</b></div>`).join("")}
+  if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
 <div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR</small><b>${M.acwr == null ? "—" : Number(M.acwr).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${M.acute ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
   /* sono */
   const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
