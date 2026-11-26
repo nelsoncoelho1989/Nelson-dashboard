@@ -233,6 +233,34 @@ rect.sel{fill:#FFFFFF12;}
 .mr .mb{padding:0 14px 12px;font-size:11.5px;line-height:1.55;}
 .mr .mb p{margin:0 0 7px;}
 .mr .mb p:last-child{margin:0;}
+.mo-v{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.mo-v .big{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1;}
+.mo-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+.mo-pills span{font-size:9px;font-weight:700;border-radius:5px;padding:3px 7px;border:1px solid;letter-spacing:.5px;}
+.mo-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.mo-ring{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 4px 9px;text-align:center;}
+.mo-ring svg{width:78%;max-width:96px;display:block;margin:0 auto;}
+.mo-ring .k{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-top:3px;}
+.mo-ring .q{font-size:10px;font-weight:700;margin-top:1px;}
+.mo-f{display:grid;grid-template-columns:96px 1fr 30px;gap:6px;align-items:center;font-size:10px;margin-top:6px;}
+.mo-f .t{height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
+.mo-f .t i{display:block;height:100%;border-radius:4px;}
+.mo-f b{text-align:right;font-size:10px;}
+.mo-stg{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:8px;}
+.mo-stg i{display:block;height:100%;}
+.mo-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:9px;color:var(--sub);margin-top:6px;}
+.mo-lg i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:middle;}
+.mo-n{display:flex;align-items:flex-end;gap:5px;height:70px;margin-top:10px;}
+.mo-n div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:8px;color:var(--sub);}
+.mo-n div i{display:block;width:100%;border-radius:3px 3px 0 0;margin-top:2px;}
+.mo-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;}
+.mo-kv small{display:block;font-size:8px;color:var(--sub);letter-spacing:1px;text-transform:uppercase;}
+.mo-kv b{font-size:17px;font-weight:800;}
+.mo-kv em{font-style:normal;font-size:9px;color:var(--sub);margin-left:2px;}
+.mo-hrv{position:relative;height:56px;margin-top:10px;}
+.mo-hrv .band{position:absolute;left:0;right:0;background:#22C55E1F;border-top:1px dashed #22C55E55;border-bottom:1px dashed #22C55E55;}
+.mo-hrv .low{position:absolute;left:0;right:0;border-top:1px dashed var(--z5);}
+.mo-hrv .pt{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;}
 </style>
 </head>
 
@@ -266,7 +294,7 @@ rect.sel{fill:#FFFFFF12;}
 <button data-tab="analise"><span class="ic">◭</span>Análise</button>
 <button data-tab="provas"><span class="ic">⚑</span>Provas</button>
 <button data-tab="progresso"><span class="ic">↗</span>Progresso</button>
-<button data-tab="saude"><span class="ic">✚</span>Saúde</button>
+<button data-tab="saude"><span class="ic">☀</span>Manhã</button>
 </div></div>
 
 <div id="__notes" style="display:none"><div class="note" style="margin:0;border-radius:0 0 12px 12px"><b>Semana 42 — RECUPERAÇÃO PÓS-MEIA</b>. Seg 12 descanso total. Ter 13 EASY40 em Sintra: 7,69km em 40:12 (5:14/km), FC média 140/máx 159, saiu progressivo (últimos ~2,6km em Z3, Garmin TEMPO, carga 131) apesar de percebido 3/10. Qua 14 EASY STR em Sintra: 8,93km em 51:01, FC 127-136 (máx 145 no corpo do treino), teto de 147 cumprido, 6 strides progressivos até ~3:01/km, eficiência igual à de terça (~0,0225 vs 0,0228 m/s/bpm). Fadiga real baixa e só autónoma: HRV 44 (2.ª noite abaixo de 45 em 3) e RHR 50 (a subir 48→49→50) = resíduo da meia, sem sinal muscular; ACWR 0,9, TSB +54. Qui 15 EASY STR sem strides (adormeceu): 8,59km em 45:00, progressivo 5:25 → 4:58/km com FC 132 → 153, ~2km acima do teto de 147 (2 dos 3 fáceis desde a meia acabaram em Z3), HRV 48 e RHR 49 já dentro do critério de domingo, Sex 16 EASY40 que virou 10,01km a 4:55/km (49:16), FC 148→161 e máx 168, ~5km acima do teto de 147, 2 dias antes da prova (recovery_time 26,4h, carga aguda 834→1035; HRV 49, RHR 48 de manhã), Sáb 17 REC35-DRILL feito (6,56km em 35:04, FC média 142 vs ≤135 combinado, sem prejuízo: RHR 44 e HRV 52 na manhã da prova), Dom 18 SFRAA City Run: 40:06 no Garmin (10,10km, 3:58/km, FC média 169/máx 179), sub-40 falhado por ~6 s, com a menor diferença entre metades vs Brandoa e Tejo (19:44 + 3:59/km); 31.º geral e 6.º M35 (tempo oficial inflado pelo registo do código de barras; referência Garmin); distância real por confirmar. Custo: readiness 13, recovery_time 74h, carga aguda 841→1300, ACWR 1,1. Ter 20 por decidir na terça de manhã pela regra combinada (manter 3×2 km só com Torneio ≤RPE 8 ou ≤5 km, HRV ≥47, FC repouso ≤ +2, dor ≤2/10 e sono ≥6h30; um âmbar = 2×2 km; dois âmbares = EASY40 + strides), Qui 22 SHARP-4x1, Dom 25 Volkswagen Run. A S41 fechou em 77,6km (pacer 21 + meia 21,25).</div><div class="note">Semana 40 fechou em <b>60,95km</b> de 66km alvo (92%). Semana 41 fechou em <b>77,6km</b> (100,8% do alvo de 77km) com o pacer de 21km no sábado e a meia de 21,25km (GPS) no domingo: a semana mais pesada desde a S35 em volume total, apesar de ser taper de intensidade. A meia e o pacer contam como estímulo forte; a S42 entra em recuperação (alvo ~45-50km, 53,74km feitos até dom 18, incluindo aquecimento da prova). S43: Seg 19 descanso (EASY45 não feito), Ter 20 3×2 km feito (12,13 km com aquecimento e arrefecimento). Qua 21 EASY STR feito (8,40 km em 51:03, FC média 124, 6 strides). Qui 22 SHARP-4x1-RUA feito (7,33 km em 40:04, 4 reps a 3:51 / 3:40 / 3:46 / 3:28). Sex 23 EASY40 feito (7,51 km em 44:14, FC média 130, teto 147 respeitado). Sáb 24 SHAKEOUT feito (5,45 km em 30:01, FC média 136, 4 strides; teto de 140 ultrapassado nos últimos 2 km).</div></div>
@@ -834,13 +862,13 @@ function renderHoje() {
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
     acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Faixa verde 0,8–1,3; acima de 1,3 = sinal; abaixo de 0,8 só conta se durar 10 dias fora de taper.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
-  let html = mrHTML() + `<div class="gz-grid">
+  let html = `<div class="gz-grid">
 ${gauge("hrv", "HRV", hv, hv ?? "—", 30, 70, hC, hS, bal, low)}
 ${gauge("rhr", "FC repouso", rv, rv ?? "—", 40, 60, rC, rS, null, rLim)}
 ${gauge("acwr", "ACWR", av, av == null ? "—" : av.toFixed(2).replace(".", ","), .5, 1.6, aC, aS, [.8, 1.3], 1.3)}
 ${gauge("sono", "Sono", sl, sl == null ? "—" : hmS(sl), 4, 9, sC, sS, null, 5.5)}
 </div>
-<div class="gz-ctx">Contexto Garmin (não decide): prontidão ${D.readiness ?? "—"}${D.bodyBattery ? " · body battery " + D.bodyBattery : ""}${D.recoveryH ? " · recuperação " + D.recoveryH + " h" : ""}</div>${sdChip()}
+<div class="gz-ctx">Contexto Garmin (não decide): prontidão ${D.readiness ?? "—"}${D.bodyBattery ? " · body battery " + D.bodyBattery : ""}${D.recoveryH ? " · recuperação " + D.recoveryH + " h" : ""}</div>${mChip()}
 <div class="verdict" style="border-color:${v.col}55"><div class="vk">Prontidão para a próxima sessão</div>
 <div class="vv" style="color:${v.col}">${v.txt}</div><div class="vr">${v.reason}</div>${v.cav ? `<div class="vr" style="color:var(--gold);margin-top:6px">⚠ ${v.cav}</div>` : ""}</div>
 <div class="gz-info" id="gz-info" style="display:none"></div>`;
@@ -1174,6 +1202,74 @@ function mrHTML() {
 <span class="mt">${esc(M.time || "")}</span></summary><div class="mb">${M.text.map(l => `<p>${esc(l)}</p>`).join("")}</div></details>`;
 }
 
+/* ===== MANHÃ · relatório da manhã em gráficos · dados: D.morning (check matinal 6h50) + D.illness ===== */
+const MO_TR = {MODERATE: "Moderada", HIGH: "Alta", LOW: "Baixa", POOR: "Fraca", PRIME: "Ótima", GOOD: "Bom", FAIR: "Razoável", EXCELLENT: "Excelente", BALANCED: "Equilibrada", UNBALANCED: "Desequilibrada"};
+const moTr = x => x == null ? "" : (MO_TR[x] || x);
+const moCol = (v, cuts) => v == null ? "var(--sub)" : v >= cuts[2] ? "var(--z1)" : v >= cuts[1] ? "var(--z3)" : v >= cuts[0] ? "var(--z4)" : "var(--z5)";
+const moHM = h => h == null ? "—" : Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
+const moMin = m => m == null ? "—" : (m >= 60 ? Math.floor(m / 60) + "h" + String(m % 60).padStart(2, "0") : m + " min");
+function moRing(v, col, sub) {
+  const r = 40, c = 2 * Math.PI * r, f = v == null ? 0 : Math.max(0, Math.min(1, v / 100));
+  return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--border)" stroke-width="9"/>
+<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>
+<text x="50" y="${sub ? 54 : 58}" text-anchor="middle" font-size="26" font-weight="900" fill="var(--text)">${v ?? "—"}</text>${sub ? `<text x="50" y="70" text-anchor="middle" font-size="9" fill="var(--sub)">${sub}</text>` : ""}</svg>`;
+}
+function mChip() {
+  const M = D.morning, I = D.illness, t = todayISO(), bits = [];
+  if (M && M.asOf === t) {
+    if (M.sleep && M.sleep.score != null) bits.push("sono " + M.sleep.score);
+    if (M.bb && M.bb.wake != null) bits.push("body battery " + M.bb.wake);
+    if (M.ready && M.ready.score != null) bits.push("prontidão " + M.ready.score);
+  }
+  if (I && I.score != null && I.asOf === t) bits.push("doença " + Math.round(I.score));
+  if (!bits.length) return "";
+  return `<div class="gz-ctx sd-go" data-go="saude">☀ Manhã: <b style="color:var(--text)">${bits.join(" · ")}</b> ›</div>`;
+}
+function morningHTML() {
+  const M = D.morning, t = todayISO();
+  if (!M || (!M.sleep && !M.ready)) return `<div class="card small">Sem relatório da manhã. Escreve-o o check matinal das 6h50 (chave D.morning).</div>`;
+  const old = M.asOf !== t, d = M.asOf ? M.asOf.slice(8) + "/" + M.asOf.slice(5, 7) : "";
+  const vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--sub)";
+  const S = M.sleep || {}, B = M.bb || {}, H = M.hrv || {}, R = M.rhr || {}, Q = M.ready || {};
+  let h = old ? `<div class="alert">⚠ Relatório de ${d}: o check matinal de hoje ainda não correu ou falhou.</div>` : "";
+  /* veredicto + 4 gatilhos */
+  const rLim = R.med28 != null ? R.med28 + 5 : null;
+  const pill = (ok, txt) => ok == null ? `<span style="color:var(--sub);border-color:var(--border)">${txt} · sem dado</span>` : `<span style="color:${ok ? "var(--z1)" : "var(--z5)"};border-color:${ok ? "#22C55E55" : "#EF444455"}">${ok ? "✓" : "●"} ${txt}</span>`;
+  h += `<div class="card"><div class="mo-v"><div><div class="small" style="letter-spacing:2px">RELATÓRIO DA MANHÃ${M.time ? " · " + M.time : ""}</div>
+<div class="big" style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</div></div>
+<div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${old ? "var(--sub)" : vc}">${M.signals ?? "—"}</div><div class="small">sina${M.signals === 1 ? "l" : "is"}</div></div></div>
+<div class="mo-pills">${pill(H.night == null || H.low == null ? null : H.night >= H.low, "HRV")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${pill(M.acwr == null ? null : M.acwr <= 1.3, "ACWR")}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
+  /* 3 anéis */
+  h += `<div class="mo-rings">
+<div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
+<div class="mo-ring">${moRing(B.wake, moCol(B.wake, [25, 50, 75]), B.charged != null ? "+" + B.charged + " a dormir" : "")}<div class="k">Body battery</div><div class="q" style="color:${moCol(B.wake, [25, 50, 75])}">ao acordar</div></div>
+<div class="mo-ring">${moRing(Q.score, moCol(Q.score, [25, 50, 75]))}<div class="k">Prontidão</div><div class="q" style="color:${moCol(Q.score, [25, 50, 75])}">${moTr(Q.level)}</div></div></div>`;
+  /* prontidão: fatores */
+  const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
+  if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div class="mo-f"><span>${n}</span><span class="t"><i style="width:${F[k]}%;background:${moCol(F[k], [20, 40, 70])}"></i></span><b>${F[k]}%</b></div>`).join("")}
+<div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR</small><b>${M.acwr == null ? "—" : Number(M.acwr).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${M.acute ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
+  /* sono */
+  const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
+  h += `<div class="st"><div class="bar" style="background:${moCol(S.score, [40, 60, 80])}"></div><span class="label">Sono · ${moHM(S.h)}${S.start ? " · " + S.start + "–" + S.end : ""}</span></div><div class="card">`;
+  if (tot) h += `<div class="mo-stg">${st.map(([k, , c]) => `<i style="width:${(S[k] || 0) / tot * 100}%;background:${c}"></i>`).join("")}</div><div class="mo-lg">${st.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${moMin(S[k])}</span>`).join("")}</div>`;
+  h += `<div class="mo-kv"><div><small>Stress a dormir</small><b>${S.stress ?? "—"}</b></div><div><small>Agitação</small><b>${S.restless ?? "—"}</b><em>vezes</em></div><div><small>SpO2</small><b>${S.spo2 ?? "—"}</b><em>%</em></div></div>`;
+  const N = (M.nights || []).slice(-7);
+  if (N.length) h += `<div class="small" style="margin-top:12px">PONTUAÇÃO DO SONO · ÚLTIMAS ${N.length} NOITES</div><div class="mo-n">${N.map(n => `<div>${n.score ?? ""}<i style="height:${Math.max(4, (n.score || 0) * .55)}px;background:${moCol(n.score, [40, 60, 80])}"></i>${WDN[new Date(n.d + "T00:00:00").getDay()]}</div>`).join("")}</div>`;
+  h += `</div>`;
+  /* HRV + FC repouso */
+  const hv = N.map(n => n.hrv).filter(x => x != null), lo = Math.min(H.low ?? 99, ...(hv.length ? hv : [99]), (H.bal || [99])[0]) - 4, hi = Math.max((H.bal || [0])[1], ...(hv.length ? hv : [0])) + 4, y = v => (1 - (v - lo) / (hi - lo)) * 100;
+  h += `<div class="st"><div class="bar" style="background:var(--teal)"></div><span class="label">HRV e FC de repouso</span></div><div class="card">
+<div class="mo-kv" style="margin-top:0"><div><small>HRV da noite</small><b>${H.night ?? "—"}</b><em>ms</em></div><div><small>Média 7 noites</small><b>${H.avg7 ?? "—"}</b><em>ms</em></div><div><small>Estado</small><b style="font-size:12px">${moTr(H.status) || "—"}</b></div></div>`;
+  if (hv.length && H.bal) h += `<div class="mo-hrv"><div class="band" style="top:${y(H.bal[1])}%;bottom:${100 - y(H.bal[0])}%"></div>${H.low != null ? `<div class="low" style="top:${y(H.low)}%"></div>` : ""}${N.map((n, i) => n.hrv == null ? "" : `<span class="pt" style="left:${(i + .5) / N.length * 100}%;top:${y(n.hrv)}%;background:${H.low != null && n.hrv < H.low ? "var(--z5)" : n.hrv < H.bal[0] ? "var(--z3)" : "var(--z1)"}"></span>`).join("")}</div>
+<div class="small">Faixa verde = equilibrado ${H.bal[0]}–${H.bal[1]} ms · tracejado vermelho = limite low ${H.low ?? "—"} ms</div>`;
+  h += `<div class="mo-kv"><div><small>FC repouso</small><b>${R.v ?? "—"}</b><em>bpm</em></div><div><small>Média 7 dias</small><b>${R.avg7 ?? "—"}</b><em>bpm</em></div><div><small>Limiar de sinal</small><b>${rLim == null ? "—" : String(rLim).replace(".", ",")}</b><em>bpm</em></div></div></div>`;
+  /* treino de hoje */
+  const cur = typeof PLAN !== "undefined" ? PLAN.find(x => x.iso === M.asOf) : null;
+  if (cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
+  if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${String(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("")}</div></details>`;
+  return h;
+}
+
 /* ===== SAÚDE · indicador de sinais de doença · dados: D.illness (escrito pelo check matinal) =====
    Contexto, não decide o treino: o veredicto do Hoje continua a ser pelos 4 gatilhos. */
 const SD_BANDS = [
@@ -1194,15 +1290,15 @@ function sdChip() {
   return `<div class="gz-ctx sd-go" data-go="saude">Sinais de doença: <b style="color:${b.c}">${Math.round(I.score)} · ${b.n}</b>${old ? " · leitura de " + I.nightLabel : ""} ›</div>`;
 }
 function renderSaude() {
-  const pane = document.getElementById("pane-saude"), I = D.illness;
-  if (!I || I.score == null) { pane.innerHTML = '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; return; }
+  const pane = document.getElementById("pane-saude"), I = D.illness, top = morningHTML();
+  if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; return; }
   const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
   const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
   const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
   const seg = [[0, 24.4, 0], [1, 19.4, -25], [2, 19.4, -45], [3, 19.4, -65], [4, 15.4, -85]]
     .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
   const M = I.m || {}, keys = Object.keys(SD_META), avail = keys.filter(k => M[k] && M[k].night != null && M[k].base != null);
-  let h = old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "";
+  let h = top + (old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
   h += `<div class="st"><div class="bar" style="background:${b.c}"></div><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
 <div class="card sd-g"><svg viewBox="-12 -12 224 134">${seg}
 <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" fill="var(--card)" stroke="${b.c}" stroke-width="3"/>
