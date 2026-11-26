@@ -1,4 +1,4 @@
-const CACHE = "nc-corrida-v2";
+const CACHE = "nc-corrida-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
@@ -17,7 +17,9 @@ self.addEventListener("activate", (e) => {
 
 // Network-first: tenta sempre a rede primeiro (versão mais recente).
 // Só usa a cache como fallback se estiveres offline.
+// Só os ficheiros do próprio painel: a folha Google (outro domínio, endereço novo em cada leitura) não entra na cache.
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

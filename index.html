@@ -198,6 +198,41 @@ details.sess>.body{border:0;border-radius:0;background:var(--card2);font-size:11
 .pg-info{background:var(--card2);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:10.5px;line-height:1.5;}.pg-pr{display:flex;justify-content:space-between;gap:10px;margin-top:3px;}.pg-pr span:first-child{color:var(--sub);flex-shrink:0;}.pg-pr span:last-child{text-align:right;}
 .pg-load{width:100%;height:130px;display:block;margin-top:10px;}.pg-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:8.5px;color:var(--sub);margin-top:6px;}.pg-legend i{display:inline-block;width:9px;height:4px;margin-right:4px;vertical-align:middle;}
 rect.sel{fill:#FFFFFF12;}
+.nav button{letter-spacing:.4px;}
+.sd-g{display:flex;flex-direction:column;align-items:center;}
+.sd-g svg{width:100%;max-width:300px;height:auto;display:block;}
+.sd-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:9px;color:var(--sub);margin-top:4px;}
+.sd-leg i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+.sd-leg .on{color:var(--text);font-weight:700;}
+.sd-act{text-align:center;font-size:12px;font-weight:600;margin-top:10px;line-height:1.45;}
+.sd-meta{text-align:center;font-size:10px;color:var(--sub);margin-top:4px;}
+.sd-m{padding:10px 0;border-top:1px solid var(--border);}
+.sd-m:first-of-type{border-top:0;padding-top:2px;}
+.sd-m.off{opacity:.55;}
+.sd-mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px;font-size:12px;font-weight:700;}
+.sd-mh span{font-size:9px;color:var(--sub);font-weight:400;}
+.sd-bar{position:relative;height:8px;background:var(--border);border-radius:4px;}
+.sd-bar .f{position:absolute;top:0;bottom:0;opacity:.4;}
+.sd-bar .b{position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;margin-left:-1px;background:var(--sub);}
+.sd-bar .fl{position:absolute;top:0;bottom:0;left:67.5%;border-left:2px dashed var(--z3);}
+.sd-bar .d{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid var(--card);box-sizing:border-box;}
+.sd-ax{display:flex;justify-content:space-between;font-size:8px;color:var(--sub);margin-top:4px;}
+.sd-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px;}
+.sd-v small{display:block;font-size:8px;color:var(--sub);text-transform:uppercase;letter-spacing:1px;}
+.sd-v b{font-size:16px;font-weight:800;}
+.sd-v em{font-style:normal;font-size:9px;color:var(--sub);margin-left:2px;}
+.sd-h{display:flex;align-items:flex-end;gap:3px;height:54px;margin-top:6px;}
+.sd-h div{flex:1;border-radius:2px 2px 0 0;min-height:2px;}
+.sd-go{cursor:pointer;}
+.mr{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;}
+.mr summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.mr summary::-webkit-details-marker{display:none;}
+.mr .mk{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);}
+.mr .mv{font-size:14px;font-weight:800;margin-top:2px;}
+.mr .mt{font-size:10px;color:var(--sub);white-space:nowrap;}
+.mr .mb{padding:0 14px 12px;font-size:11.5px;line-height:1.55;}
+.mr .mb p{margin:0 0 7px;}
+.mr .mb p:last-child{margin:0;}
 </style>
 </head>
 
@@ -222,6 +257,7 @@ rect.sel{fill:#FFFFFF12;}
 <div class="pane" id="pane-analise"></div>
 <div class="pane" id="pane-provas"></div>
 <div class="pane" id="pane-progresso"></div>
+<div class="pane" id="pane-saude"></div>
 </div>
 </div>
 <div class="nav"><div class="nav-in">
@@ -230,6 +266,7 @@ rect.sel{fill:#FFFFFF12;}
 <button data-tab="analise"><span class="ic">◭</span>Análise</button>
 <button data-tab="provas"><span class="ic">⚑</span>Provas</button>
 <button data-tab="progresso"><span class="ic">↗</span>Progresso</button>
+<button data-tab="saude"><span class="ic">✚</span>Saúde</button>
 </div></div>
 
 <div id="__notes" style="display:none"><div class="note" style="margin:0;border-radius:0 0 12px 12px"><b>Semana 42 — RECUPERAÇÃO PÓS-MEIA</b>. Seg 12 descanso total. Ter 13 EASY40 em Sintra: 7,69km em 40:12 (5:14/km), FC média 140/máx 159, saiu progressivo (últimos ~2,6km em Z3, Garmin TEMPO, carga 131) apesar de percebido 3/10. Qua 14 EASY STR em Sintra: 8,93km em 51:01, FC 127-136 (máx 145 no corpo do treino), teto de 147 cumprido, 6 strides progressivos até ~3:01/km, eficiência igual à de terça (~0,0225 vs 0,0228 m/s/bpm). Fadiga real baixa e só autónoma: HRV 44 (2.ª noite abaixo de 45 em 3) e RHR 50 (a subir 48→49→50) = resíduo da meia, sem sinal muscular; ACWR 0,9, TSB +54. Qui 15 EASY STR sem strides (adormeceu): 8,59km em 45:00, progressivo 5:25 → 4:58/km com FC 132 → 153, ~2km acima do teto de 147 (2 dos 3 fáceis desde a meia acabaram em Z3), HRV 48 e RHR 49 já dentro do critério de domingo, Sex 16 EASY40 que virou 10,01km a 4:55/km (49:16), FC 148→161 e máx 168, ~5km acima do teto de 147, 2 dias antes da prova (recovery_time 26,4h, carga aguda 834→1035; HRV 49, RHR 48 de manhã), Sáb 17 REC35-DRILL feito (6,56km em 35:04, FC média 142 vs ≤135 combinado, sem prejuízo: RHR 44 e HRV 52 na manhã da prova), Dom 18 SFRAA City Run: 40:06 no Garmin (10,10km, 3:58/km, FC média 169/máx 179), sub-40 falhado por ~6 s, com a menor diferença entre metades vs Brandoa e Tejo (19:44 + 3:59/km); 31.º geral e 6.º M35 (tempo oficial inflado pelo registo do código de barras; referência Garmin); distância real por confirmar. Custo: readiness 13, recovery_time 74h, carga aguda 841→1300, ACWR 1,1. Ter 20 por decidir na terça de manhã pela regra combinada (manter 3×2 km só com Torneio ≤RPE 8 ou ≤5 km, HRV ≥47, FC repouso ≤ +2, dor ≤2/10 e sono ≥6h30; um âmbar = 2×2 km; dois âmbares = EASY40 + strides), Qui 22 SHARP-4x1, Dom 25 Volkswagen Run. A S41 fechou em 77,6km (pacer 21 + meia 21,25).</div><div class="note">Semana 40 fechou em <b>60,95km</b> de 66km alvo (92%). Semana 41 fechou em <b>77,6km</b> (100,8% do alvo de 77km) com o pacer de 21km no sábado e a meia de 21,25km (GPS) no domingo: a semana mais pesada desde a S35 em volume total, apesar de ser taper de intensidade. A meia e o pacer contam como estímulo forte; a S42 entra em recuperação (alvo ~45-50km, 53,74km feitos até dom 18, incluindo aquecimento da prova). S43: Seg 19 descanso (EASY45 não feito), Ter 20 3×2 km feito (12,13 km com aquecimento e arrefecimento). Qua 21 EASY STR feito (8,40 km em 51:03, FC média 124, 6 strides). Qui 22 SHARP-4x1-RUA feito (7,33 km em 40:04, 4 reps a 3:51 / 3:40 / 3:46 / 3:28). Sex 23 EASY40 feito (7,51 km em 44:14, FC média 130, teto 147 respeitado). Sáb 24 SHAKEOUT feito (5,45 km em 30:01, FC média 136, 4 strides; teto de 140 ultrapassado nos últimos 2 km).</div></div>
@@ -797,13 +834,13 @@ function renderHoje() {
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
     acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Faixa verde 0,8–1,3; acima de 1,3 = sinal; abaixo de 0,8 só conta se durar 10 dias fora de taper.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
-  let html = `<div class="gz-grid">
+  let html = mrHTML() + `<div class="gz-grid">
 ${gauge("hrv", "HRV", hv, hv ?? "—", 30, 70, hC, hS, bal, low)}
 ${gauge("rhr", "FC repouso", rv, rv ?? "—", 40, 60, rC, rS, null, rLim)}
 ${gauge("acwr", "ACWR", av, av == null ? "—" : av.toFixed(2).replace(".", ","), .5, 1.6, aC, aS, [.8, 1.3], 1.3)}
 ${gauge("sono", "Sono", sl, sl == null ? "—" : hmS(sl), 4, 9, sC, sS, null, 5.5)}
 </div>
-<div class="gz-ctx">Contexto Garmin (não decide): prontidão ${D.readiness ?? "—"}${D.bodyBattery ? " · body battery " + D.bodyBattery : ""}${D.recoveryH ? " · recuperação " + D.recoveryH + " h" : ""}</div>
+<div class="gz-ctx">Contexto Garmin (não decide): prontidão ${D.readiness ?? "—"}${D.bodyBattery ? " · body battery " + D.bodyBattery : ""}${D.recoveryH ? " · recuperação " + D.recoveryH + " h" : ""}</div>${sdChip()}
 <div class="verdict" style="border-color:${v.col}55"><div class="vk">Prontidão para a próxima sessão</div>
 <div class="vv" style="color:${v.col}">${v.txt}</div><div class="vr">${v.reason}</div>${v.cav ? `<div class="vr" style="color:var(--gold);margin-top:6px">⚠ ${v.cav}</div>` : ""}</div>
 <div class="gz-info" id="gz-info" style="display:none"></div>`;
@@ -1126,12 +1163,80 @@ document.addEventListener("click", ev => { const el = ev.target.closest("[data-p
   if (!box || !window.PGI || !window.PGI[k]) return; box.innerHTML = window.PGI[k][i] || "";
   document.querySelectorAll(`[data-pgk="${k}"]`).forEach(e => e.classList.toggle("sel", e === el)); });
 
+/* ===== Relatório da manhã · dados: D.morning (escrito pelo check matinal, 6h50) ===== */
+function mrHTML() {
+  const M = D.morning; if (!M || !M.text || !M.text.length) return "";
+  const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const today = M.asOf === todayISO(), vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--text)";
+  const d = M.asOf ? M.asOf.slice(8) + "/" + M.asOf.slice(5, 7) : "";
+  return `<details class="mr"${today ? " open" : ""}><summary><div><div class="mk">Relatório da manhã${today ? "" : " · " + d + " (não é de hoje)"}</div>
+<div class="mv" style="color:${today ? vc : "var(--sub)"}">${esc(M.verdict || "—")}${M.signals != null ? ` <span style="font-size:10px;color:var(--sub);font-weight:600">· ${M.signals} sina${M.signals === 1 ? "l" : "is"}</span>` : ""}</div></div>
+<span class="mt">${esc(M.time || "")}</span></summary><div class="mb">${M.text.map(l => `<p>${esc(l)}</p>`).join("")}</div></details>`;
+}
+
+/* ===== SAÚDE · indicador de sinais de doença · dados: D.illness (escrito pelo check matinal) =====
+   Contexto, não decide o treino: o veredicto do Hoje continua a ser pelos 4 gatilhos. */
+const SD_BANDS = [
+  {n: "Sem sinais", hi: 24, c: "var(--z1)", t: "Nada a apontar nos sinais da noite."},
+  {n: "Atenção", hi: 44, c: "var(--z3)", t: "Sinais ligeiros. Vê como respondem as pernas no aquecimento."},
+  {n: "Elevado", hi: 64, c: "var(--z4)", t: "Sinais claros. Pesa isto com os 4 gatilhos antes de qualquer qualidade."},
+  {n: "Alto", hi: 84, c: "var(--z5)", t: "Sinais fortes. Se te sentes mal, não treines forte."},
+  {n: "Muito provável", hi: 100, c: "#B4233A", t: "Muito provável que estejas a ficar doente. Se te sentes mal, folga."}];
+const SD_META = {
+  rhr: {name: "FC de repouso", w: 30, u: "bpm", dir: 1, r: 7},
+  hrv: {name: "HRV noturna", w: 25, u: "ms", dir: -1, r: 15},
+  resp: {name: "Respiração a dormir", w: 25, u: "resp/min", dir: 1, r: 3},
+  spo2: {name: "SpO2 noturno", w: 20, u: "%", dir: -1, r: 3}};
+const sdBand = s => SD_BANDS.find(b => s < b.hi + 1) || SD_BANDS[4];
+function sdChip() {
+  const I = D.illness; if (!I || I.score == null) return "";
+  const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
+  return `<div class="gz-ctx sd-go" data-go="saude">Sinais de doença: <b style="color:${b.c}">${Math.round(I.score)} · ${b.n}</b>${old ? " · leitura de " + I.nightLabel : ""} ›</div>`;
+}
+function renderSaude() {
+  const pane = document.getElementById("pane-saude"), I = D.illness;
+  if (!I || I.score == null) { pane.innerHTML = '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; return; }
+  const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
+  const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
+  const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
+  const seg = [[0, 24.4, 0], [1, 19.4, -25], [2, 19.4, -45], [3, 19.4, -65], [4, 15.4, -85]]
+    .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
+  const M = I.m || {}, keys = Object.keys(SD_META), avail = keys.filter(k => M[k] && M[k].night != null && M[k].base != null);
+  let h = old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "";
+  h += `<div class="st"><div class="bar" style="background:${b.c}"></div><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
+<div class="card sd-g"><svg viewBox="-12 -12 224 134">${seg}
+<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" fill="var(--card)" stroke="${b.c}" stroke-width="3"/>
+<text x="100" y="86" text-anchor="middle" font-size="58" font-weight="900" fill="var(--text)">${Math.round(I.score)}</text>
+<text x="100" y="110" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1.5" fill="${b.c}">${b.n.toUpperCase()}</text></svg>
+<div class="sd-leg">${SD_BANDS.map((x, i) => `<span class="${x === b ? "on" : ""}"><i style="background:${x.c}"></i>${x.n} ${i ? SD_BANDS[i - 1].hi + 1 : 0}–${x.hi}</span>`).join("")}</div>
+<div class="sd-act">${b.t}</div>
+<div class="sd-meta">${avail.length} de 4 métricas no cálculo · ${I.flags ? I.flags + " sinalizada" + (I.flags > 1 ? "s" : "") : "nenhuma sinalizada"} · noite anterior (${I.prevLabel || "—"}): ${I.prevScore == null ? "—" : dec(I.prevScore)}</div></div>`;
+  if (I.prevScore != null && I.prevScore >= 65 && I.score >= 65) h += `<div class="alert" style="color:var(--z5);border-color:#EF444455;background:#EF444415">Duas manhãs seguidas a 65 ou mais. Se te sentes mal, fala com um médico.</div>`;
+  h += `<div class="card"><div class="small" style="margin-bottom:8px">ESTA NOITE VS. MÉDIA DE ${String(I.baselineLabel || "7 dias").toUpperCase()}</div>${keys.map(k => {
+    const s = SD_META[k], x = M[k] || {}, rule = `peso ${s.w} · alerta com ${s.dir > 0 ? "+" : "−"}${s.r} ${s.u}`;
+    if (x.night == null || x.base == null) return `<div class="sd-m off"><div class="sd-mh">${s.name}<span>${rule}</span></div><div class="sd-bar"><span class="b"></span></div><div class="small" style="margin-top:5px">Indisponível: ${x.reason || "sem dados suficientes"}. Fica fora do score.</div></div>`;
+    const diff = x.night - x.base, ratio = s.dir * diff / s.r, pos = 50 + 50 * Math.max(-1, Math.min(1, ratio)), c = ratio > .35 ? "var(--z3)" : "var(--z1)";
+    return `<div class="sd-m"><div class="sd-mh">${s.name}<span>${rule}</span></div>
+<div class="sd-bar"><span class="f" style="left:${Math.min(50, pos)}%;width:${Math.abs(pos - 50)}%;background:${c}"></span><span class="fl"></span><span class="b"></span><span class="d" style="left:${pos}%;background:${c}"></span></div>
+<div class="sd-ax"><span>mais saudável</span><span>média</span><span>sinal de doença</span></div>
+<div class="sd-v"><div><small>Noite</small><b>${dec(x.night, Number.isInteger(x.night) ? 0 : 1)}</b><em>${s.u}</em></div><div><small>Média</small><b>${dec(x.base)}</b><em>${s.u}</em></div><div><small>Diferença</small><b>${diff > 0 ? "+" : diff < 0 ? "−" : ""}${dec(Math.abs(diff))}</b><em>${s.u === "%" ? "p.p." : s.u}</em></div></div></div>`;
+  }).join("")}</div>`;
+  const H = (I.hist || []).slice(-30);
+  if (H.length >= 2) h += `<div class="card"><div class="small">ÚLTIMAS ${H.length} MANHÃS · tocar mostra o dia</div>
+<div class="sd-h">${H.map(([d, v], i) => `<div data-pgk="sdh" data-pgi="${i}" style="height:${Math.max(4, v)}%;background:${sdBand(v).c}"></div>`).join("")}</div>
+<div class="small" id="pgi-sdh" style="margin-top:6px">${H[H.length - 1][0].slice(8)}/${H[H.length - 1][0].slice(5, 7)}: ${dec(H[H.length - 1][1])}</div></div>`;
+  window.PGI = window.PGI || {}; window.PGI.sdh = H.map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${dec(v)} · ${sdBand(v).n}`);
+  h += `<div class="small">Média = os 7 dias anteriores, sem a noite de hoje. Pesos: FC repouso 30, HRV 25, respiração 25, SpO2 20; métrica sinalizada quando o desvio passa 35% do intervalo de alerta. É contexto, como a prontidão e o body battery: não entra no veredicto do Hoje. Indicador de tendência, não é um dispositivo médico e não diagnostica doença.</div>`;
+  pane.innerHTML = h;
+}
+document.addEventListener("click", ev => { const el = ev.target.closest("[data-go]"); if (!el) return; const btn = document.querySelector(`.nav button[data-tab="${el.dataset.go}"]`); if (btn) btn.click(); });
+
 /* ===== arranque ===== */
 /* ===== Dados vivos da folha Google (aba "Dashboard": A = chave, B = valor JSON) =====
    D.<campo> substitui D[campo] · S.<iso> ou S.<iso>.<código> funde na sessão desse dia (se não existir, acrescenta)
    Se a folha falhar, o painel desenha com os dados embutidos e avisa no cabeçalho. */
 const SHEET_ID = "1SXPI6mzSAtTv58Va0Yo3UbbVGaZby1gkmlywScqTrrI";
-let SHEET_STATUS = "embutido";
+let SHEET_STATUS = "embutido", SHEET_OK_AT = 0, SHEET_BUSY = false;
 function applySheetRows(rows) {
   let n = 0;
   rows.forEach(r => {
@@ -1157,14 +1262,31 @@ function loadSheet() {
     const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
     if (j.status !== "ok") throw new Error(j.status);
     const rows = (j.table.rows || []).map(r => (r.c || []).map(c => c ? (c.v === null ? null : String(c.v)) : null));
-    SHEET_STATUS = "folha (" + applySheetRows(rows) + ")";
-  }).catch(err => { SHEET_STATUS = "embutido · folha indisponível"; console.warn("Folha:", err); });
+    SHEET_STATUS = "folha (" + applySheetRows(rows) + ")"; SHEET_OK_AT = Date.now();
+  }).catch(err => { if (!SHEET_OK_AT) SHEET_STATUS = "embutido · folha indisponível"; console.warn("Folha:", err); });
 }
-function boot() {
+function renderAll() {
 document.getElementById("statusBadge").textContent = D.trainingStatus;   // depois de ler a folha (antes ficava sempre o valor embutido)
 (() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
   el.textContent = "Atualizado " + D.stamp + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + (/indispon/.test(SHEET_STATUS) ? " · ⚠ folha indisponível" : "");
-  if (age >= 1) el.style.color = "var(--gold)"; })();
+  el.style.color = age >= 1 || /indispon/.test(SHEET_STATUS) ? "var(--gold)" : ""; })();
+[renderHoje, renderSemana, renderAnalise, renderProvas, renderProgresso, renderSaude].forEach(fn => {
+  try { fn(); } catch (err) {
+    const pane = document.getElementById("pane-" + fn.name.replace("render", "").toLowerCase());
+    if (pane) pane.innerHTML = '<div class="alert">⚠ Erro ao desenhar esta página (' + String(err.message || err) + '). As outras páginas continuam a funcionar.</div>';
+  }
+});
+}
+/* releitura da folha: 3 tentativas se a primeira falhar (15 s, 45 s, 2 min) e sempre que a app volta ao ecrã com mais de 2 min desde a última leitura boa */
+function reload() {
+  if (SHEET_BUSY) return Promise.resolve(); SHEET_BUSY = true;
+  const before = SHEET_OK_AT;
+  return loadSheet().then(() => { SHEET_BUSY = false; if (SHEET_OK_AT !== before) renderAll(); });
+}
+function boot() {
+renderAll();
+if (!SHEET_OK_AT) [15000, 45000, 120000].forEach(ms => setTimeout(() => { if (!SHEET_OK_AT) reload(); }, ms));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - SHEET_OK_AT > 120000) reload(); });
 document.getElementById("forceRefreshBtn").addEventListener("click", () => { window.location.href = window.location.pathname + "?t=" + Date.now(); });
 document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("click", () => {
   document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
@@ -1173,12 +1295,6 @@ document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("cl
   document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
   window.scrollTo(0, 0);
 }));
-[renderHoje, renderSemana, renderAnalise, renderProvas, renderProgresso].forEach(fn => {
-  try { fn(); } catch (err) {
-    const pane = document.getElementById("pane-" + fn.name.replace("render", "").toLowerCase());
-    if (pane) pane.innerHTML = '<div class="alert">⚠ Erro ao desenhar esta página (' + String(err.message || err) + '). As outras páginas continuam a funcionar.</div>';
-  }
-});
 }
 loadSheet().then(boot);
 
