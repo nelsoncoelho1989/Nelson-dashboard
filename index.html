@@ -836,13 +836,20 @@ function renderProgresso() {
   // Semana
   const t = todayISO(), wk = wkOf(t), end = (() => { const d = new Date(wk + "T00:00:00"); d.setDate(d.getDate() + 6); return isoOf(d); })();
   const wkAll = PLAN.filter(x => x.iso >= wk && x.iso <= end && !/DESCANSO/i.test(x.code)), wkS = wkAll.filter((x, i, a) => a.findIndex(y => y.iso === x.iso) === i || x.status === "done"), due = wkS.filter(x => x.iso <= t), done = due.filter(x => x.status === "done");
-  out.push(card("Semana", `${done.length}/${due.length} <small>feitas até hoje</small>`, `${wkS.length} sessões planeadas na semana`,
+  const pend = due.length - done.length;
+  out.push(card("Semana", `${done.length}/${wkS.length} <small>sessões feitas na semana</small>`, pend ? `${pend} por registar até hoje` : "em dia até hoje",
     `<div class="pg-dots">${wkS.map(x => `<span style="background:${x.status === "done" ? "var(--teal)" : x.iso <= t ? "var(--orange)" : "var(--dim)"}"></span>`).join("")}</div>`,
     `<table class="pg-tab">${wkAll.map(x => `<tr><td>${x.day || x.iso}</td><td>${x.code}</td><td>${x.status === "done" ? "✓" : x.iso <= t ? "por registar" : "planeada"}</td></tr>`).join("")}</table>`));
 
   // Sequência
-  const sk = P.streak || {};
-  out.push(card("Sequência", `${sk.weeks ?? "—"} <small>semanas seguidas</small>`, `com pelo menos uma corrida · fonte: ${sk.src || "—"}`, "", `<div class="pg-note">Atualiza-se na revisão semanal.</div>`));
+  // valor-base da revisão semanal (99 na semana de 16 Nov) + semanas seguintes com Km real > 0 na folha Plano; a semana corrente conta quando já tem corrida
+  const sk = P.streak || {}; let skN = sk.weeks, skSrc = sk.src || "—";
+  if (skN != null && PLAN.some(x => x.kmReal != null)) {
+    const m = new Date((sk.week || "2026-11-16") + "T00:00:00"), curMon = weekOf(t)[0]; m.setDate(m.getDate() + 7);
+    while (isoOf(m) <= curMon) { const w = isoOf(m); if (weekKm(w).real > 0) skN++; else if (w < curMon) skN = 0; m.setDate(m.getDate() + 7); }
+    skSrc += " + folha Plano";
+  }
+  out.push(card("Sequência", `${skN ?? "—"} <small>semanas seguidas</small>`, `com pelo menos uma corrida · fonte: ${skSrc}`, "", `<div class="pg-note">Conta sozinha a partir do Km real da folha Plano; a semana corrente entra quando já tem uma corrida.</div>`));
 
   // Peso
   const Wt = P.weight; if (Wt && Wt.hist && Wt.hist.length) { const lw = Wt.hist[Wt.hist.length - 1], age = Math.round((new Date(t) - new Date(lw[0])) / 86400000);
