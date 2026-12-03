@@ -275,6 +275,7 @@ rect.sel{fill:#FFFFFF12;}
 .mo-sd li b{margin-left:auto;font-weight:700;}
 .mo-sd li em{font-style:normal;color:var(--sub);font-size:9px;width:30px;text-align:right;}
 .n3{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.n3:last-of-type{border-bottom:0}.n3d{width:46px;flex:none;font-size:11px;color:var(--sub);padding-top:2px}.n3c{flex:1;font-size:12px;font-weight:700;min-width:0}.n3c .mode{margin-left:4px}.n3c .small{font-weight:400}
+.tf{padding:12px 14px}.tf-big{font-size:28px;font-weight:900;color:var(--orange);line-height:1.1;margin:2px 0}.tf-big small{font-size:12px;color:var(--sub);font-weight:600}.tf-tabs{display:flex;gap:6px;margin:10px 0 6px}.tf-tabs button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--sub);font-size:11px;font-weight:700}.tf-tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}.tf-note{font-size:9.5px;color:var(--gold);margin-bottom:4px}.tf-tab{width:100%;border-collapse:collapse;font-size:11px}.tf-tab th{color:var(--sub);font-weight:600;text-align:left;font-size:9px;padding:5px 3px;border-bottom:1px solid var(--border)}.tf-tab td{padding:6px 3px;border-bottom:1px solid var(--border)}.tf-tab tr.me td{background:#FF54221f;font-weight:700}.tf-tab tr.tf-dim td{color:var(--sub)}.tf-tab tr.tf-tot td{border-bottom:0;font-weight:700}.tf-pos{display:inline-block;min-width:20px;text-align:center;border-radius:6px;padding:1px 4px;font-weight:800}
 </style>
 </head>
 
@@ -856,15 +857,27 @@ function renderProgresso() {
     out.push(card("Peso", `${dec(lw[1])} <small>kg · objetivo ${dec(Wt.goal)}</small>`, `última pesagem ${dlab(lw[0])}${age > 21 ? ` · <span style="color:var(--gold)">há ${age} dias</span>` : ""}`, spark(Wt.hist.map(h => h[1]), "var(--gold)"),
       `<table class="pg-tab">${Wt.hist.slice().reverse().map(h => `<tr><td>${dlab(h[0])}</td><td>${dec(h[1])} kg</td></tr>`).join("")}</table><div class="pg-note">Fonte: entrada manual no Garmin. Sem pesagens recentes o cartão não diz nada: o hábito de registar é o objetivo.</div>`)); }
 
-  // Troféu Sintra
+  // Troféu Sintra: classificação ao estilo do site da Câmara (Troféu / Por prova). Dados: D.trofeu.standings (geral M35 do site) e D.trofeu.stages (posição no M35 por prova; pontos pelo regulamento 8.1)
   const T = D.trofeu;
   if (T) { const t0 = todayISO(), TR = (D.races || []).filter(r => r.trofeu && !r.off);
-    const nx = TR.length ? (r => r && [r.dateISO, r.name.replace(/^Trof[ée]u Sintra a Correr\s*·\s*/i, "")])(TR.find(r => r.dateISO >= t0)) : T.races.find(r => r[0] >= t0);
-    const done = TR.length ? TR.filter(r => r.dateISO < t0).length : (T.results || []).length;
-    prov.push(card(`Troféu Sintra ${T.season}`, `${done}/${T.total} <small>provas · ${T.pts != null ? T.pts + " pts" : "sem pontos ainda"}</small>`, nx ? `próxima: ${nx[1]}, ${dlab(nx[0])} · mínimo ${T.min} para pontuar` : "época concluída",
-      `<div class="pg-dots">${T.races.map(r => { const res = (T.results || []).find(x => x[0] === r[0]); return `<span style="background:${res ? "var(--teal)" : r[0] < t0 ? "var(--orange)" : "var(--dim)"}"></span>`; }).join("")}</div>`,
-      `<table class="pg-tab"><tr><th>Data</th><th>Prova</th><th>Resultado</th></tr>${T.races.map(r => { const res = (T.results || []).find(x => x[0] === r[0]); return `<tr><td>${dlab(r[0])}</td><td>${r[1]}</td><td>${res ? res.slice(1).join(" · ") : "—"}</td></tr>`; }).join("")}</table>
-      <div class="pg-note">${T.pos ? "Classificação atual: " + T.pos + ". " : ""}Época anterior: ${T.prev}. Estratégia: fazer as 12 (pontua com ${T.min}). Pontos e classificação entram quando mos passares ou quando saírem no site.</div>`, "objetivo n.º 1")); }
+    const ptsOf = pos => pos ? Math.max(1, 16 - pos) : 0;
+    const ST = (T.stages || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), myPts = ST.reduce((a, x) => a + ptsOf(x.pos), 0);
+    const SD = T.standings || null, rows = SD && SD.rows || [], meName = SD && SD.me || "", meRow = rows.find(r => r[1] === meName);
+    const done = ST.length || (TR.length ? TR.filter(r => r.dateISO < t0).length : (T.results || []).length);
+    const nxR = TR.find(r => r.dateISO >= t0), nx = nxR ? [nxR.dateISO, nxR.name.replace(/^Trof[ée]u Sintra a Correr\s*·\s*/i, "")] : (T.races || []).find(r => r[0] >= t0);
+    const pos = meRow ? meRow[0] : null, pts = meRow ? meRow[3] : myPts || T.pts;
+    const ahead = meRow && pos > 1 ? rows.find(r => r[0] === pos - 1) : null, behind = meRow ? rows.find(r => r[0] === pos + 1) : null;
+    const short = n => { const w = String(n).split(/\s+/); return w.length > 2 ? w[0] + " " + w[w.length - 1] : n; };
+    const medal = p => p === 1 ? "#F5C542" : p === 2 ? "#C8CDD6" : p === 3 ? "#D08A4E" : "";
+    const geral = !rows.length ? `<div class="small" style="padding:10px 0">Geral ainda sem leitura do site.</div>` : `<table class="tf-tab"><tr><th>#</th><th>Nome</th><th>Provas</th><th>Pontos</th></tr>${rows.map(r => `<tr class="${r[1] === meName ? "me" : ""}"><td><span class="tf-pos" style="${medal(r[0]) ? `background:${medal(r[0])}33;color:${medal(r[0])}` : ""}">${r[0]}</span></td><td>${short(r[1])}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>`;
+    const porProva = `<table class="tf-tab"><tr><th>Prova</th><th>Data</th><th>Pos. M35</th><th>Pts</th><th>Tempo</th></tr>${(T.races || []).map(r => { const x = ST.find(y => y.d === r[0]);
+      return `<tr class="${x ? "" : "tf-dim"}"><td>${r[1]}</td><td>${dlab(r[0])}</td><td>${x ? x.pos + ".º" : r[0] < t0 ? "—" : ""}</td><td>${x ? "<b>" + ptsOf(x.pos) + "</b>" : ""}</td><td style="font-family:monospace">${x && x.time ? x.time : ""}</td></tr>`; }).join("")}<tr class="tf-tot"><td colspan="3">Total · ${done} de ${T.total} provas</td><td><b>${myPts}</b></td><td></td></tr></table>`;
+    prov.push(`<div class="card tf"><div class="tf-h"><div><div class="race-prio">Troféu "Sintra a Correr" ${T.season} · M35</div><div class="tf-big">${pos ? pos + ".º" : "—"} <small>${pts ?? 0} pts · ${done}/${T.total} provas</small></div>
+      <div class="small">${ahead ? `a ${ahead[3] - pts} pt${ahead[3] - pts === 1 ? "" : "s"} do ${ahead[0]}.º` : pos === 1 ? "na frente" : ""}${behind ? ` · ${pts - behind[3]} pt${pts - behind[3] === 1 ? "" : "s"} de vantagem sobre o ${behind[0]}.º` : ""}${nx ? ` · próxima: ${nx[1]}, ${dlab(nx[0])}` : ""}</div></div></div>
+      <div class="tf-tabs"><button class="on" data-tf="g">Troféu</button><button data-tf="p">Por prova</button></div>
+      <div class="tf-note">Classificação provisória — válida a partir de ${T.min} provas.${SD && SD.asOf ? ` Site da Câmara, lido a ${dlab(SD.asOf)}.` : ""}</div>
+      <div data-tfp="g">${geral}</div><div data-tfp="p" style="display:none">${porProva}<div class="pg-note">Pontos pelo regulamento (8.1): 1.º 15, 2.º 14 … 15.º e seguintes 1. Soma de todas as provas, sem descarte.</div></div></div>`);
+  }
 
   // Marcas
   const prs = P.prs || [];
@@ -875,6 +888,8 @@ function renderProgresso() {
   if (pv && prov.length) { const old = document.getElementById("pg-provas"); if (old) old.remove(); pv.insertAdjacentHTML("afterbegin", `<div id="pg-provas"><div class="pg-sec" style="margin-top:4px">Resultados</div>${prov.join("")}</div>`); }
   pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + out.join("");
 }
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-tf]"); if (!b) return; const box = b.closest(".tf");
+  box.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("on", x === b)); box.querySelectorAll("[data-tfp]").forEach(x => x.style.display = x.dataset.tfp === b.dataset.tf ? "" : "none"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-pgk]"); if (!el) return; const k = el.dataset.pgk, i = +el.dataset.pgi, box = document.getElementById("pgi-" + k);
   if (!box || !window.PGI || !window.PGI[k]) return; box.innerHTML = window.PGI[k][i] || "";
   document.querySelectorAll(`[data-pgk="${k}"]`).forEach(e => e.classList.toggle("sel", e === el)); });
