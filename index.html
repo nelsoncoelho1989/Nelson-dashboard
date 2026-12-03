@@ -1346,7 +1346,7 @@ document.addEventListener("click", ev => { const el = ev.target.closest("[data-g
 
 /* ===== arranque ===== */
 /* ===== Dados vivos da folha Google (aba "Dashboard": A = chave, B = valor JSON) =====
-   D.<campo> substitui D[campo] · S.<iso> ou S.<iso>.<código> funde na sessão desse dia (se não existir, acrescenta)
+   D.<campo> substitui D[campo] · S.<iso> ou S.<iso>.<código> funde na sessão desse dia (se o dia não existir, acrescenta)
    Se a folha falhar, o painel desenha com os dados embutidos e avisa no cabeçalho. */
 const SHEET_ID = "1SXPI6mzSAtTv58Va0Yo3UbbVGaZby1gkmlywScqTrrI";
 let SHEET_STATUS = "embutido", SHEET_OK_AT = 0, SHEET_BUSY = false;
@@ -1359,7 +1359,11 @@ function applySheetRows(rows) {
     if (key.startsWith("D.")) { D[key.slice(2)] = val; n++; return; }
     if (key.startsWith("S.")) {
       const [iso, ...rest] = key.slice(2).split("."), code = rest.join(".");
-      const hits = PLAN.filter(x => x.iso === iso && (!code || x.code === code));
+      // a chave guarda o código antigo do dia e o valor o código novo: procura pela chave, depois pelo código novo;
+      // se o dia já existe com outro código (veio da folha Plano), funde nele em vez de duplicar o dia
+      let hits = PLAN.filter(x => x.iso === iso && (!code || x.code === code));
+      if (!hits.length && val.code) hits = PLAN.filter(x => x.iso === iso && x.code === val.code);
+      if (!hits.length) hits = PLAN.filter(x => x.iso === iso).slice(0, 1);
       if (hits.length) hits.forEach(x => Object.assign(x, val));
       else PLAN.push(Object.assign({iso, code: code || val.code || ""}, val));
       n++;
