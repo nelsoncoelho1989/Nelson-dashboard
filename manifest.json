@@ -1,7 +1,7 @@
 {
   "name": "Nelson Coelho · Corrida",
   "short_name": "NC Corrida",
-  "description": "Dashboard de treino — Corrida do Tejo 2026",
+  "description": "Dashboard de treino de corrida",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
