@@ -752,24 +752,24 @@ function verdict() {
     why.push(`FC repouso ${rhr} bpm ${rhr <= 50 ? "≤50" : rhr < 54 ? "entre 51 e 53" : "≥54"}`);
     criterio = "Critério (até 25 Out): HRV e FC de repouso vs média 7 dias; a readiness e a recuperação Garmin são só contexto.";
   } else {
-    // Gatilhos v4.3 (16 Nov): HRV abaixo do limite "low" da Garmin (D.hrvLow), FC repouso ≥ mediana 28 dias +5, ACWR>1,3, sono <5h30.
-    // 1 sinal = amarelo; 2 sinais (ou HRV abaixo do limite duas noites) = vermelho; sono <5 h = sem sessão intensa
+    // Gatilhos v5.0 (3 Dez 2026): HRV pela média de 7 dias abaixo da faixa balanced (a noite isolada é contexto), FC repouso ≥ mediana 28 dias +5, sono <5h30, ACWR >1,5 (só picos claros).
+    // 1 sinal = amarelo; 2 sinais, ou HRV semanal abaixo da faixa com FC repouso ≥ mediana +3, = vermelho; sono <5 h = sem sessão intensa
     const med = D.rhrMed28 || 48, low = D.hrvLow || 45, sl = D.sleepH;
-    const sHrv = hrv != null && hrv < low, sRhr = rhr != null && rhr >= med + 5, sAcwr = acwr > 1.3, sSono = sl != null && sl < 5.5;
-    const n = [sHrv, sRhr, sAcwr, sSono].filter(Boolean).length;
-    // Regra de 3 Dez 2026: HRV abaixo do limite duas noites só é vermelho com outro sinal (FC repouso, ACWR, sono) ou com a média semanal abaixo da faixa ou o estado Garmin fora de BALANCED
     const Mm = (D.morning && D.morning.asOf === todayISO() && D.morning.hrv) ? D.morning.hrv : {};
-    const balLo = (D.hrvBal && D.hrvBal[0]) || null;
-    const hrvExtra = sRhr || sAcwr || sSono || (Mm.avg7 != null && balLo != null && Mm.avg7 < balLo) || (Mm.status != null && Mm.status !== "BALANCED");
-    const hrv2 = sHrv && D.hrvPrev != null && D.hrvPrev < low && hrvExtra;
+    const balLo = (Mm.bal && Mm.bal[0]) || (D.hrvBal && D.hrvBal[0]) || null;
+    const avg7 = Mm.avg7 != null ? Mm.avg7 : null;
+    const sHrv = avg7 != null && balLo != null && avg7 < balLo, sRhr = rhr != null && rhr >= med + 5, sAcwr = acwr > 1.5, sSono = sl != null && sl < 5.5;
+    const n = [sHrv, sRhr, sAcwr, sSono].filter(Boolean).length;
+    const hrvRhr = sHrv && rhr != null && rhr >= med + 3;
     const sono5 = sl != null && sl < 5;
-    lvl = (n >= 2 || hrv2 || sono5) ? "rd" : n === 1 ? "am" : "ok";
+    lvl = (n >= 2 || hrvRhr || sono5) ? "rd" : n === 1 ? "am" : "ok";
     const hm = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
-    why.push(hrv == null ? "HRV sem dado (não conta)" : `HRV ${hrv} ms ${sHrv ? "<" + low + " (sinal)" : "≥" + low}`);
+    why.push(avg7 == null ? "HRV semanal sem dado (não conta)" : `HRV 7 dias ${avg7} ms ${sHrv ? "<" + balLo + " (sinal)" : "≥" + (balLo ?? "faixa")}`);
+    if (hrv != null) why.push(`noite ${hrv} ms${hrv < low ? " (abaixo do limite, contexto)" : ""}`);
     why.push(rhr == null ? "FC repouso sem dado" : `FC repouso ${rhr} bpm ${sRhr ? "≥" + (med + 5) + " (sinal)" : "<" + (med + 5)}`);
-    why.push(`ACWR ${acwr} ${sAcwr ? ">1,3 (sinal)" : "≤1,3"}`);
+    why.push(`ACWR ${acwr} ${sAcwr ? ">1,5 (sinal)" : "≤1,5 (contexto)"}`);
     why.push(sl == null ? "sono sem dado (não conta)" : `sono ${hm(sl)} ${sono5 ? "<5h (sem intensidade)" : sSono ? "<5h30 (sinal)" : "≥5h30"}`);
-    criterio = `Critério v4.8: ${n} sinal(is). 1 = microajuste; 2 sinais, HRV abaixo do limite duas noites com outro sinal (ou média semanal abaixo da faixa, ou estado Garmin fora de BALANCED) ou sono <5h = qualidade desce a fácil. Body Battery e readiness são só contexto. O aquecimento confirma ou corrige.`;
+    criterio = `Critério v5.0: ${n} sinal(is). 1 = microajuste; 2 sinais, HRV semanal abaixo da faixa com FC repouso a subir (≥ mediana +3) ou sono <5h = qualidade desce a fácil. A HRV de uma noite, o ACWR até 1,5, a Body Battery e a readiness são só contexto. O aquecimento confirma ou corrige.`;
   }
   const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR"}[lvl];
   const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)"}[lvl];
@@ -871,18 +871,18 @@ function renderHoje() {
   const hv = D.hrv, rv = D.rhr, av = D.acwr != null ? +D.acwr : null;
   const hC = hv == null ? N : hv < low ? R : hv < bal[0] ? A : G, hS = hv == null ? "sem dado" : hv < low ? "sinal" : hv < bal[0] ? "abaixo da faixa" : "equilibrado";
   const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? "sem dado" : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto" : "normal";
-  const aC = av == null ? N : av > 1.3 ? R : (av > 1.2 || av < .8) ? A : G, aS = av == null ? "sem dado" : av > 1.3 ? "sinal" : av > 1.2 ? "no limite" : av < .8 ? "baixo" : "ótimo";
+  const aC = av == null ? N : av > 1.5 ? R : (av > 1.3 || av < .8) ? A : G, aS = av == null ? "sem dado" : av > 1.5 ? "sinal" : av > 1.3 ? "contexto" : av < .8 ? "baixo" : "ótimo";
   const sC = sl == null ? N : sl < 5 ? R : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
-    hrv: `<b>HRV da noite: ${hv ?? "—"} ms</b> (noite anterior ${D.hrvPrev ?? "—"}). Faixa "equilibrado" da Garmin ${bal[0]}–${bal[1]} ms; o traço marca o limite "low" (${low}). Abaixo do limite = sinal; duas noites seguidas abaixo = vermelho só com outro sinal, média semanal abaixo da faixa ou estado Garmin fora de BALANCED.`,
+    hrv: `<b>HRV da noite: ${hv ?? "—"} ms</b> (noite anterior ${D.hrvPrev ?? "—"}). Faixa "equilibrado" da Garmin ${bal[0]}–${bal[1]} ms; o traço marca o limite "low" (${low}). A noite isolada é contexto: o sinal é a média de 7 dias abaixo da faixa; com a FC de repouso a subir (≥ mediana +3) é vermelho.`,
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Faixa verde 0,8–1,3; acima de 1,3 = sinal; abaixo de 0,8 só conta se durar 10 dias fora de taper.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Contexto: só acima de 1,5 conta como sinal (pico claro); abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
   let html = `<div class="gz-grid">
 ${gauge("hrv", "HRV", hv, hv ?? "—", 30, 70, hC, hS, bal, low)}
 ${gauge("rhr", "FC repouso", rv, rv ?? "—", 40, 60, rC, rS, null, rLim)}
-${gauge("acwr", "ACWR", av, av == null ? "—" : av.toFixed(2).replace(".", ","), .5, 1.6, aC, aS, [.8, 1.3], 1.3)}
+${gauge("acwr", "ACWR", av, av == null ? "—" : av.toFixed(2).replace(".", ","), .5, 1.6, aC, aS, [.8, 1.5], 1.5)}
 ${gauge("sono", "Sono", sl, sl == null ? "—" : hmS(sl), 4, 9, sC, sS, null, 5.5)}
 </div>
 <div class="gz-ctx">Contexto Garmin (não decide): prontidão ${D.readiness ?? "—"}${D.bodyBattery ? " · body battery " + D.bodyBattery : ""}${D.recoveryH ? " · recuperação " + D.recoveryH + " h" : ""}</div>${mChip()}
@@ -1093,10 +1093,10 @@ function renderProgresso() {
   if (DY.length > 1) { const n = DY.length, X = i => 4 + i * 92 / (n - 1), mx = Math.max(...DY.map(x => Math.max(x.atl, x.ctl * 1.3))) * 1.05, mn = Math.min(...DY.map(x => Math.min(x.atl, x.ctl * .8))) * .92, Y = v => 4 + (1 - (v - mn) / (mx - mn)) * 52;
     const band = DY.map((x, i) => `${X(i)},${Y(x.ctl * 1.3)}`).join(" ") + " " + DY.slice().reverse().map((x, j) => `${X(n - 1 - j)},${Y(x.ctl * .8)}`).join(" ");
     const last = DY[n - 1], ac = last.atl / last.ctl, acT = ac.toFixed(2).replace(".", ","), over = DY.slice(-10).filter(x => x.atl / x.ctl < .8).length;
-    const msg = ac > 1.3 ? `<b style="color:var(--orange)">Acima de 1,3 — é um sinal.</b> Conta para o veredicto da manhã: com outro sinal no mesmo dia, a qualidade desce a fácil.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.${ac > 1.2 ? " Perto do limite de 1,3: atenção às próximas 48 h." : ""}` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
+    const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — pico claro, é um sinal.</b> Conta para o veredicto da manhã: com outro sinal no mesmo dia, a qualidade desce a fácil.` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> A evidência não sustenta o 1,3 como gatilho (regra de 3 Dez 2026); vigia as próximas 48 h.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
     window.PGI.carga = DY.map(x => dayInfo(x.d));
     out.push(`<div class="pg-card pg-open"><div class="pg-top"><span class="pg-t">Carga de treino <span class="pg-tag">ACWR ${acT}</span></span><span class="pg-sub">${n} dias</span></div>
-      <svg viewBox="0 0 100 62" class="pg-load" preserveAspectRatio="none"><polygon points="${band}" fill="#5A6B8A33"/><polyline fill="none" stroke="var(--text)" stroke-width=".8" points="${DY.map((x, i) => `${X(i)},${Y(x.atl)}`).join(" ")}"/>${DY.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.atl)}" r="${i === n - 1 ? 1.8 : 1.1}" fill="${x.atl / x.ctl > 1.3 ? "var(--orange)" : i === n - 1 ? "var(--text)" : "var(--card)"}" stroke="var(--text)" stroke-width=".5" pointer-events="none"/><rect x="${X(i) - 46 / (n - 1)}" width="${92 / (n - 1)}" y="0" height="62" fill="transparent" data-pgk="carga" data-pgi="${i}"/>`).join("")}</svg>
+      <svg viewBox="0 0 100 62" class="pg-load" preserveAspectRatio="none"><polygon points="${band}" fill="#5A6B8A33"/><polyline fill="none" stroke="var(--text)" stroke-width=".8" points="${DY.map((x, i) => `${X(i)},${Y(x.atl)}`).join(" ")}"/>${DY.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.atl)}" r="${i === n - 1 ? 1.8 : 1.1}" fill="${x.atl / x.ctl > 1.5 ? "var(--orange)" : i === n - 1 ? "var(--text)" : "var(--card)"}" stroke="var(--text)" stroke-width=".5" pointer-events="none"/><rect x="${X(i) - 46 / (n - 1)}" width="${92 / (n - 1)}" y="0" height="62" fill="transparent" data-pgk="carga" data-pgi="${i}"/>`).join("")}</svg>
       ${axis(DY.map(x => dlab(x.d)).map((l, i) => i % 7 === (n - 1) % 7 ? l : ""))}
       <div class="pg-legend"><span><i style="background:#5A6B8A55"></i>faixa segura (0,8–1,3 × crónica)</span><span><i style="background:var(--text)"></i>carga aguda (7 dias)</span></div>
       <div class="pg-note" style="margin-top:6px">${msg}</div>
@@ -1255,7 +1255,7 @@ function morningHTML() {
   h += `<div class="card"><div class="mo-v"><div><div class="small" style="letter-spacing:2px">RELATÓRIO DA MANHÃ${M.time ? " · " + M.time : ""}</div>
 <div class="big" style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</div></div>
 <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${old ? "var(--sub)" : vc}">${M.signals ?? "—"}</div><div class="small">sina${M.signals === 1 ? "l" : "is"}</div></div></div>
-<div class="mo-pills">${pill(H.night == null || H.low == null ? null : H.night >= H.low, "HRV")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${pill(M.acwr == null ? null : M.acwr <= 1.3, "ACWR")}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
+<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${pill(M.acwr == null ? null : M.acwr <= 1.5, "ACWR")}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
   /* 3 anéis */
   h += `<div class="mo-rings">
 <div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
