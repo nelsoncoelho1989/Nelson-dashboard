@@ -757,7 +757,11 @@ function verdict() {
     const med = D.rhrMed28 || 48, low = D.hrvLow || 45, sl = D.sleepH;
     const sHrv = hrv != null && hrv < low, sRhr = rhr != null && rhr >= med + 5, sAcwr = acwr > 1.3, sSono = sl != null && sl < 5.5;
     const n = [sHrv, sRhr, sAcwr, sSono].filter(Boolean).length;
-    const hrv2 = sHrv && D.hrvPrev != null && D.hrvPrev < low;
+    // Regra de 3 Dez 2026: HRV abaixo do limite duas noites só é vermelho com outro sinal (FC repouso, ACWR, sono) ou com a média semanal abaixo da faixa ou o estado Garmin fora de BALANCED
+    const Mm = (D.morning && D.morning.asOf === todayISO() && D.morning.hrv) ? D.morning.hrv : {};
+    const balLo = (D.hrvBal && D.hrvBal[0]) || null;
+    const hrvExtra = sRhr || sAcwr || sSono || (Mm.avg7 != null && balLo != null && Mm.avg7 < balLo) || (Mm.status != null && Mm.status !== "BALANCED");
+    const hrv2 = sHrv && D.hrvPrev != null && D.hrvPrev < low && hrvExtra;
     const sono5 = sl != null && sl < 5;
     lvl = (n >= 2 || hrv2 || sono5) ? "rd" : n === 1 ? "am" : "ok";
     const hm = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
@@ -765,7 +769,7 @@ function verdict() {
     why.push(rhr == null ? "FC repouso sem dado" : `FC repouso ${rhr} bpm ${sRhr ? "≥" + (med + 5) + " (sinal)" : "<" + (med + 5)}`);
     why.push(`ACWR ${acwr} ${sAcwr ? ">1,3 (sinal)" : "≤1,3"}`);
     why.push(sl == null ? "sono sem dado (não conta)" : `sono ${hm(sl)} ${sono5 ? "<5h (sem intensidade)" : sSono ? "<5h30 (sinal)" : "≥5h30"}`);
-    criterio = `Critério v4.3: ${n} sinal(is). 1 = microajuste; 2 sinais, HRV abaixo do limite duas noites ou sono <5h = qualidade desce a fácil. Body Battery e readiness são só contexto. O aquecimento confirma ou corrige.`;
+    criterio = `Critério v4.8: ${n} sinal(is). 1 = microajuste; 2 sinais, HRV abaixo do limite duas noites com outro sinal (ou média semanal abaixo da faixa, ou estado Garmin fora de BALANCED) ou sono <5h = qualidade desce a fácil. Body Battery e readiness são só contexto. O aquecimento confirma ou corrige.`;
   }
   const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR"}[lvl];
   const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)"}[lvl];
@@ -871,7 +875,7 @@ function renderHoje() {
   const sC = sl == null ? N : sl < 5 ? R : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
-    hrv: `<b>HRV da noite: ${hv ?? "—"} ms</b> (noite anterior ${D.hrvPrev ?? "—"}). Faixa "equilibrado" da Garmin ${bal[0]}–${bal[1]} ms; o traço marca o limite "low" (${low}). Abaixo do limite = sinal; duas noites seguidas abaixo = vermelho.`,
+    hrv: `<b>HRV da noite: ${hv ?? "—"} ms</b> (noite anterior ${D.hrvPrev ?? "—"}). Faixa "equilibrado" da Garmin ${bal[0]}–${bal[1]} ms; o traço marca o limite "low" (${low}). Abaixo do limite = sinal; duas noites seguidas abaixo = vermelho só com outro sinal, média semanal abaixo da faixa ou estado Garmin fora de BALANCED.`,
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
     acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Faixa verde 0,8–1,3; acima de 1,3 = sinal; abaixo de 0,8 só conta se durar 10 dias fora de taper.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
