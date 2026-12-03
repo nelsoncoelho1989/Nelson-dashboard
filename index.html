@@ -752,14 +752,14 @@ function verdict() {
     why.push(`FC repouso ${rhr} bpm ${rhr <= 50 ? "≤50" : rhr < 54 ? "entre 51 e 53" : "≥54"}`);
     criterio = "Critério (até 25 Out): HRV e FC de repouso vs média 7 dias; a readiness e a recuperação Garmin são só contexto.";
   } else {
-    // Gatilhos v5.0 (3 Dez 2026): HRV pela média de 7 dias abaixo da faixa balanced (a noite isolada é contexto), FC repouso ≥ mediana 28 dias +5, sono <5h30, ACWR >1,5 (só picos claros).
+    // Gatilhos v5.1 (3 Dez 2026): HRV pela média de 7 dias abaixo da faixa balanced (a noite isolada é contexto), FC repouso ≥ mediana 28 dias +5, sono <5h30. O ACWR e o salto de volume são só contexto.
     // 1 sinal = amarelo; 2 sinais, ou HRV semanal abaixo da faixa com FC repouso ≥ mediana +3, = vermelho; sono <5 h = sem sessão intensa
     const med = D.rhrMed28 || 48, low = D.hrvLow || 45, sl = D.sleepH;
     const Mm = (D.morning && D.morning.asOf === todayISO() && D.morning.hrv) ? D.morning.hrv : {};
     const balLo = (Mm.bal && Mm.bal[0]) || (D.hrvBal && D.hrvBal[0]) || null;
     const avg7 = Mm.avg7 != null ? Mm.avg7 : null;
-    const sHrv = avg7 != null && balLo != null && avg7 < balLo, sRhr = rhr != null && rhr >= med + 5, sAcwr = acwr > 1.5, sSono = sl != null && sl < 5.5;
-    const n = [sHrv, sRhr, sAcwr, sSono].filter(Boolean).length;
+    const sHrv = avg7 != null && balLo != null && avg7 < balLo, sRhr = rhr != null && rhr >= med + 5, sSono = sl != null && sl < 5.5;
+    const n = [sHrv, sRhr, sSono].filter(Boolean).length;
     const hrvRhr = sHrv && rhr != null && rhr >= med + 3;
     const sono5 = sl != null && sl < 5;
     lvl = (n >= 2 || hrvRhr || sono5) ? "rd" : n === 1 ? "am" : "ok";
@@ -767,9 +767,9 @@ function verdict() {
     why.push(avg7 == null ? "HRV semanal sem dado (não conta)" : `HRV 7 dias ${avg7} ms ${sHrv ? "<" + balLo + " (sinal)" : "≥" + (balLo ?? "faixa")}`);
     if (hrv != null) why.push(`noite ${hrv} ms${hrv < low ? " (abaixo do limite, contexto)" : ""}`);
     why.push(rhr == null ? "FC repouso sem dado" : `FC repouso ${rhr} bpm ${sRhr ? "≥" + (med + 5) + " (sinal)" : "<" + (med + 5)}`);
-    why.push(`ACWR ${acwr} ${sAcwr ? ">1,5 (sinal)" : "≤1,5 (contexto)"}`);
+    if (acwr != null) why.push(`ACWR ${acwr} (contexto${acwr > 1.5 ? ", alto" : ""})`);
     why.push(sl == null ? "sono sem dado (não conta)" : `sono ${hm(sl)} ${sono5 ? "<5h (sem intensidade)" : sSono ? "<5h30 (sinal)" : "≥5h30"}`);
-    criterio = `Critério v5.0: ${n} sinal(is). 1 = microajuste; 2 sinais, HRV semanal abaixo da faixa com FC repouso a subir (≥ mediana +3) ou sono <5h = qualidade desce a fácil. A HRV de uma noite, o ACWR até 1,5, a Body Battery e a readiness são só contexto. O aquecimento confirma ou corrige.`;
+    criterio = `Critério v5.1: ${n} sinal(is) em 3 (HRV 7 dias, FC repouso, sono). 1 = microajuste; 2 sinais, HRV semanal abaixo da faixa com FC repouso a subir (≥ mediana +3) ou sono <5h = qualidade desce a fácil. A HRV de uma noite, o ACWR, o salto de volume, a Body Battery e a readiness são só contexto. O aquecimento confirma ou corrige.`;
   }
   const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR"}[lvl];
   const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)"}[lvl];
@@ -857,7 +857,7 @@ function renderHoje() {
   const next = PLAN.find(x => x.iso > t && x.status !== "done");
   const nextRace = D.races.find(r => daysUntil(r.dateISO) >= 0 && !["Provisória", "Concluída"].includes(r.prio));
 
-  /* mostradores dos 4 gatilhos (estilo Garmin): cor pela regra v4.3; tocar mostra o detalhe */
+  /* mostradores (estilo Garmin): 3 gatilhos v5.1 (HRV, FC repouso, sono) + ACWR como contexto; tocar mostra o detalhe */
   const med = D.rhrMed28 || 48, low = D.hrvLow || 45, bal = D.hrvBal || [48, 58], rLim = med + 5, sl = D.sleepH;
   const hmS = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
   const G = "var(--z1)", A = "var(--z3)", R = "var(--z5)", N = "var(--sub)";
@@ -871,13 +871,13 @@ function renderHoje() {
   const hv = D.hrv, rv = D.rhr, av = D.acwr != null ? +D.acwr : null;
   const hC = hv == null ? N : hv < low ? R : hv < bal[0] ? A : G, hS = hv == null ? "sem dado" : hv < low ? "sinal" : hv < bal[0] ? "abaixo da faixa" : "equilibrado";
   const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? "sem dado" : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto" : "normal";
-  const aC = av == null ? N : av > 1.5 ? R : (av > 1.3 || av < .8) ? A : G, aS = av == null ? "sem dado" : av > 1.5 ? "sinal" : av > 1.3 ? "contexto" : av < .8 ? "baixo" : "ótimo";
+  const aC = av == null ? N : (av > 1.3 || av < .8) ? A : G, aS = av == null ? "sem dado" : av > 1.5 ? "alto (contexto)" : av > 1.3 ? "a subir (contexto)" : av < .8 ? "baixo (contexto)" : "contexto";
   const sC = sl == null ? N : sl < 5 ? R : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV da noite: ${hv ?? "—"} ms</b> (noite anterior ${D.hrvPrev ?? "—"}). Faixa "equilibrado" da Garmin ${bal[0]}–${bal[1]} ms; o traço marca o limite "low" (${low}). A noite isolada é contexto: o sinal é a média de 7 dias abaixo da faixa; com a FC de repouso a subir (≥ mediana +3) é vermelho.`,
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Contexto: só acima de 1,5 conta como sinal (pico claro); abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,3 olha-se para a carga dos 7–14 dias; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
   let html = `<div class="gz-grid">
 ${gauge("hrv", "HRV", hv, hv ?? "—", 30, 70, hC, hS, bal, low)}
@@ -1249,13 +1249,13 @@ function morningHTML() {
   const vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--sub)";
   const S = M.sleep || {}, B = M.bb || {}, H = M.hrv || {}, R = M.rhr || {}, Q = M.ready || {};
   let h = old ? `<div class="alert">⚠ Relatório de ${d}: o check matinal de hoje ainda não correu ou falhou.</div>` : "";
-  /* veredicto + 4 gatilhos */
+  /* veredicto + 3 gatilhos v5.1 (o ACWR aparece como contexto, sem cor de sinal) */
   const rLim = R.med28 != null ? R.med28 + 5 : null;
   const pill = (ok, txt) => ok == null ? `<span style="color:var(--sub);border-color:var(--border)">${txt} · sem dado</span>` : `<span style="color:${ok ? "var(--z1)" : "var(--z5)"};border-color:${ok ? "#22C55E55" : "#EF444455"}">${ok ? "✓" : "●"} ${txt}</span>`;
   h += `<div class="card"><div class="mo-v"><div><div class="small" style="letter-spacing:2px">RELATÓRIO DA MANHÃ${M.time ? " · " + M.time : ""}</div>
 <div class="big" style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</div></div>
 <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${old ? "var(--sub)" : vc}">${M.signals ?? "—"}</div><div class="small">sina${M.signals === 1 ? "l" : "is"}</div></div></div>
-<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${pill(M.acwr == null ? null : M.acwr <= 1.5, "ACWR")}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
+<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${M.acwr == null ? "" : `<span style="color:var(--sub);border-color:var(--border)">ACWR ${String(M.acwr).replace(".", ",")} · contexto</span>`}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
   /* 3 anéis */
   h += `<div class="mo-rings">
 <div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
@@ -1288,11 +1288,11 @@ function morningHTML() {
 }
 
 /* ===== SAÚDE · indicador de sinais de doença · dados: D.illness (escrito pelo check matinal) =====
-   Contexto, não decide o treino: o veredicto do Hoje continua a ser pelos 4 gatilhos. */
+   Contexto, não decide o treino: o veredicto do Hoje continua a ser pelos 3 gatilhos. */
 const SD_BANDS = [
   {n: "Sem sinais", hi: 24, c: "var(--z1)", t: "Nada a apontar nos sinais da noite."},
   {n: "Atenção", hi: 44, c: "var(--z3)", t: "Sinais ligeiros. Vê como respondem as pernas no aquecimento."},
-  {n: "Elevado", hi: 64, c: "var(--z4)", t: "Sinais claros. Pesa isto com os 4 gatilhos antes de qualquer qualidade."},
+  {n: "Elevado", hi: 64, c: "var(--z4)", t: "Sinais claros. Pesa isto com os 3 gatilhos antes de qualquer qualidade."},
   {n: "Alto", hi: 84, c: "var(--z5)", t: "Sinais fortes. Se te sentes mal, não treines forte."},
   {n: "Muito provável", hi: 100, c: "#B4233A", t: "Muito provável que estejas a ficar doente. Se te sentes mal, folga."}];
 const SD_META = {
@@ -1368,14 +1368,73 @@ function applySheetRows(rows) {
   PLAN.sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
   return n;
 }
-function loadSheet() {
-  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=Dashboard&t=" + Date.now();
+/* ===== Sessões da folha "Plano" (a folha manda no plano; v5.1, 3 Dez 2026) =====
+   Colunas: A Data · B Dia · C Status · D Sessao · E Tipo · F Km alvo · G Ritmo alvo · H FC alvo · I Km real · J Tempo real · K Ritmo real · L FC media · M FC max · N Nota
+   Mesmo código no dia = atualiza estado, km, ritmo e FC (a nota embutida fica); código diferente = a linha da folha substitui o dia.
+   Corre antes das linhas S. da aba Dashboard, que continuam a ganhar. */
+function gviz(sheet) {
+  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheet) + "&t=" + Date.now();
   const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000));
   return Promise.race([fetch(url, {cache: "no-store"}).then(r => r.text()), timeout]).then(txt => {
     const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
     if (j.status !== "ok") throw new Error(j.status);
-    const rows = (j.table.rows || []).map(r => (r.c || []).map(c => c ? (c.v === null ? null : String(c.v)) : null));
-    SHEET_STATUS = "folha (" + applySheetRows(rows) + ")"; SHEET_OK_AT = Date.now();
+    return j.table.rows || [];
+  });
+}
+const cellTxt = c => !c ? "" : c.f != null ? String(c.f).trim() : c.v == null ? "" : String(c.v).trim();
+function planoISO(c) {
+  if (!c || c.v == null) return null;
+  const v = String(c.v), m = v.match(/^Date\((\d+),(\d+),(\d+)/);
+  if (m) return m[1] + "-" + String(+m[2] + 1).padStart(2, "0") + "-" + m[3].padStart(2, "0");
+  const t = (c.f != null ? String(c.f) : v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return t ? t[3] + "-" + t[2].padStart(2, "0") + "-" + t[1].padStart(2, "0") : null;
+}
+function applyPlanoRows(rows) {
+  let n = 0;
+  rows.forEach(r => {
+    const c = r.c || [], iso = planoISO(c[0]), code = cellTxt(c[3]);
+    if (!iso || !code) return;
+    const st = cellTxt(c[2]).toLowerCase(), tipo = cellTxt(c[4]);
+    const rest = /descanso/i.test(st) || /descanso/i.test(tipo) || /^DESCANSO/i.test(code);
+    const mode = rest ? "DESCANSO" : /prova/i.test(tipo) ? "PROVA" : /pacer/i.test(tipo) || /^PACER/i.test(code) ? "PACER" : /teste/i.test(tipo) ? "TESTE"
+      : /f[áa]cil|recupera/i.test(tipo) ? "FÁCIL" : "QUALIDADE";
+    const status = /feito|alterado|descanso/.test(st) ? "done" : "planned";
+    const ok = v => v && v !== "—" && v !== "-";
+    const km = cellTxt(c[5]).replace(",", "."), ritmo = cellTxt(c[6]), fc = cellTxt(c[7]);
+    const nFull = cellTxt(c[13]), nota = (nFull.match(/^.{1,160}?[.!?](?=\s|$)/) || [nFull.length > 160 ? nFull.slice(0, 157) + "…" : nFull])[0];   // 1.ª frase (a nota da folha pode ser a análise inteira)
+    const real = [cellTxt(c[8]) && cellTxt(c[8]) !== "0" ? cellTxt(c[8]) + " km" : "", cellTxt(c[9]), cellTxt(c[10]),
+      ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · ");
+    const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : code;   // sessão planeada trocada por descanso: o dia passa a descanso
+    const same = PLAN.filter(x => x.iso === iso && x.code === restCode);
+    if (same.length) {
+      same.forEach(x => {
+        x.status = status;
+        if (ok(km)) x.km = km;
+        if (ok(ritmo)) x.ritmo = ritmo;
+        if (ok(fc)) x.fc = fc;
+        x.detail = Object.assign({}, x.detail, ok(ritmo) ? {ritmo} : {}, ok(fc) ? {fc} : {}, status === "done" && real ? {real} : {});
+      });
+    } else {
+      for (let i = PLAN.length - 1; i >= 0; i--) if (PLAN[i].iso === iso) PLAN.splice(i, 1);
+      const icon = mode === "DESCANSO" ? "😴" : mode === "PROVA" ? "🏁" : mode === "PACER" ? "🎯" : mode === "TESTE" ? "🧪"
+        : mode === "FÁCIL" ? (/^REC/i.test(code) ? "🦵" : "🏃") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "⛰️" : "⚡";
+      const d = new Date(iso + "T00:00:00"), dia = cellTxt(c[1]) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
+      PLAN.push({day: dia + " " + d.getDate(), iso, code: restCode, km: rest ? "0" : ok(km) ? km : "", status, icon, mode, ritmo, fc, nota,
+        detail: Object.assign({ritmo, fc}, status === "done" && real ? {real} : {})});
+    }
+    n++;
+  });
+  PLAN.sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
+  return n;
+}
+function loadSheet() {
+  const plano = gviz("Plano").catch(err => { console.warn("Folha Plano:", err); return null; });
+  const dash = gviz("Dashboard");
+  return Promise.all([plano, dash.catch(err => err)]).then(([pRows, dRows]) => {
+    const np = pRows ? applyPlanoRows(pRows) : 0;
+    if (dRows instanceof Error) throw dRows;
+    const rows = dRows.map(r => (r.c || []).map(c => c ? (c.v === null ? null : String(c.v)) : null));
+    SHEET_STATUS = "folha (" + applySheetRows(rows) + (pRows ? " · plano " + np : " · plano indisponível") + ")"; SHEET_OK_AT = Date.now();
   }).catch(err => { if (!SHEET_OK_AT) SHEET_STATUS = "embutido · folha indisponível"; console.warn("Folha:", err); });
 }
 function renderAll() {
