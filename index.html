@@ -559,7 +559,7 @@ function renderHoje() {
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH[0]}–${balH[1]} ms (zona verde do mostrador). Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,3 olha-se para a carga dos 7–14 dias; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
   let html = `<div class="gz-grid">
 ${gauge("hrv", "HRV 7 dias", h7, h7 ?? "—", 30, 70, hC, hS, balH, null)}
@@ -667,7 +667,7 @@ function renderProvas() {
 <div class="kv"><span>Pontos por prova</span><span>1.º 15 · 2.º 14 … 15.º+ 1</span></div>
 <div class="kv"><span>Classificação final</span><span>soma, sem descarte</span></div>
 <div class="kv"><span>Desempate</span><span>melhores posições</span></div>
-<div class="kv"><span>Escalão / distância</span><span>M35 · estrada 10 km · cross pelo regulamento de cada prova (Belas 7,5 km)</span></div>
+<div class="kv"><span>Escalão / distância</span><span>M35 · a de cada prova, pelo regulamento específico (Almargem 9,5 km · Belas 7,5 km · milhas 1609 m)</span></div>
 <div class="kv"><span>Ordem de chegada</span><span>por tempo de tiro</span></div>
 <div class="kv" style="margin-top:8px"><span>Prémios finais</span><span>M35: troféu top 3 · vales 75/50/25 € (por escalão)</span></div>
 <div style="margin-top:8px">Margem: 5 faltas em 12, mas cada falta custa os pontos que ia somar. Em 2026 só há 2 provas (29 Nov, 5 Dez); as outras 10 são em 2027.</div>
@@ -740,7 +740,7 @@ function renderProgresso() {
   if (DY.length > 1) { const n = DY.length, X = i => 4 + i * 92 / (n - 1), mx = Math.max(...DY.map(x => Math.max(x.atl, x.ctl * 1.3))) * 1.05, mn = Math.min(...DY.map(x => Math.min(x.atl, x.ctl * .8))) * .92, Y = v => 4 + (1 - (v - mn) / (mx - mn)) * 52;
     const band = DY.map((x, i) => `${X(i)},${Y(x.ctl * 1.3)}`).join(" ") + " " + DY.slice().reverse().map((x, j) => `${X(n - 1 - j)},${Y(x.ctl * .8)}`).join(" ");
     const last = DY[n - 1], ac = last.atl / last.ctl, acT = ac.toFixed(2).replace(".", ","), over = DY.slice(-10).filter(x => x.atl / x.ctl < .8).length;
-    const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — pico claro, é um sinal.</b> Conta para o veredicto da manhã: com outro sinal no mesmo dia, a qualidade desce a fácil.` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> A evidência não sustenta o 1,3 como gatilho (regra de 3 Dez 2026); vigia as próximas 48 h.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
+    const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — assinalado.</b> Continua a ser contexto, não sinal: não entra no veredicto da manhã. Lê primeiro a carga real dos 7–14 dias (provas e pacers).` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> Sem alerta pela v5.1; vê se há provas ou pacers seguidos.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
     window.PGI.carga = DY.map(x => dayInfo(x.d));
     out.push(`<div class="pg-card pg-open"><div class="pg-top"><span class="pg-t">Carga de treino <span class="pg-tag">ACWR ${acT}</span></span><span class="pg-sub">${n} dias</span></div>
       <svg viewBox="0 0 100 62" class="pg-load" preserveAspectRatio="none"><polygon points="${band}" fill="#5A6B8A33"/><polyline fill="none" stroke="var(--text)" stroke-width=".8" points="${DY.map((x, i) => `${X(i)},${Y(x.atl)}`).join(" ")}"/>${DY.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.atl)}" r="${i === n - 1 ? 1.8 : 1.1}" fill="${x.atl / x.ctl > 1.5 ? "var(--orange)" : i === n - 1 ? "var(--text)" : "var(--card)"}" stroke="var(--text)" stroke-width=".5" pointer-events="none"/><rect x="${X(i) - 46 / (n - 1)}" width="${92 / (n - 1)}" y="0" height="62" fill="transparent" data-pgk="carga" data-pgi="${i}"/>`).join("")}</svg>
@@ -777,7 +777,7 @@ function renderProgresso() {
     `<div class="pg-dots">${EX.slice(-10).map(e => `<span style="background:${e.ok ? "var(--teal)" : "var(--orange)"}"></span>`).join("")}</div>`,
     `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
     <table class="pg-tab">${EX.slice().reverse().map(e => `<tr><td>${dlab(e.d)}</td><td>${e.s}</td><td style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</td></tr><tr><td></td><td colspan="2" class="pg-dim">${e.t}</td></tr>`).join("")}</table>
-    <div class="pg-note">O teto é o campo que controla cada sessão: FC 147 nos fáceis, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.</div>`, "ponto cego"));
+    <div class="pg-note">O teto é o campo que controla cada sessão: ritmo 4:46 nos fáceis até 50' (FC 147 como travão), FC 147 nos fáceis longos e shakeouts, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.</div>`, "ponto cego"));
 
   // Distribuição de carga (Garmin)
   const L = P.load;
