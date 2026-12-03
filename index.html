@@ -413,6 +413,19 @@ const GOAL = {txt:"sub-40:00 nos 10 km", targetS:2400, bestS:2386, bestTxt:"39:4
   /* critérios: manter alinhados com o campo dist da Volkswagen Run em D.races */
   crit:[["39:46 chip","VDOT oficial 52,3 (fórmula Daniels)"],["≤ 39:19 chip","sobe para VDOT 53 (10 km plano e limpo)"],["estimado 52,8–53,5","potencial com ritmo uniforme; só como estimativa"]]};
 
+/* ===== Textos da folha "Textos" (regras e notas fixas; editar uma célula muda o painel, sem código) =====
+   Colunas: A Secção · B Rótulo · C Texto. Linhas da mesma secção ficam pela ordem da folha.
+   Sem a folha (ou secção vazia), usa-se o texto de reserva escrito aqui no código. */
+let TX = {};
+const txRows = (sec, dflt) => (TX[sec] && TX[sec].length) ? TX[sec] : dflt;
+const txOne = (sec, dflt) => { const r = TX[sec]; return r && r.length ? r.map(x => x[1]).filter(Boolean).join(" ") : dflt; };
+function applyTextosRows(rows) {
+  const t = {};
+  rows.forEach(r => { const c = r.c || [], sec = cellTxt(c[0]), lab = cellTxt(c[1]), txt = cellTxt(c[2]);
+    if (!sec || (!lab && !txt) || /^sec[çc][ãa]o$/i.test(sec)) return; (t[sec] = t[sec] || []).push([lab, txt]); });
+  TX = t; return Object.keys(t).length;
+}
+
 /* ===== utilitários ===== */
 const WDN = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const isoOf = dt => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
@@ -559,7 +572,7 @@ function renderHoje() {
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH[0]}–${balH[1]} ms (zona verde do mostrador). Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
     rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}; o traço marca o limiar de sinal (${String(rLim).replace(".", ",")} = mediana +5).`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,3 olha-se para a carga dos 7–14 dias; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
   let html = `<div class="gz-grid">
 ${gauge("hrv", "HRV 7 dias", h7, h7 ?? "—", 30, 70, hC, hS, balH, null)}
@@ -662,22 +675,18 @@ function renderProvas() {
   const later = up.filter(r => daysUntil(r.dateISO) > 60);
   const laterHTML = later.length ? `<details><summary>Mais à frente · ${later.length} provas</summary><div class="body" style="padding:0">${later.map(r => `
 <div class="race-row" style="border-left:3px solid ${r.col}"><div class="race-top"><div><div class="race-prio">${clsTxt(r)}</div><div class="race-name">${r.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div><div class="race-dist">${r.dist}</div></div><div><div class="race-date" style="color:${r.col}">${r.date}</div><div class="race-days">em ${daysUntil(r.dateISO)} dias</div></div></div></div>`).join("")}</div></details>` : "";
+  const TROFEU_REGRAS = [["Mínimo para classificar", "7 das 12 provas"], ["Pontos por prova", "1.º 15 · 2.º 14 … 15.º+ 1"], ["Classificação final", "soma, sem descarte"], ["Desempate", "melhores posições"],
+    ["Escalão / distância", "M35 · a de cada prova, pelo regulamento específico (Almargem 9,5 km · Belas 7,5 km · milhas 1609 m)"], ["Ordem de chegada", "por tempo de tiro"],
+    ["Prémios finais", "M35: troféu top 3 · vales 75/50/25 € (por escalão)"], ["", "Margem: 5 faltas em 12, mas cada falta custa os pontos que ia somar. Em 2026 só há 2 provas (29 Nov, 5 Dez); as outras 10 são em 2027."],
+    ["", "Prémio na cerimónia exige presença, senão perde-se. Clube: só o da inscrição federada."]];
   const rulesHTML = `<details><summary>Regras do Troféu Sintra 26/27</summary><div class="body"><div class="small" style="line-height:1.6">
-<div class="kv"><span>Mínimo para classificar</span><span><b style="color:var(--gold)">7 das 12</b> provas</span></div>
-<div class="kv"><span>Pontos por prova</span><span>1.º 15 · 2.º 14 … 15.º+ 1</span></div>
-<div class="kv"><span>Classificação final</span><span>soma, sem descarte</span></div>
-<div class="kv"><span>Desempate</span><span>melhores posições</span></div>
-<div class="kv"><span>Escalão / distância</span><span>M35 · estrada 10 km · cross pelo regulamento de cada prova (Belas 7,5 km)</span></div>
-<div class="kv"><span>Ordem de chegada</span><span>por tempo de tiro</span></div>
-<div class="kv" style="margin-top:8px"><span>Prémios finais</span><span>M35: troféu top 3 · vales 75/50/25 € (por escalão)</span></div>
-<div style="margin-top:8px">Margem: 5 faltas em 12, mas cada falta custa os pontos que ia somar. Em 2026 só há 2 provas (29 Nov, 5 Dez); as outras 10 são em 2027.</div>
-<div style="margin-top:6px">Prémio na cerimónia exige presença, senão perde-se. Clube: só o da inscrição federada.</div>
+${txRows("Troféu · regras", TROFEU_REGRAS).map(([k, v]) => k ? `<div class="kv"><span>${k}</span><span>${v}</span></div>` : `<div style="margin-top:6px">${v}</div>`).join("")}
 </div></div></details>`;
   p.innerHTML = `
 <div class="goal"><div class="k">Objetivo · ${GOAL.txt}</div>
 <div class="big"><b>${gap > 0 ? "+" + gap : "−" + Math.abs(gap)} s</b><span>melhor do ano ${GOAL.bestTxt} · ${GOAL.bestWhen}</span></div>
-<div class="small">Sub-40 cumprido na Volkswagen: chip 39:46, 14 s abaixo dos 40:00. Próximo marco: chip ≤39:19 num 10 km plano e limpo (VDOT 53).</div>
-<div class="crit">${GOAL.crit.map(c => `<span>${c[0]}</span><span>${c[1]}</span>`).join("")}</div></div>
+<div class="small">${txOne("Objetivo · resumo", "Sub-40 cumprido na Volkswagen: chip 39:46, 14 s abaixo dos 40:00. Próximo marco: chip ≤39:19 num 10 km plano e limpo (VDOT 53).")}</div>
+<div class="crit">${txRows("Objetivo · critérios", GOAL.crit).map(c => `<span>${c[0]}</span><span>${c[1]}</span>`).join("")}</div></div>
 ${next ? `<div class="card" style="border:2px solid #FF542244;text-align:center;padding:16px 14px"><div style="color:var(--sub);font-size:9px;letter-spacing:3px">DIAS ATÉ ${next.name.toUpperCase()}</div><div style="color:var(--orange);font-size:60px;font-weight:900;font-family:'Courier New',monospace;line-height:1.1">${daysUntil(next.dateISO)}</div><div style="color:var(--sub);font-size:11px">${next.dist.split(" · ")[0]}</div></div>` : ""}
 <div class="st"><div class="bar" style="background:var(--gold)"></div><span class="label">Calendário de provas e compromissos</span></div>
 <div class="card" style="padding:0">${up.filter(r => daysUntil(r.dateISO) <= 60).map(r => `
@@ -740,7 +749,7 @@ function renderProgresso() {
   if (DY.length > 1) { const n = DY.length, X = i => 4 + i * 92 / (n - 1), mx = Math.max(...DY.map(x => Math.max(x.atl, x.ctl * 1.3))) * 1.05, mn = Math.min(...DY.map(x => Math.min(x.atl, x.ctl * .8))) * .92, Y = v => 4 + (1 - (v - mn) / (mx - mn)) * 52;
     const band = DY.map((x, i) => `${X(i)},${Y(x.ctl * 1.3)}`).join(" ") + " " + DY.slice().reverse().map((x, j) => `${X(n - 1 - j)},${Y(x.ctl * .8)}`).join(" ");
     const last = DY[n - 1], ac = last.atl / last.ctl, acT = ac.toFixed(2).replace(".", ","), over = DY.slice(-10).filter(x => x.atl / x.ctl < .8).length;
-    const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — pico claro, é um sinal.</b> Conta para o veredicto da manhã: com outro sinal no mesmo dia, a qualidade desce a fácil.` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> A evidência não sustenta o 1,3 como gatilho (regra de 3 Dez 2026); vigia as próximas 48 h.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
+    const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — assinalado.</b> Continua a ser contexto, não sinal: não entra no veredicto da manhã. Lê primeiro a carga real dos 7–14 dias (provas e pacers).` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> Sem alerta pela v5.1; vê se há provas ou pacers seguidos.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
     window.PGI.carga = DY.map(x => dayInfo(x.d));
     out.push(`<div class="pg-card pg-open"><div class="pg-top"><span class="pg-t">Carga de treino <span class="pg-tag">ACWR ${acT}</span></span><span class="pg-sub">${n} dias</span></div>
       <svg viewBox="0 0 100 62" class="pg-load" preserveAspectRatio="none"><polygon points="${band}" fill="#5A6B8A33"/><polyline fill="none" stroke="var(--text)" stroke-width=".8" points="${DY.map((x, i) => `${X(i)},${Y(x.atl)}`).join(" ")}"/>${DY.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.atl)}" r="${i === n - 1 ? 1.8 : 1.1}" fill="${x.atl / x.ctl > 1.5 ? "var(--orange)" : i === n - 1 ? "var(--text)" : "var(--card)"}" stroke="var(--text)" stroke-width=".5" pointer-events="none"/><rect x="${X(i) - 46 / (n - 1)}" width="${92 / (n - 1)}" y="0" height="62" fill="transparent" data-pgk="carga" data-pgi="${i}"/>`).join("")}</svg>
@@ -777,7 +786,7 @@ function renderProgresso() {
     `<div class="pg-dots">${EX.slice(-10).map(e => `<span style="background:${e.ok ? "var(--teal)" : "var(--orange)"}"></span>`).join("")}</div>`,
     `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
     <table class="pg-tab">${EX.slice().reverse().map(e => `<tr><td>${dlab(e.d)}</td><td>${e.s}</td><td style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</td></tr><tr><td></td><td colspan="2" class="pg-dim">${e.t}</td></tr>`).join("")}</table>
-    <div class="pg-note">O teto é o campo que controla cada sessão: FC 147 nos fáceis, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.</div>`, "ponto cego"));
+    <div class="pg-note">${txOne("Nota · tetos", "O teto é o campo que controla cada sessão: ritmo 4:46 nos fáceis até 50' (FC 147 como travão), FC 147 nos fáceis longos e shakeouts, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.")}</div>`, "ponto cego"));
 
   // Distribuição de carga (Garmin)
   const L = P.load;
@@ -812,7 +821,7 @@ function renderProgresso() {
     <div class="pg-note">LTHR do plano ${D.lthr || "163–165"} · limiar ${D.ltPace || "4:05"}/km (T 4:03–4:07). As zonas do relógio são outras (Z2 desde 132, Z3 150, Z4 158, Z5 168): em cada análise diz-se qual se usa.</div>`;
   out.push(card("Limiar e zonas", ll ? `${ll.hr} <small>bpm · ${mmss(ll.pace)}/km</small>` : `${D.lthr || "—"} <small>bpm LTHR</small>`, ll ? `${dlab(ll.d)} · ${P.ltPower || ""}` : "referência do plano", "",
     `${zonas}${!LT.length ? "" : `<table class="pg-tab" style="margin-top:8px"><tr><th>Data</th><th>FC</th><th>Ritmo</th><th>Origem</th></tr>${LT.slice().reverse().map(x => `<tr><td>${dlab(x.d)}</td><td>${x.hr}</td><td>${mmss(x.pace)}</td><td>${x.src || ""}</td></tr>`).join("")}</table>`}
-    <div class="pg-note">Deteção automática da Garmin em provas. Referência do plano: LTHR 163–165, limiar 4:03–4:07. Muda o plano só com calibração confirmada por ti. [Garmin]</div>`, "Garmin"));
+    <div class="pg-note">${txOne("Nota · limiar", "Deteção automática da Garmin em provas. Referência do plano: LTHR 163–165, limiar 4:03–4:07. Muda o plano só com calibração confirmada por ti.")} [Garmin]</div>`, "Garmin"));
 
   // VO2max e previsões
   const v = P.vo2 || {}, pr = P.pred || {}, dv = v.now != null && v.start != null ? dec(v.now - v.start) : null;
@@ -824,7 +833,7 @@ function renderProgresso() {
   const VD = P.vdot;
   if (VD) out.push(card("VDOT", `${dec(VD.official)} <small>oficial · estimado ${VD.est}</small>`, `próximo patamar ${dec(VD.next)}: chip ≤${VD.nextTime} num 10 km plano`, "",
     `<div class="gauge-wrap">${renderVDOTGauge(VD.official, D.vdotEst)}</div>${(D.raceTrend || []).length > 1 ? renderRaceTrendChart(D.raceTrend, VD.official) : ""}<table class="pg-tab"><tr><th>Prova</th><th>Chip</th><th>VDOT (fórmula)</th></tr>${(VD.hist || []).slice().reverse().map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td><td>${dec(h[2])}</td></tr>`).join("")}</table>
-    <div class="pg-note">O oficial sai só da fórmula Daniels sobre o chip de um 10 km plano (prova A ou teste formal). Calor, subida e ritmo irregular ficam no estimado. Ritmos de treino em vigor: T 4:03–4:07 · 10K 3:56–4:00 · I 3:41–3:46.</div>`, "oficial"));
+    <div class="pg-note">${txOne("Nota · VDOT e ritmos", "O oficial sai só da fórmula Daniels sobre o chip de um 10 km plano (prova A ou teste formal). Calor, subida e ritmo irregular ficam no estimado. Ritmos de treino em vigor: T 4:03–4:07 · 10K 3:56–4:00 · I 3:41–3:46.")}</div>`, "oficial"));
 
   // Próximas calibrações
   const CA = (P.calib || []).filter(c => c[0] > todayISO());
@@ -933,6 +942,8 @@ function morningHTML() {
   const old = M.asOf !== t, d = M.asOf ? M.asOf.slice(8) + "/" + M.asOf.slice(5, 7) : "";
   const vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--sub)";
   const S = M.sleep || {}, B = M.bb || {}, H = M.hrv || {}, R = M.rhr || {}, Q = M.ready || {};
+  /* ACWR: um só valor, o da Garmin (carga aguda ÷ crónica do estado de treino, igual a D.acwr); decisão de 3 Dez 2026 */
+  const ACWR_G = D.acwr != null ? +D.acwr : M.acwr, ACUTE_G = D.acwr != null && D.short && D.short.acwrNote ? ((String(D.short.acwrNote).match(/aguda (\d+)/) || [])[1] || M.acute) : M.acute;
   let h = old ? `<div class="alert">⚠ Relatório de ${d}: o check matinal de hoje ainda não correu ou falhou.</div>` : "";
   /* veredicto + 3 gatilhos v5.1 (o ACWR aparece como contexto, sem cor de sinal) */
   const rLim = R.med28 != null ? R.med28 + 5 : null;
@@ -940,7 +951,7 @@ function morningHTML() {
   h += `<div class="card"><div class="mo-v"><div><div class="small" style="letter-spacing:2px">RELATÓRIO DA MANHÃ${M.time ? " · " + M.time : ""}</div>
 <div class="big" style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</div></div>
 <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${old ? "var(--sub)" : vc}">${M.signals ?? "—"}</div><div class="small">sina${M.signals === 1 ? "l" : "is"}</div></div></div>
-<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${M.acwr == null ? "" : `<span style="color:var(--sub);border-color:var(--border)">ACWR ${String(M.acwr).replace(".", ",")} · contexto</span>`}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
+<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${ACWR_G == null ? "" : `<span style="color:var(--sub);border-color:var(--border)">ACWR ${Number(ACWR_G).toFixed(2).replace(".", ",")} · contexto</span>`}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
   /* 3 anéis */
   h += `<div class="mo-rings">
 <div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
@@ -949,7 +960,7 @@ function morningHTML() {
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
   if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
-<div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR</small><b>${M.acwr == null ? "—" : Number(M.acwr).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${M.acute ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
+<div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR (Garmin)</small><b>${ACWR_G == null ? "—" : Number(ACWR_G).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${ACUTE_G ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
   /* sono */
   const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
   h += `<div class="st"><div class="bar" style="background:${moCol(S.score, [40, 60, 80])}"></div><span class="label">Sono · ${moHM(S.h)}${S.start ? " · " + S.start + "–" + S.end : ""}</span></div><div class="card">`;
@@ -1148,13 +1159,15 @@ function applyAll(src) {
   const np = src.plano ? applyPlanoRows(src.plano) : 0;
   const nd = applySheetRows(src.dash.map(r => (r.c || []).map(c => c ? (c.v === null ? null : String(c.v)) : null)));
   const nr = src.provas ? applyProvasRows(src.provas) : 0;   // depois da aba: a folha Provas ganha à cópia D.races
+  TX = {}; if (src.textos) applyTextosRows(src.textos);
   if (np) { const k = weekKm(weekOf(todayISO())[0]); D.weekDone = Math.round(k.real * 10) / 10; if (k.plan) D.weekTarget = Math.round(k.plan * 10) / 10; }
   return nd + " · plano " + (src.plano ? np : "indisponível") + " · provas " + (src.provas ? nr : "indisponível");
 }
 function loadSheet() {
   const soft = name => gviz(name).catch(err => { console.warn("Folha " + name + ":", err); return null; });
-  return Promise.all([soft("Plano"), gviz("Dashboard"), soft("Provas")]).then(([plano, dash, provas]) => {
-    const src = {at: Date.now(), dash, plano: plano || (CACHED && CACHED.plano) || null, provas: provas || (CACHED && CACHED.provas) || null};
+  return Promise.all([soft("Plano"), gviz("Dashboard"), soft("Provas"), soft("Textos")]).then(([plano, dash, provas, textos]) => {
+    const src = {at: Date.now(), dash, plano: plano || (CACHED && CACHED.plano) || null, provas: provas || (CACHED && CACHED.provas) || null,
+      textos: textos || (CACHED && CACHED.textos) || null};
     SHEET_STATUS = "folha (" + applyAll(src) + ")"; SHEET_OK_AT = Date.now(); SHEET_FAILED = false; CACHED = src;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(src)); } catch (e) { console.warn("Cópia local:", e); }
   }).catch(err => { SHEET_FAILED = true; if (CACHED) { try { applyAll(CACHED); } catch (e) {} } console.warn("Folha:", err); });
