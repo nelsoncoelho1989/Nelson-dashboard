@@ -942,6 +942,8 @@ function morningHTML() {
   const old = M.asOf !== t, d = M.asOf ? M.asOf.slice(8) + "/" + M.asOf.slice(5, 7) : "";
   const vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--sub)";
   const S = M.sleep || {}, B = M.bb || {}, H = M.hrv || {}, R = M.rhr || {}, Q = M.ready || {};
+  /* ACWR: um só valor, o da Garmin (carga aguda ÷ crónica do estado de treino, igual a D.acwr); decisão de 3 Dez 2026 */
+  const ACWR_G = D.acwr != null ? +D.acwr : M.acwr, ACUTE_G = D.acwr != null && D.short && D.short.acwrNote ? ((String(D.short.acwrNote).match(/aguda (\d+)/) || [])[1] || M.acute) : M.acute;
   let h = old ? `<div class="alert">⚠ Relatório de ${d}: o check matinal de hoje ainda não correu ou falhou.</div>` : "";
   /* veredicto + 3 gatilhos v5.1 (o ACWR aparece como contexto, sem cor de sinal) */
   const rLim = R.med28 != null ? R.med28 + 5 : null;
@@ -949,7 +951,7 @@ function morningHTML() {
   h += `<div class="card"><div class="mo-v"><div><div class="small" style="letter-spacing:2px">RELATÓRIO DA MANHÃ${M.time ? " · " + M.time : ""}</div>
 <div class="big" style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</div></div>
 <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${old ? "var(--sub)" : vc}">${M.signals ?? "—"}</div><div class="small">sina${M.signals === 1 ? "l" : "is"}</div></div></div>
-<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${M.acwr == null ? "" : `<span style="color:var(--sub);border-color:var(--border)">ACWR ${String(M.acwr).replace(".", ",")} · contexto</span>`}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
+<div class="mo-pills">${pill(H.avg7 == null || !H.bal ? null : H.avg7 >= H.bal[0], "HRV 7d")}${pill(R.v == null || rLim == null ? null : R.v < rLim, "FC repouso")}${ACWR_G == null ? "" : `<span style="color:var(--sub);border-color:var(--border)">ACWR ${Number(ACWR_G).toFixed(2).replace(".", ",")} · contexto</span>`}${pill(S.h == null ? null : S.h >= 5.5, "Sono")}</div></div>`;
   /* 3 anéis */
   h += `<div class="mo-rings">
 <div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
@@ -958,7 +960,7 @@ function morningHTML() {
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
   if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
-<div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR</small><b>${M.acwr == null ? "—" : Number(M.acwr).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${M.acute ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
+<div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR (Garmin)</small><b>${ACWR_G == null ? "—" : Number(ACWR_G).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${ACUTE_G ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
   /* sono */
   const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
   h += `<div class="st"><div class="bar" style="background:${moCol(S.score, [40, 60, 80])}"></div><span class="label">Sono · ${moHM(S.h)}${S.start ? " · " + S.start + "–" + S.end : ""}</span></div><div class="card">`;
