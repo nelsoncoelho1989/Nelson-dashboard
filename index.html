@@ -706,6 +706,13 @@ function renderProgresso() {
   const pane = document.getElementById("pane-progresso"), P = D.progress;
   if (!P || !P.weeks || !P.weeks.length) { pane.innerHTML = '<div class="card small">Sem dados de progresso.</div>'; return; }
   const W = P.weeks, last = W[W.length - 1], full = W.slice(0, -1);
+  /* semana corrente: o sono e a HRV só ficam na folha quando a revisão de domingo fecha a semana; até lá, calcula-se das noites do relatório da manhã */
+  { const MN = (D.morning && D.morning.nights) || [], end = new Date(last.w + "T00:00:00"); end.setDate(end.getDate() + 7);
+    const endISO = end.toISOString().slice(0, 10), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
+    const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    const hs = ns.map(n => n.h).filter(v => v != null), vs = ns.map(n => n.hrv).filter(v => v != null);
+    if (last.sl == null && hs.length) { last.sl = Math.round(avg(hs) * 100) / 100; last.lt6 = hs.filter(h => h < 6).length; last.slLive = hs.length; }
+    if (last.hrv == null && vs.length) last.hrv = Math.round(avg(vs)); }
   window.PGI = {};
   const mmss = s => s == null ? "—" : Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
   const dlab = iso => { const d = new Date(iso + "T00:00:00"); return d.getDate() + "/" + (d.getMonth() + 1); };
@@ -803,7 +810,7 @@ function renderProgresso() {
 
   // Sono
   const slW = W.filter(x => x.sl != null), s4 = full.slice(-4).filter(x => x.sl != null), s4a = s4.reduce((a, x) => a + x.sl, 0) / (s4.length || 1);
-  out.push(card("Sono", `${hm(last.sl)} <small>média esta semana</small>`, `${last.lt6 ?? 0} noite(s) abaixo de 6 h · média das 4 anteriores ${hm(s4a)}`, spark(W.map(x => x.sl), "var(--purple)"),
+  out.push(card("Sono", `${hm(last.sl)} <small>média esta semana</small>`, `${last.slLive ? last.slLive + " noite(s) até hoje · " : ""}${last.lt6 ?? 0} abaixo de 6 h · média das 4 anteriores ${hm(s4a)}`, spark(W.map(x => x.sl), "var(--purple)"),
     bars(W.map(x => x.sl), "#9B59FF", labels, v => v == null ? "" : dec(v), 6, "sono", W.map(x => `<b>Semana de ${dlab(x.w)}</b> · sono médio ${hm(x.sl)} · ${x.lt6 ?? 0} noite(s) &lt;6 h · HRV ${x.hrv || "—"} · ${Math.round(x.km)} km`)) +
     `<table class="pg-tab"><tr><th>Semana</th><th>Média</th><th>&lt;6 h</th><th>HRV</th><th>km</th></tr>${slW.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${hm(x.sl)}</td><td>${x.lt6}</td><td>${x.hrv || "—"}</td><td>${Math.round(x.km)}</td></tr>`).join("")}</table>
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
