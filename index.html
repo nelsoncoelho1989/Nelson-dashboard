@@ -471,6 +471,80 @@ details.tlr>summary .ax::before{content:"";position:absolute;left:8px;top:14px;b
 .tl>details.tlr:last-child>summary .ax::before{display:none;}
 .tl .tl-r .ax i{border-width:2px;border-style:solid;}
 .body .kv span[style*="monospace"]{font-family:var(--num)!important;font-size:15px;font-weight:700;}
+/* ===== Tema "Performance" (linguagem visual do protótipo do ChatGPT, aplicada ao Running OS · 7 Dez 2026) ===== */
+:root{
+--bg:#0b1115; --card:#131e24; --card2:#0d161b; --border:#2b3c43; --line:#22323a; --rail:#34474f;
+--orange:#c8f169; --teal:#72d7c8; --gold:#ffbd78; --purple:#b6a6ff;
+--text:#edf4f1; --sub:#91a4a7; --dim:#3a4d54;
+--z1:#72d7c8; --z2:#a9ecd9; --z3:#ffbd78; --z4:#ff9f6e; --z5:#ff817a;
+--num:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--r:19px; --r-s:12px; --panel:linear-gradient(145deg,#17252b,#111a20);
+}
+body{background:radial-gradient(ellipse at 75% -12%,#21413d 0,transparent 36%) no-repeat,var(--bg);background-attachment:fixed;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.num,.vh .vw,.sg-v,.ss-code,.ss-km,.wh .big,.trio b,.rh .nm,.rh .cd,.rc .cd,.goal .big b,.ph .big b,.cmp-r b,.pg-big,.tf-big,.mo-kv b,.sd-v b,.mo-v .big,.wk7 .k,.tl-r .d b,details.tlr>summary .d b,details.tlr .km,.season-r .dt,.vol .v,.wkc-v,.pg-rv b,.sh h2,.pg-head,.pg-sec,.st .label,.sh-h .t,.today .code,.race-date{font-weight:850;letter-spacing:-.04em;}
+.sh h2,.pg-sec,.st .label{font-size:17px;letter-spacing:-.02em;text-transform:none;}
+/* cabeçalho e navegação */
+.hd{background:#0b1115e6;border-bottom-color:var(--border);}
+.wm{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--sub);}
+.wm span{color:var(--orange);}
+.who{font-size:11px;}
+.badge{color:var(--orange);background:#27371f;border-color:#536a3c;}
+.refreshBtn{background:var(--card2);border-color:var(--border);}
+.nav{background:#0a1115ed;border-top-color:var(--border);padding:7px 6px calc(7px + env(safe-area-inset-bottom));}
+.nav button{border-radius:12px;min-height:54px;padding:7px 0 8px;}
+.nav button.active{background:#27372c;color:var(--orange);}
+.nav button.active::before{display:none;}
+/* cartões: painéis com gradiente e contorno */
+.pn,.sigs,.ss,.rc,.goal,.ph,.cmp,.card,.pg-card,.mo-ring,.mr,.wk7 div{background:var(--panel);border:1px solid var(--border);}
+.ss.nx{background:transparent;}
+details>summary{background:var(--panel);border:1px solid var(--border);}
+details[open]>summary{border-bottom-color:transparent;}
+details>.body{background:#111a20;border:1px solid var(--border);border-top:1px solid var(--line);}
+details.tlr>summary,.why>summary,.pg-card summary,.mr summary,details.sess>summary{border:0;background:transparent;}
+details.tlr>.body,.why>.body,details.sess>.body{border:0;}
+details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
+.chip,.trio div,.rule,.pv,.pg-info,.gz-info,.card2{background:var(--card2);border:1px solid var(--line);}
+.pbar,.dist,.sb{background:#22323a;}
+/* Hoje: bloco principal como no protótipo */
+.vh{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:20px 18px;margin-bottom:4px;}
+.vh .vw{font-size:44px;line-height:1;margin:12px 0 10px;}
+.vh .vs{font-size:19px;letter-spacing:-.02em;}
+.vh .vx{color:#b7c5c3;}
+.vh .vc{color:var(--gold);}
+.sg-v{font-size:30px;}
+.sb .bd{background:#72d7c833;}
+.sb .dt{border-color:#131e24;}
+.ss::before{width:4px;}
+.ss-code{font-size:24px;letter-spacing:-.03em;}
+.ss-km{font-size:40px;}
+.ss-real{color:var(--teal);}
+.alert{background:#ffbd7814;border-color:#ffbd7855;color:#ffd1a0;}
+.wk7 div.now{box-shadow:none;border-color:var(--orange);background:#1b2922;}
+.rc .cd,.rh .cd{color:var(--orange);}
+/* Semana */
+.wh .big{font-size:56px;}
+.wh .big small{font-size:22px;letter-spacing:-.02em;}
+.pbar i{background:var(--orange);}
+.wkc-p i.dn{background-image:linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.25));}
+.vol .p i{background-image:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.3));}
+/* Provas: destaque verde como o cartão de prova do protótipo */
+.rh{background:linear-gradient(110deg,#2b3d2c,#17251f);border:1px solid #536d3d;}
+.rh .eb{color:var(--orange);}
+.rh .nm{font-size:28px;letter-spacing:-.04em;}
+.rh .cd{font-size:72px;}
+.goal .k{color:var(--gold);}
+.tf-tabs button.on{background:var(--orange);border-color:var(--orange);color:#18210e;}
+.tf-tab tr.me td{background:#c8f16914;}
+/* Progresso e Saúde */
+.ph .big b{font-size:68px;}
+.ph .big span em{color:var(--orange);}
+.pg-tag{color:var(--orange);background:#c8f1691f;}
+.mo-hrv .band{background:#72d7c822;border-color:#72d7c866;}
+.eb{letter-spacing:.15em;font-weight:850;font-size:10.5px;}
+.mode{border-radius:999px;}
+.vh .vw{font-size:clamp(30px,10.5vw,44px);word-break:break-word;}
+.ss-code{font-size:clamp(19px,5.6vw,24px);line-height:1.12;}
+.ss-km{font-size:clamp(32px,9vw,40px);}
 
 </style>
 </head>
@@ -478,7 +552,7 @@ details.tlr>summary .ax::before{content:"";position:absolute;left:8px;top:14px;b
 <body>
 <div class="wrap">
 <header class="hd"><div class="hd-in">
-<div class="brand"><div class="wm">RUNNING<span>OS</span></div><div class="who">Nelson Performance · M35</div></div>
+<div class="brand"><div class="wm">RUNNING <span>OS</span></div><div class="who">Nelson Performance · M35</div></div>
 <div class="hd-r"><span class="badge" id="statusBadge"></span><button class="refreshBtn" id="forceRefreshBtn" aria-label="Atualizar" title="Atualizar: recarrega a página e volta a ler as folhas">↻</button></div>
 </div><div class="stamp" id="stamp"></div></header>
 <main class="content">
