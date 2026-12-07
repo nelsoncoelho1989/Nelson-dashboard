@@ -941,7 +941,8 @@ function renderProvas() {
   const clsTxt = r => r.cls || /conclu|compromisso|prova [ab]/i.test(r.prio || "") ? r.prio : `<span style="color:var(--gold)">⚠ sem classe A/B/C · ${r.prio || "—"}</span>`;
   const gap = GOAL.bestS - GOAL.targetS;
   const inDays = n => n === 0 ? "hoje" : n === 1 ? "amanhã" : "em " + n + " dias";
-  let html = "";
+  /* Troféu Sintra e marcas no topo, como antes (pedido dele, 7 Dez) */
+  let html = `<div class="sh" style="margin-top:4px"><h2>Troféu Sintra</h2><span>resultados e marcas</span></div>${trofeuMarcasHTML()}<div class="sh"><h2>Próximas</h2><span>calendário</span></div>`;
   if (hero) { const dd = daysUntil(hero.dateISO);
     html += `<div class="rh"><div class="eb">Próxima prova · ${hero.date}</div><div class="nm">${hero.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div>
 <div class="row"><div>${clsChip(hero)}<div class="small" style="margin-top:6px">${clsTxt(hero)}</div></div><div class="cd">${dd}<small>${dd === 0 ? "hoje" : dd === 1 ? "dia" : "dias"}</small></div></div>
@@ -963,7 +964,6 @@ function renderProvas() {
 <div class="crit">${txRows("Objetivo · critérios", GOAL.crit).map(c => `<span>${c[0]}</span><span>${c[1]}</span>`).join("")}</div></div>`;
 
   /* Troféu Sintra e marcas (antes eram desenhados pelo Progresso dentro deste separador) */
-  html += `<div class="sh"><h2>Resultados</h2><span>Troféu Sintra e marcas</span></div>${trofeuMarcasHTML()}`;
 
   const TROFEU_REGRAS = [["Mínimo para classificar", "7 das 12 provas"], ["Pontos por prova", "1.º 15 · 2.º 14 … 15.º+ 1"], ["Classificação final", "soma, sem descarte"], ["Desempate", "melhores posições"],
     ["Escalão / distância", "M35 · a de cada prova, pelo regulamento específico (Almargem 9,5 km · Belas 7,5 km · milhas 1609 m)"], ["Ordem de chegada", "por tempo de tiro"],
