@@ -276,6 +276,205 @@ rect.sel{fill:#FFFFFF12;}
 .mo-sd li em{font-style:normal;color:var(--sub);font-size:9px;width:30px;text-align:right;}
 .n3{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.n3:last-of-type{border-bottom:0}.n3d{width:46px;flex:none;font-size:11px;color:var(--sub);padding-top:2px}.n3c{flex:1;font-size:12px;font-weight:700;min-width:0}.n3c .mode{margin-left:4px}.n3c .small{font-weight:400}
 .tf{padding:12px 14px}.tf-big{font-size:28px;font-weight:900;color:var(--orange);line-height:1.1;margin:2px 0}.tf-big small{font-size:12px;color:var(--sub);font-weight:600}.tf-tabs{display:flex;gap:6px;margin:10px 0 6px}.tf-tabs button{flex:1;padding:7px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--sub);font-size:11px;font-weight:700}.tf-tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}.tf-note{font-size:9.5px;color:var(--gold);margin-bottom:4px}.tf-tab{width:100%;border-collapse:collapse;font-size:11px}.tf-tab th{color:var(--sub);font-weight:600;text-align:left;font-size:9px;padding:5px 3px;border-bottom:1px solid var(--border)}.tf-tab td{padding:6px 3px;border-bottom:1px solid var(--border)}.tf-tab tr.me td{background:#FF54221f;font-weight:700}.tf-tab tr.tf-dim td{color:var(--sub)}.tf-tab tr.tf-tot td{border-bottom:0;font-weight:700}.tf-pos{display:inline-block;min-width:20px;text-align:center;border-radius:6px;padding:1px 4px;font-weight:800}
+
+/* Nelson Running Dashboard — visual redesign v1
+   Skin CSS only: append this block at the END of the existing <style> in index.html.
+   No JavaScript, data, Google Sheets, cache, calculations or rendering logic is changed. */
+
+:root{
+  --bg:#080b12;
+  --card:#101722;
+  --card2:#171f2d;
+  --border:#263247;
+  --orange:#ff6638;
+  --teal:#24d6b0;
+  --purple:#a78bfa;
+  --gold:#f3c64e;
+  --text:#edf3fb;
+  --sub:#93a1b5;
+  --dim:#46536a;
+  --z1:#28c98b;
+  --z2:#8dd9a9;
+  --z3:#f1ce5a;
+  --z4:#ff985b;
+  --z5:#f06b78;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(48,75,111,.25),transparent 42%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(82px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:560px;min-height:100svh}
+.header{
+  padding:15px 18px 13px;
+  background:rgba(12,17,26,.94);
+  border-bottom:1px solid rgba(112,132,162,.16);
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+  backdrop-filter:blur(18px);
+}
+.header-top{align-items:center;gap:12px}
+.header-top>div:first-child{position:relative;padding-left:49px;min-height:42px;display:flex;flex-direction:column;justify-content:center}
+.header-top>div:first-child:before{
+  content:"NC";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+  color:#17120e;font-weight:950;font-size:13px;letter-spacing:-.5px;
+  background:linear-gradient(145deg,#ffb05b,#ff5a2c);
+  box-shadow:0 5px 16px rgba(255,102,56,.2);
+}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#91a0b5;font-weight:750}
+.name{font-size:16px;line-height:1.15;letter-spacing:-.45px;color:#f5f7fb}
+.stamp{font-size:10px;letter-spacing:.1px;color:#8492a7;line-height:1.35;margin-top:4px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  border-radius:999px;padding:5px 9px;font-size:9px;letter-spacing:.45px;
+  background:rgba(36,214,176,.10);border:1px solid rgba(36,214,176,.28);
+  color:#55e2c2;
+}
+.refreshBtn{border:1px solid var(--border);background:#151e2b;color:#b1bed0;border-radius:9px;padding:6px 10px;font-size:10px}
+.content{padding:17px 14px 30px}
+.pane{animation:panelIn .22s ease-out}
+@keyframes panelIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.st{gap:9px;margin:17px 2px 11px}
+.st .bar{width:4px;height:17px;border-radius:4px}
+.st .label{font-size:10px;letter-spacing:1.55px;color:#9aa8bb}
+.card,.verdict,.today,.goal,.gauge-wrap,.pg-card{
+  background:linear-gradient(155deg,rgba(23,32,46,.98),rgba(14,20,30,.98));
+  border:1px solid rgba(111,132,163,.18);
+  border-radius:17px;
+  box-shadow:0 8px 24px rgba(0,0,0,.13);
+}
+.card{padding:15px;margin-bottom:12px}
+.card2{background:#1b2636;border-radius:11px}
+.note,.rule{background:#182232;border:1px solid rgba(111,132,163,.12);border-radius:11px;color:#aab7c9;font-size:11px}
+.note b,.rule b{color:var(--orange)}
+.metric,.tile,.gz,.pg-info{
+  background:rgba(8,13,21,.58);
+  border:1px solid rgba(111,132,163,.15);
+  border-radius:13px;
+}
+.metric{padding:12px 11px}
+.metric .mlabel,.tile .tl{font-size:9px;letter-spacing:1.1px;color:#91a0b5}
+.metric .mval{font-size:22px;color:#f3f6fb;letter-spacing:-.7px}
+.metric .msub{font-size:10px;color:#8998ad}
+.tiles{gap:8px}
+.tile{padding:12px 8px}
+.tile .tv{font-size:24px;color:#f3f6fb}
+.verdict{padding:17px;margin-bottom:12px}
+.verdict .vk{font-size:9px;letter-spacing:1.6px;color:#9aa8bb}
+.verdict .vv{font-size:32px;letter-spacing:-1px}
+.verdict .vr{font-size:12px;color:#a8b5c7}
+.today{padding:16px;margin-bottom:12px;border-color:rgba(255,102,56,.42);background:linear-gradient(145deg,rgba(68,39,31,.72),rgba(16,23,34,.98) 72%)}
+.today .k{font-size:10px;letter-spacing:1.5px}
+.today .code{font-size:24px;letter-spacing:-.6px}
+.today .meta{font-size:12px;color:#aab7c8}
+.chip{background:#202b3c;color:#e6edf7;border:1px solid rgba(122,144,176,.13);border-radius:8px;padding:6px 9px}
+.chip small{color:#92a1b6}
+.alert{border-radius:12px;padding:12px 13px;line-height:1.55;background:rgba(243,198,78,.09);border-color:rgba(243,198,78,.24);font-size:11px}
+.goal{padding:16px;border-color:rgba(243,198,78,.32);background:linear-gradient(145deg,rgba(71,56,25,.5),rgba(16,23,34,.98) 75%)}
+.goal .big b{font-size:36px}
+.weekstrip{gap:6px}
+.wd{border-radius:11px;padding:8px 0;background:#111a27}
+.wd.now{background:rgba(255,102,56,.09);border-color:var(--orange)}
+.wd .k{font-size:10px}
+.session-row{padding:12px 10px;gap:2px}
+.session-row.today{background:rgba(255,102,56,.08)}
+.sday{font-size:10px;color:#a1aec0}
+.scode{font-size:12px;font-weight:650;color:#e8eef7}
+.skm{font-size:10px;color:#a0aec0}
+.stag{border-radius:999px;padding:3px 7px;font-size:9px;letter-spacing:.2px}
+.race-row{padding:14px}
+.race-name{font-size:14px;font-weight:750}
+.race-prio{font-size:9px;letter-spacing:1.2px}
+.race-dist{font-size:11px;color:#9ba9bc}
+.race-date{font-size:13px}
+.gz-grid{gap:7px}
+.gz{padding:9px 5px;border-radius:14px}
+.gz.sel{border-color:rgba(255,255,255,.42);background:#1a2535}
+.gz .gl{font-size:9px}
+.gz .gs{font-size:10px}
+.gz-info{background:#172231;border:1px solid rgba(111,132,163,.15);border-radius:12px;padding:11px 12px;font-size:11px}
+.pv{background:#192434;border-radius:12px;padding:12px}
+.pv-h .t{font-size:9px;letter-spacing:1.2px}
+.pv-row{grid-template-columns:42px 1fr 90px;gap:8px}
+.pv-row .l{font-size:9px}
+.pv-track{height:9px;border-radius:99px}
+.pv-band{border-radius:99px}
+.pv-dot{width:10px;height:10px}
+.pg-head{font-size:15px;letter-spacing:-.2px;margin:6px 2px 14px}
+.pg-head span{font-size:10px;color:#91a0b5}
+.pg-sec{font-size:9px;letter-spacing:1.6px;margin:18px 2px 9px}
+.pg-card{border-radius:15px;margin-bottom:11px;overflow:hidden}
+.pg-card summary{padding:14px 15px}
+.pg-t{font-size:12px}
+.pg-big{font-size:25px;letter-spacing:-.6px}
+.pg-sub{font-size:10px;color:#9aa8bb}
+.pg-detail{padding:6px 15px 15px}
+.pg-tab{font-size:11px}
+.pg-tab th{font-size:9px}
+.pg-tab td{padding:7px 3px}
+.pg-open{padding:14px 15px}
+.pg-ring{width:112px;height:112px}
+.pg-rv b{font-size:24px}
+.pg-day{font-size:10px}
+.pg-load{height:145px}
+.sd-g{padding:17px 14px}
+.sd-act{font-size:12px;color:#e4ebf5}
+.sd-meta{font-size:10px}
+.sd-m{padding:12px 0}
+.sd-mh{font-size:12px}
+.sd-v b{font-size:17px}
+.sd-h{height:62px}
+.small{font-size:10px;color:#9aa8bb;line-height:1.55}
+.footer{font-size:9px;letter-spacing:1px;color:#58667d}
+
+/* Navegação inferior: cinco destinos com estado ativo claro e área de toque maior */
+.nav{
+  background:rgba(11,16,25,.96);
+  border-top:1px solid rgba(111,132,163,.2);
+  box-shadow:0 -10px 28px rgba(0,0,0,.28);
+  backdrop-filter:blur(18px);
+  padding-top:5px;
+  padding-bottom:calc(5px + env(safe-area-inset-bottom));
+}
+.nav-in{max-width:560px}
+.nav button{
+  min-height:55px;gap:4px;padding:7px 1px 5px;
+  font-size:9px;letter-spacing:.35px;color:#8593a8;
+  text-transform:none;border-radius:12px;margin:0 2px;
+  transition:background .18s ease,color .18s ease;
+}
+.nav button .ic{font-size:18px}
+.nav button.active{
+  color:#ff8058;
+  background:linear-gradient(180deg,rgba(255,102,56,.15),rgba(255,102,56,.045));
+}
+.nav button:active{transform:scale(.97)}
+
+/* Conteúdo e legibilidade em ecrãs pequenos */
+@media(min-width:561px){
+  /* adaptado: a navegação continua fixa em baixo, por isso o corpo mantém a folga (o pacote punha 0 e o fim de cada página ficava tapado) */
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .wrap{max-width:760px}
+  .header{padding-left:22px;padding-right:22px}
+  .content{padding:22px}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,760px);border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:16px 16px 0 0}
+  .nav-in{max-width:none}
+}
+@media(max-width:360px){
+  .content{padding-left:10px;padding-right:10px}
+  .card{padding:12px}
+  .metric{padding:10px 8px}
+  .metric .mval{font-size:19px}
+  .nav button{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 
