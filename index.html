@@ -545,6 +545,19 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .vh .vw{font-size:clamp(30px,10.5vw,44px);word-break:break-word;}
 .ss-code{font-size:clamp(19px,5.6vw,24px);line-height:1.12;}
 .ss-km{font-size:clamp(32px,9vw,40px);}
+/* legibilidade: tracking negativo só nos números grandes; unidades e rótulos com espaçamento normal */
+.num,.vh .vw,.sg-v,.ss-code,.ss-km,.wh .big,.trio b,.rh .nm,.rh .cd,.rc .cd,.goal .big b,.ph .big b,.pg-big,.tf-big,.mo-v .big{letter-spacing:-.02em;}
+.vh .vw{letter-spacing:-.01em;}
+:is(.num,.sg-v,.ss-km,.wh .big,.rh .cd,.rc .cd,.goal .big b,.ph .big b,.pg-big,.tf-big,.mo-v .big,.cmp-r b,.wkc-v,.pg-rv b,.vol .v) :is(small,em,span){letter-spacing:0;font-weight:600;}
+.pg-big span{font-size:16px;line-height:1.25;}
+.sh h2,.pg-head,.pg-sec,.st .label,.sh-h .t,.today .code,.race-date,.season-r .dt,.season-r .dt small,.wk7 .k,.cmp-r b,.wkc-v,.vol .v,.sd-v b,.mo-kv b,.vs,.vh .vs,.tl-r .d b,details.tlr>summary .d b,details.tlr .km,.pg-rv b{letter-spacing:0;}
+.pg-head span{font-size:12.5px;font-weight:500;}
+/* mínimo 11 px nos rótulos pequenos */
+.eb,.mode,.badge,.race-prio,.chip small,.pg-tag,.pg-axis span,.sd-ax span,.mo-n div,.mo-ring .k,.mk,.cmp-r span,.wk7 .d,.w,.mt,.tk em,th,.st small{font-size:11px;}
+.eb{letter-spacing:1.2px;}
+.stamp,.who,.pg-legend span,.sd-leg span,.sd-mh,.mo-pills span,.td.pg-dim,.sg-n,.tf-note{font-size:12px;}
+.pane .tk em,.pane .trio small,.pane .vol .w,.pane .tf-tab th,.pane table th,.pane .mo-kv small,.pane .mk,.pane .mr .mt,.pane .sd-v small{font-size:11px;}
+.pane .mk{letter-spacing:1.2px;}
 
 </style>
 </head>
