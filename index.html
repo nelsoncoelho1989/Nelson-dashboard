@@ -941,14 +941,16 @@ function renderProvas() {
   const clsTxt = r => r.cls || /conclu|compromisso|prova [ab]/i.test(r.prio || "") ? r.prio : `<span style="color:var(--gold)">⚠ sem classe A/B/C · ${r.prio || "—"}</span>`;
   const gap = GOAL.bestS - GOAL.targetS;
   const inDays = n => n === 0 ? "hoje" : n === 1 ? "amanhã" : "em " + n + " dias";
-  /* Troféu Sintra e marcas no topo, como antes (pedido dele, 7 Dez) */
-  let html = `<div class="sh" style="margin-top:4px"><h2>Troféu Sintra</h2><span>resultados e marcas</span></div>${trofeuMarcasHTML()}<div class="sh"><h2>Próximas</h2><span>calendário</span></div>`;
+  let html = "";
   if (hero) { const dd = daysUntil(hero.dateISO);
     html += `<div class="rh"><div class="eb">Próxima prova · ${hero.date}</div><div class="nm">${hero.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div>
 <div class="row"><div>${clsChip(hero)}<div class="small" style="margin-top:6px">${clsTxt(hero)}</div></div><div class="cd">${dd}<small>${dd === 0 ? "hoje" : dd === 1 ? "dia" : "dias"}</small></div></div>
 <div class="ds">${hero.dist}</div>${goalLine(hero)}</div>`; }
   if (aRace && aRace !== hero) { const dd = daysUntil(aRace.dateISO);
     html += `<div class="rc" style="margin-top:0"><div><div class="eb" style="margin-bottom:4px;color:var(--orange)">Prova A · ${aRace.date}</div><div class="n">${aRace.name}</div><div class="small">${cut(aRace.dist, 120)}</div></div><div class="cd">${dd}<small>dias</small></div></div>`; }
+
+  /* Troféu Sintra e marcas logo a seguir à próxima prova (pedido dele, 7 Dez) */
+  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados e marcas</span></div>${trofeuMarcasHTML()}`;
 
   /* época: linha do tempo das provas dos próximos 60 dias, cor = classe */
   const near = up.filter(r => daysUntil(r.dateISO) <= 60), later = up.filter(r => daysUntil(r.dateISO) > 60);
