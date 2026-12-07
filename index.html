@@ -516,6 +516,25 @@ details.sess>summary{padding:10px 12px 10px 11px;}
 .rule-d>.rule>div:nth-child(2){margin-top:0!important;}
 .today.today-next .meta{font-size:13px;}
 
+
+/* ---- Redesign 2026 · ronda 4 (capturas do protótipo): mosaicos de topo e barras por dia ---- */
+.wk-3,.kpi3,.rh-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.wk-3{margin-top:10px;}
+.wk-3 div,.rh-tiles div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px;font-weight:800;letter-spacing:-.2px;min-width:0;overflow-wrap:anywhere;}
+.wk-3 small,.rh-tiles small,.kpi3 small{display:block;font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);margin-bottom:2px;}
+.wk-l{display:none;}
+details.sess>summary{position:relative;padding-bottom:14px;}
+.sbar{position:absolute;left:66px;right:44px;bottom:6px;height:3px;border-radius:3px;background:var(--line);overflow:hidden;}
+.sbar i{display:block;height:100%;border-radius:3px;background:var(--mc);}
+.race-hero{flex-wrap:wrap;}
+.rh-main{flex:1;}
+.rh-tiles{flex-basis:100%;margin-top:4px;}
+.rh-tiles div{font-size:13.5px;}
+.kpi3{margin:0 0 12px;}
+.kpi3>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0;}
+.kpi3 b{font-size:22px;font-weight:800;letter-spacing:-.4px;}
+.kpi3 em{font-style:normal;font-size:11px;color:var(--sub);font-weight:500;margin-left:3px;}
+
 /* ---- ecrãs muito estreitos (≤360 px) ---- */
 @media (max-width:360px){
   .content{padding:12px 10px 24px;}
@@ -921,12 +940,13 @@ function renderSemana() {
     /* Redesign 2026: resumo da semana (km feitos da folha Plano sobre os planeados; sessões feitas sobre as planeadas, sem descansos) */
     const kmDone = items.reduce((a, x) => a + (x.kmReal || 0), 0), runs = items.filter(x => modeOf(x) !== "DESCANSO"), nDone = runs.filter(x => x.status === "done").length;
     const pct = tot > 0 ? Math.min(100, kmDone / tot * 100) : 0, f1 = v => (Math.round(v * 10) / 10).toString().replace(".", ",");
-    const sum = `<div class="wk-sum"><div class="wk-top"><div class="wk-n"><b>${f1(kmDone)}</b><span>/ ${f1(tot)} km</span></div><div class="wk-s"><b>${nDone}</b><span>/ ${runs.length} sessões</span></div></div><div class="wk-bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="wk-l"><span>feito</span><span>planeado</span></div></div>`;
+    const sum = `<div class="wk-sum"><div class="wk-top"><div class="wk-n"><b>${f1(kmDone)}</b><span>/ ${f1(tot)} km</span></div><div class="wk-s"><b>${nDone}</b><span>/ ${runs.length} sessões</span></div></div><div class="wk-3"><div><small>Planeado</small>${f1(tot)} km</div><div><small>Realizado</small>${f1(kmDone)} km</div><div><small>Progresso</small>${Math.round(pct)}%</div></div></div>`;
+    const kmMax = Math.max(1, ...items.map(x => Math.max(parseFloat(String(x.km).replace("~", "").replace(",", ".")) || 0, x.kmReal || 0)));
     return `<div class="st"><div class="bar" style="background:var(--orange)"></div><span class="label">${title} · ≈${tot.toFixed(0)} km planeados</span></div>${sum}${execSummary(items)}
 <div class="card" style="padding:0;overflow:hidden">${items.map(x => {
       const m = modeOf(x), isT = x.iso === t;
       const dp = String(x.day || "").split(" ");
-      return `<details class="sess${isT ? " is-today" : ""}${x.status === "done" ? " is-done" : ""}" style="--mc:${modeColor(m)}"><summary><span class="sday"><b>${dp[0] || ""}</b>${dp[1] || ""}</span><span class="sdot" style="background:${isT && x.status !== "done" ? "var(--orange)" : statusColor(x.status)}"></span><span style="flex:1;font-size:13.5px;${isT ? "color:var(--orange);font-weight:700" : ""}">${x.icon} ${x.code}${modeTag(m)}</span><span class="skm">${x.status === "done" && x.kmReal != null && modeOf(x) !== "DESCANSO" ? `<b>${String(x.kmReal).replace(".", ",")}</b><small> / ${String(x.km).replace(".", ",")}</small>` : String(x.km).replace(".", ",")} km</span>${x.status === "done" ? glyphHTML(x) : ""}</summary>
+      return `<details class="sess${isT ? " is-today" : ""}${x.status === "done" ? " is-done" : ""}" style="--mc:${modeColor(m)}"><summary><span class="sday"><b>${dp[0] || ""}</b>${dp[1] || ""}</span><span class="sdot" style="background:${isT && x.status !== "done" ? "var(--orange)" : statusColor(x.status)}"></span><span style="flex:1;font-size:13.5px;${isT ? "color:var(--orange);font-weight:700" : ""}">${x.icon} ${x.code}${modeTag(m)}</span><span class="sbar"><i style="width:${(((x.status === "done" && x.kmReal != null ? x.kmReal : parseFloat(String(x.km).replace("~", "").replace(",", ".")) || 0)) / kmMax * 100).toFixed(1)}%;opacity:${x.status === "done" ? 1 : .45}"></i></span><span class="skm">${x.status === "done" && x.kmReal != null && modeOf(x) !== "DESCANSO" ? `<b>${String(x.kmReal).replace(".", ",")}</b><small> / ${String(x.km).replace(".", ",")}</small>` : String(x.km).replace(".", ",")} km</span>${x.status === "done" ? glyphHTML(x) : ""}</summary>
 <div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}</div></details>`;
     }).join("")}</div>`;
   };
@@ -958,7 +978,7 @@ ${txRows("Troféu · regras", TROFEU_REGRAS).map(([k, v]) => k ? `<div class="kv
 </div></div></details>`;
   /* Redesign 2026: a próxima prova abre a página (contagem decrescente), seguida da prova A se for outra */
   const r0 = up[0], d0 = r0 ? daysUntil(r0.dateISO) : null;
-  const hero = !r0 ? "" : `<div class="race-hero" style="--rc:${r0.col}"><div class="rh-main"><div class="rh-k">Próxima prova · ${clsTxt(r0)}</div><div class="rh-name">${r0.name}</div><div class="rh-meta">${r0.date} · ${r0.dist.split(" · ")[0]}</div></div><div class="rh-cd"><b>${d0}</b><span>${d0 === 0 ? "hoje" : d0 === 1 ? "dia" : "dias"}</span></div></div>`;
+  const hero = !r0 ? "" : `<div class="race-hero" style="--rc:${r0.col}"><div class="rh-main"><div class="rh-k">Próxima prova · ${clsTxt(r0)}</div><div class="rh-name">${r0.name}</div></div><div class="rh-cd"><b>${d0}</b><span>${d0 === 0 ? "hoje" : d0 === 1 ? "dia" : "dias"}</span></div><div class="rh-tiles"><div><small>Distância</small>${r0.dist.split(" · ")[0].replace(/\s*\(.*?\)\s*/g, " ").trim()}</div><div><small>Classe</small>${r0.cls || "—"}</div><div><small>Data</small>${r0.date}</div></div></div>`;
   const legend = `<div class="cls-leg"><span><i style="background:#FF5422"></i>A · teto</span><span><i style="background:#2FB67C"></i>B · específica</span><span><i style="background:#F5A623"></i>C · compromisso</span><span><i style="background:#9B59FF"></i>sem classe</span></div>`;
   p.innerHTML = `<div id="pv-top">${hero}${next && next !== r0 ? `<div class="card a-count"><div class="ac-k">Dias até ${next.name}</div><div class="ac-n">${daysUntil(next.dateISO)}</div><div class="ac-d">${next.dist.split(" · ")[0]} · ${next.date}</div></div>` : ""}</div>
 <div class="goal"><div class="k">Objetivo · ${GOAL.txt}</div>
@@ -1178,7 +1198,11 @@ function renderProgresso() {
 
   const pv = document.getElementById("pane-provas");
   if (pv && prov.length) { const old = document.getElementById("pg-provas"); if (old) old.remove(); const top = document.getElementById("pv-top"); (top || pv).insertAdjacentHTML(top ? "afterend" : "afterbegin", `<div id="pg-provas"><div class="pg-sec" style="margin-top:4px">Resultados</div>${prov.join("")}</div>`); }
-  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + out.join("");
+  /* Redesign 2026: 3 números de topo (km da semana da folha Plano, VDOT oficial, VO2max da Garmin) */
+  const f1k = v => v == null || v === "" ? "—" : String(Math.round(+v * 10) / 10).replace(".", ",");
+  const vd = (P.vdot && P.vdot.official) ?? D.vdot, vo = (P.vo2 || {}).now ?? D.vo2max;
+  const kpi = `<div class="kpi3"><div><small>Semana</small><b>${f1k(D.weekDone)}<em>/ ${f1k(D.weekTarget)} km</em></b></div><div><small>VDOT oficial</small><b>${vd == null ? "—" : String(vd).replace(".", ",")}</b></div><div><small>VO2max · Garmin</small><b>${vo == null ? "—" : String(vo).replace(".", ",")}</b></div></div>`;
+  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + kpi + out.join("");
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-tf]"); if (!b) return; const box = b.closest(".tf");
   box.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("on", x === b)); box.querySelectorAll("[data-tfp]").forEach(x => x.style.display = x.dataset.tfp === b.dataset.tf ? "" : "none"); });
