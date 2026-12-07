@@ -503,6 +503,19 @@ details.sess>summary{padding:10px 12px 10px 11px;}
 .pg-bars{height:130px;}
 .pg-load{height:150px;}
 
+
+/* ---- Redesign 2026 · ronda 3 (protótipo): realizado em mosaicos, valores maiores, regra da próxima sessão recolhida ---- */
+.chips.real{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.chips.real .chip,.chip-km{font-size:18px;font-weight:800;letter-spacing:-.3px;}
+.chips .chip{min-height:58px;}
+.rule-d{margin:12px 0 0;}
+.rule-d>summary{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;color:var(--orange);}
+.rule-d[open]>summary{border-radius:12px 12px 0 0;}
+.rule-d>.rule{margin-top:0;border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0;}
+.rule-d>.rule>b:first-child{display:none;}
+.rule-d>.rule>div:nth-child(2){margin-top:0!important;}
+.today.today-next .meta{font-size:13px;}
+
 /* ---- ecrãs muito estreitos (≤360 px) ---- */
 @media (max-width:360px){
   .content{padding:12px 10px 24px;}
@@ -781,6 +794,14 @@ ${r.now ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(-
 ${r.note ? `<div style="margin-top:6px;color:var(--gold)">${r.note}</div>` : ""}</div>`;
 }
 
+/* Redesign 2026: o realizado da folha Plano ("7,5 km · 00:40:02 · 5:20/km · FC 137/156") em mosaicos; texto livre fica como texto */
+function realTiles(real) {
+  const parts = String(real || "").split(" · ").map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2 || parts.length > 5 || parts.some(x => x.length > 18)) return null;
+  const lab = x => /km$/.test(x) && !/\/km/.test(x) ? ["Distância", x] : /^\d{1,2}:\d{2}(:\d{2})?$/.test(x) ? ["Tempo", x.replace(/^00:/, "")] : /\/km/.test(x) ? ["Ritmo", x] : /^FC\s/.test(x) ? ["FC méd/máx · bpm", x.replace(/^FC\s/, "")] : ["", x];
+  return `<div class="chips real">${parts.map(lab).map(([k, v]) => `<div class="chip"><small>${k || "—"}</small>${v}</div>`).join("")}</div>`;
+}
+const ruleFold = r => `<details class="rule-d"><summary>${r.title}</summary>${ruleHTML(r)}</details>`;
 /* ===== HOJE ===== */
 function renderHoje() {
   const p = document.getElementById("pane-hoje");
@@ -836,7 +857,7 @@ ${gauge("sono", "Sono", sl, sl == null ? "—" : hmS(sl), 4, 9, sC, sS, null, 5.
     html += `<div class="today"><div class="k">${done ? "Hoje · feito ✓" : race ? "Hoje · prova" : "Hoje"}</div>
 <div class="code">${cur.icon} ${cur.code}${modeTag(m)}</div>
 <div class="meta">${cur.day} · ${cur.km} km${cur.nota ? " · " + cur.nota : ""}</div>`;
-    if (done) { html += execHTML(cur); if (cur.detail && cur.detail.real) html += `<div class="small" style="margin-top:8px;color:var(--teal)">${cut(cur.detail.real, cur.exec ? 150 : 230)}</div>`; }
+    if (done) { const rt = cur.detail && cur.detail.real ? realTiles(cur.detail.real) : null; if (rt) html += rt; html += execHTML(cur); if (!rt && cur.detail && cur.detail.real) html += `<div class="small" style="margin-top:8px;color:var(--teal)">${cut(cur.detail.real, cur.exec ? 150 : 230)}</div>`; }
     if (!done) html += `<div class="chips">${cur.km && cur.km !== "0" ? `<div class="chip chip-km"><small>Distância</small>${String(cur.km).replace(".", ",")} km</div>` : ""}<div class="chip"><small>Ritmo</small>${cur.ritmo || (cur.detail && cur.detail.ritmo) || "—"}</div><div class="chip"><small>FC</small>${cur.fc || (cur.detail && cur.detail.fc) || "—"}</div></div>${stepsHTML(cur)}`;
     if (cur.rule && !done) html += ruleHTML(cur.rule);
     html += `</div>`;
@@ -846,7 +867,7 @@ ${gauge("sono", "Sono", sl, sl == null ? "—" : hmS(sl), 4, 9, sC, sS, null, 5.
 <div class="code">${next.icon} ${next.code}${modeTag(modeOf(next))}</div>
 <div class="meta">${next.day} · ${next.km} km${next.nota ? " · " + next.nota : ""}</div>
 <div class="chips">${next.km && next.km !== "0" ? `<div class="chip chip-km"><small>Distância</small>${String(next.km).replace(".", ",")} km</div>` : ""}<div class="chip"><small>Ritmo</small>${next.ritmo || "—"}</div><div class="chip"><small>FC</small>${next.fc || "—"}</div></div>
-${next.rule ? ruleHTML(next.rule) : ""}</div>`;
+${next.rule ? ruleFold(next.rule) : ""}</div>`;
   }
   if (!cur && !next) html += `<div class="alert">Sem sessões planeadas a partir de hoje: atualizar o plano.</div>`;
 
