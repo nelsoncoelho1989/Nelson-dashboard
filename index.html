@@ -464,6 +464,45 @@ details.sess>.body{font-size:12.5px;}
 .mo-sd li{font-size:12.5px;}
 .sd-leg,.mo-lg{font-size:10.5px;}
 
+
+/* ---- Redesign 2026 · ronda 2: leitura rápida (Saúde), sinais do veredicto, semana mais completa ---- */
+/* secções recolhíveis: título à esquerda, valor-chave à direita */
+details.sec{margin:0 0 10px;}
+details.sec>summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:13px 16px;font-weight:600;gap:10px;}
+details.sec[open]>summary{border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom-color:transparent;}
+details.sec>summary::after{margin-left:4px;}
+details.sec>.card,details.sec>.sd-g{border-radius:0 0 var(--r-lg) var(--r-lg);border-top:0;margin-bottom:0;}
+details.sec>.card+.card{border-radius:0;}
+details.sec>.card:last-of-type{border-radius:0 0 var(--r-lg) var(--r-lg);}
+details.sec>.alert{border-radius:0;margin:0;}
+.sec-t{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);min-width:0;}
+.sec-t i{width:7px;height:7px;border-radius:50%;flex:none;}
+.sec-v{margin-left:auto;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;}
+/* leitura rápida da Saúde */
+.gl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-6px 0 16px;}
+.gl-t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 11px;min-width:0;}
+.gl-t small{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);font-weight:600;}
+.gl-t b{font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.15;}
+.gl-t em{font-style:normal;font-size:11px;color:var(--sub);margin-left:3px;}
+.gl-t span{display:block;font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3;}
+.mo-rings{margin-bottom:14px;}
+/* veredicto do Hoje: os sinais ficam à vista */
+.verdict .vv{font-size:28px;}
+.vd-sig{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.vd-sig span{font-size:11.5px;line-height:1.3;padding:5px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--text);}
+/* semana: linhas mais compactas e km feitos / planeados */
+.wk-sum{padding:12px 14px;}
+.wk-n b{font-size:24px;}
+.wk-bar{margin-top:8px;height:6px;}
+details.sess>summary{padding:10px 12px 10px 11px;}
+.skm{white-space:nowrap;margin-left:6px;}
+.skm small{font-size:11px;color:var(--sub);font-weight:500;}
+/* progresso: gráficos com mais espaço e eixos legíveis */
+.pg-right{width:44%;max-width:170px;}
+.pg-spark{height:40px;}
+.pg-bars{height:130px;}
+.pg-load{height:150px;}
+
 /* ---- ecrãs muito estreitos (≤360 px) ---- */
 @media (max-width:360px){
   .content{padding:12px 10px 24px;}
@@ -778,7 +817,8 @@ function renderHoje() {
   /* Redesign 2026: o treino do dia abre a página; a prontidão (veredicto + mostradores) vem logo a seguir */
   const ready = `<div class="st"><div class="bar" style="background:${v.col}"></div><span class="label">Prontidão para a próxima sessão</span></div>
 <div class="verdict vd-${v.lvl}"><div class="vd-top"><div class="vv" style="color:${v.col}">${v.txt}</div><span class="vd-pill" style="color:${v.col}">${{ok:"verde", am:"amarelo", rd:"vermelho"}[v.lvl]}</span></div>
-<details class="vd-why"><summary>Porquê · critério v5.1</summary><div class="vr">${v.reason}</div></details>${v.cav ? `<div class="vr" style="color:var(--gold);margin-top:8px">⚠ ${v.cav}</div>` : ""}</div>
+${(() => { const k = v.reason.indexOf("Critério"), why = (k > 0 ? v.reason.slice(0, k) : v.reason).replace(/\.\s*$/, ""), crit = k > 0 ? v.reason.slice(k) : "";
+  return `<div class="vd-sig">${why.split(" · ").map(x => `<span>${x}</span>`).join("")}</div>${crit ? `<details class="vd-why"><summary>Critério v5.1</summary><div class="vr">${crit}</div></details>` : ""}`; })()}${v.cav ? `<div class="vr" style="color:var(--gold);margin-top:8px">⚠ ${v.cav}</div>` : ""}</div>
 <div class="gz-grid">
 ${gauge("hrv", "HRV 7 dias", h7, h7 ?? "—", 30, 70, hC, hS, balH, null)}
 ${gauge("rhr", "FC repouso", rv, rv ?? "—", 40, 60, rC, rS, null, rLim)}
@@ -865,7 +905,7 @@ function renderSemana() {
 <div class="card" style="padding:0;overflow:hidden">${items.map(x => {
       const m = modeOf(x), isT = x.iso === t;
       const dp = String(x.day || "").split(" ");
-      return `<details class="sess${isT ? " is-today" : ""}${x.status === "done" ? " is-done" : ""}" style="--mc:${modeColor(m)}"><summary><span class="sday"><b>${dp[0] || ""}</b>${dp[1] || ""}</span><span class="sdot" style="background:${isT && x.status !== "done" ? "var(--orange)" : statusColor(x.status)}"></span><span style="flex:1;font-size:13.5px;${isT ? "color:var(--orange);font-weight:700" : ""}">${x.icon} ${x.code}${modeTag(m)}</span><span class="skm">${x.km} km</span>${x.status === "done" ? glyphHTML(x) : ""}</summary>
+      return `<details class="sess${isT ? " is-today" : ""}${x.status === "done" ? " is-done" : ""}" style="--mc:${modeColor(m)}"><summary><span class="sday"><b>${dp[0] || ""}</b>${dp[1] || ""}</span><span class="sdot" style="background:${isT && x.status !== "done" ? "var(--orange)" : statusColor(x.status)}"></span><span style="flex:1;font-size:13.5px;${isT ? "color:var(--orange);font-weight:700" : ""}">${x.icon} ${x.code}${modeTag(m)}</span><span class="skm">${x.status === "done" && x.kmReal != null && modeOf(x) !== "DESCANSO" ? `<b>${String(x.kmReal).replace(".", ",")}</b><small> / ${String(x.km).replace(".", ",")}</small>` : String(x.km).replace(".", ",")} km</span>${x.status === "done" ? glyphHTML(x) : ""}</summary>
 <div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}</div></details>`;
     }).join("")}</div>`;
   };
@@ -1159,6 +1199,9 @@ function mChip() {
   if (!bits.length) return "";
   return `<div class="gz-ctx sd-go" data-go="saude">☀ Manhã: <b style="color:var(--text)">${bits.join(" · ")}</b> ›</div>`;
 }
+/* Redesign 2026: transforma "título de secção + cartões" num bloco recolhível (o conteúdo não muda; o resumo mostra o valor-chave) */
+const secWrap = (html, val, open) => html.replace(/^<div class="st"><div class="bar" style="background:([^"]*)"><\/div><span class="label">([\s\S]*?)<\/span><\/div>/,
+  (m, c, l) => `<details class="sec"${open ? " open" : ""}><summary><span class="sec-t"><i style="background:${c}"></i>${l}</span>${val ? `<span class="sec-v">${val}</span>` : ""}</summary>`) + "</details>";
 function morningHTML() {
   const M = D.morning, t = todayISO();
   if (!M || (!M.sleep && !M.ready)) return `<div class="card small">Sem relatório da manhã. Escreve-o o check matinal das 6h50 (chave D.morning).</div>`;
@@ -1182,9 +1225,13 @@ function morningHTML() {
 <div class="mo-ring">${moRing(Q.score, moCol(Q.score, [25, 50, 75]))}<div class="k">Prontidão</div><div class="q" style="color:${moCol(Q.score, [25, 50, 75])}">${moTr(Q.level)}</div></div></div>`;
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
+  h += "<!--GLANCE-->";
+  let i0 = h.length;
   if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
 <div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR (Garmin)</small><b>${ACWR_G == null ? "—" : Number(ACWR_G).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${ACUTE_G ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
+  if (h.length > i0) h = h.slice(0, i0) + secWrap(h.slice(i0), Q.score != null ? Q.score + " · " + (moTr(Q.level) || "") : "");
   /* sono */
+  i0 = h.length;
   const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
   h += `<div class="st"><div class="bar" style="background:${moCol(S.score, [40, 60, 80])}"></div><span class="label">Sono · ${moHM(S.h)}${S.start ? " · " + S.start + "–" + S.end : ""}</span></div><div class="card">`;
   if (tot) h += `<div class="mo-stg">${st.map(([k, , c]) => `<i style="width:${(S[k] || 0) / tot * 100}%;background:${c}"></i>`).join("")}</div><div class="mo-lg">${st.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${moMin(S[k])}</span>`).join("")}</div>`;
@@ -1192,13 +1239,16 @@ function morningHTML() {
   const N = (M.nights || []).slice(-7);
   if (N.length) h += `<div class="small" style="margin-top:12px">PONTUAÇÃO DO SONO · ÚLTIMAS ${N.length} NOITES</div><div class="mo-n">${N.map(n => `<div>${n.score ?? ""}<i style="height:${Math.max(4, (n.score || 0) * .55)}px;background:${moCol(n.score, [40, 60, 80])}"></i>${WDN[new Date(n.d + "T00:00:00").getDay()]}</div>`).join("")}</div>`;
   h += `</div>`;
+  h = h.slice(0, i0) + secWrap(h.slice(i0), S.score != null ? "score " + S.score : "");
   /* HRV + FC repouso */
+  i0 = h.length;
   const hv = N.map(n => n.hrv).filter(x => x != null), lo = Math.min(H.low ?? 99, ...(hv.length ? hv : [99]), (H.bal || [99])[0]) - 4, hi = Math.max((H.bal || [0])[1], ...(hv.length ? hv : [0])) + 4, y = v => (1 - (v - lo) / (hi - lo)) * 100;
   h += `<div class="st"><div class="bar" style="background:var(--teal)"></div><span class="label">HRV e FC de repouso</span></div><div class="card">
 <div class="mo-kv" style="margin-top:0"><div><small>HRV da noite</small><b>${H.night ?? "—"}</b><em>ms</em></div><div><small>Média 7 noites</small><b>${H.avg7 ?? "—"}</b><em>ms</em></div><div><small>Estado</small><b style="font-size:13.5px">${moTr(H.status) || "—"}</b></div></div>`;
   if (hv.length && H.bal) h += `<div class="mo-hrv"><div class="band" style="top:${y(H.bal[1])}%;bottom:${100 - y(H.bal[0])}%"></div>${H.low != null ? `<div class="low" style="top:${y(H.low)}%"></div>` : ""}${N.map((n, i) => n.hrv == null ? "" : `<span class="pt" style="left:${(i + .5) / N.length * 100}%;top:${y(n.hrv)}%;background:${H.low != null && n.hrv < H.low ? "var(--z5)" : n.hrv < H.bal[0] ? "var(--z3)" : "var(--z1)"}"></span>`).join("")}</div>
 <div class="small">Faixa verde = equilibrado ${H.bal[0]}–${H.bal[1]} ms · tracejado vermelho = limite low ${H.low ?? "—"} ms</div>`;
   h += `<div class="mo-kv"><div><small>FC repouso</small><b>${R.v ?? "—"}</b><em>bpm</em></div><div><small>Média 7 dias</small><b>${R.avg7 ?? "—"}</b><em>bpm</em></div><div><small>Limiar de sinal</small><b>${rLim == null ? "—" : String(rLim).replace(".", ",")}</b><em>bpm</em></div></div></div>`;
+  h = h.slice(0, i0) + secWrap(h.slice(i0), (H.avg7 != null ? H.avg7 + " ms" : "—") + " · " + (R.v != null ? R.v + " bpm" : "—"));
   /* treino de hoje */
   const cur = typeof PLAN !== "undefined" ? PLAN.find(x => x.iso === M.asOf) : null;
   if (cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
@@ -1234,7 +1284,13 @@ function renderSaude() {
   const seg = [[0, 24.4, 0], [1, 19.4, -25], [2, 19.4, -45], [3, 19.4, -65], [4, 15.4, -85]]
     .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
   const M = I.m || {}, keys = Object.keys(SD_META), avail = keys.filter(k => M[k] && M[k].night != null && M[k].base != null);
-  let h = top + (old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
+  /* leitura rápida (Redesign 2026): HRV 7 dias, FC de repouso e sinais de doença ao lado dos anéis, com os mesmos limiares do relatório */
+  const Mo = D.morning || {}, Hm = Mo.hrv || {}, Rm = Mo.rhr || {}, rL = Rm.med28 != null ? Rm.med28 + 5 : null;
+  const tile = (k, v, u, sub, c) => `<div class="gl-t"><small>${k}</small><b style="color:${c}">${v}</b>${u ? `<em>${u}</em>` : ""}<span>${sub}</span></div>`;
+  const glance = `<div class="gl-grid">${tile("HRV 7 dias", Hm.avg7 ?? "—", "ms", Hm.night != null ? "noite " + Hm.night + (Hm.bal ? " · faixa " + Hm.bal[0] + "–" + Hm.bal[1] : "") : "sem dado", Hm.avg7 == null || !Hm.bal ? "var(--text)" : Hm.avg7 >= Hm.bal[0] ? "var(--z1)" : "var(--z5)")}${tile("FC repouso", Rm.v ?? "—", "bpm", rL != null ? "sinal a " + String(rL).replace(".", ",") : "sem mediana", Rm.v == null || rL == null ? "var(--text)" : Rm.v < rL ? "var(--z1)" : "var(--z5)")}${tile("Sinais de doença", Math.round(I.score), "", b.n, b.c)}</div>`;
+  let h = top.replace("<!--GLANCE-->", glance);
+  const iSd = h.length;
+  h += (old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
   h += `<div class="st"><div class="bar" style="background:${b.c}"></div><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
 <div class="card sd-g"><svg viewBox="-12 -12 224 134">${seg}
 <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" fill="var(--card)" stroke="${b.c}" stroke-width="3"/>
@@ -1257,6 +1313,7 @@ function renderSaude() {
   if (H.length >= 2) h += `<div class="card"><div class="small">ÚLTIMAS ${H.length} MANHÃS · tocar mostra o dia</div>
 <div class="sd-h">${H.map(([d, v], i) => `<div data-pgk="sdh" data-pgi="${i}"${i === H.length - 1 ? ' class="sel"' : ""}><i style="height:${Math.max(6, v)}%;background:${sdBand(v).c}"></i></div>`).join("")}</div>
 <div class="small" id="pgi-sdh" style="margin-top:6px">${H[H.length - 1][0].slice(8)}/${H[H.length - 1][0].slice(5, 7)}: ${dec(H[H.length - 1][1])}</div></div>`;
+  { const k = h.indexOf('<div class="st">', iSd); if (k >= 0) h = h.slice(0, k) + secWrap(h.slice(k), Math.round(I.score) + " · " + b.n); }
   window.PGI = window.PGI || {}; window.PGI.sdh = H.map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${dec(v)} · ${sdBand(v).n}`);
   h += `<div class="small">Média = os 7 dias anteriores, sem a noite de hoje. Pesos: FC repouso 30, HRV 25, respiração 25, SpO2 20; métrica sinalizada quando o desvio passa 35% do intervalo de alerta. É contexto, como a prontidão e o body battery: não entra no veredicto do Hoje. Indicador de tendência, não é um dispositivo médico e não diagnostica doença.</div>`;
   pane.innerHTML = h;
