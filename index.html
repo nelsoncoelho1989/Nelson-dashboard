@@ -683,6 +683,10 @@ button.x-ringbox{background:none;border:0;color:inherit;font:inherit;cursor:poin
 .x-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
 .x-calday{min-width:0;overflow:hidden}
 .x-calday small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* separadores do Progresso (visual do index do Nelson) */
+.x-pills{display:flex;gap:6px;background:#0b141a;padding:4px;border-radius:12px;max-width:100%;overflow-x:auto;margin:4px 0 14px;scrollbar-width:none}
+.x-pills button{flex:none;border:0;background:transparent;color:var(--sub);padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.x-pills button.on{background:var(--orange);color:#17120e;font-weight:800}
 
 </style>
 </head>
@@ -1297,6 +1301,7 @@ function renderProgresso() {
     <div class="pg-row"><div><div class="pg-big">${big}</div><div class="pg-sub">${sub || ""}</div></div><div class="pg-right">${right || ""}</div></div></summary><div class="pg-detail">${detail}</div></details>`;
   const sec = t => `<div class="pg-sec">${t}</div>`;
   const labels = W.map(x => dlab(x.w)), tgt = parseFloat(D.weekTarget) || null, out = [], prov = [];
+  const PT = window.PGT || "ev", tabOpen = k => `<div class="pg-tab" data-pgt="${k}"${PT === k ? "" : ' style="display:none"'}>`;
 
   // ===== Esta semana: anéis + dias (toca num dia) =====
   const DY = D.daily || [], dOf = iso => DY.find(x => x.d === iso), today = todayISO();
@@ -1382,7 +1387,7 @@ function renderProgresso() {
     `<table class="pg-tab"><tr><th>Semana</th><th>Média</th><th>&lt;6 h</th><th>HRV</th><th>km</th></tr>${slW.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${hm(x.sl)}</td><td>${x.lt6}</td><td>${x.hrv || "—"}</td><td>${Math.round(x.km)}</td></tr>`).join("")}</table>
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
 
-  out.push(sec("Testes e calibrações"));
+  out.push("</div>" + tabOpen("te")); out.push(sec("Testes e calibrações"));
   // Teste A
   const tA = P.testeA || [], tl = tA[tA.length - 1];
   out.push(card("Teste A (FC 135–139)", tl ? `${mmss(tl.pace)} <small>/km</small>` : "—", tl ? `${dlab(tl.d)} · ${tl.note || ""}` : "sem leituras", "",
@@ -1415,7 +1420,7 @@ function renderProgresso() {
     `<table class="pg-tab"><tr><th>Data</th><th>Calibração</th><th>Critério / resultado</th></tr>${(P.calib || []).map(c => `<tr><td>${dlab(c[0])}</td><td>${c[1]}</td><td class="pg-dim">${c[3] || c[2]}</td></tr>`).join("")}</table>
     <div class="pg-note">Uma calibração ajusta a tabela de ritmos, não a semana. Só muda o plano com confirmação tua.</div>`));
 
-  out.push(sec("Hábitos e consistência"));
+  out.push("</div>" + tabOpen("ha")); out.push(sec("Hábitos e consistência"));
   // Semana
   const t = todayISO(), wk = wkOf(t), end = (() => { const d = new Date(wk + "T00:00:00"); d.setDate(d.getDate() + 6); return isoOf(d); })();
   const wkAll = PLAN.filter(x => x.iso >= wk && x.iso <= end && !/DESCANSO/i.test(x.code)), wkS = wkAll.filter((x, i, a) => a.findIndex(y => y.iso === x.iso) === i || x.status === "done"), due = wkS.filter(x => x.iso <= t), done = due.filter(x => x.status === "done");
@@ -1450,8 +1455,10 @@ function renderProgresso() {
 <div class="sh"><h2>4 semanas vs 4 anteriores</h2><span>semanas completas</span></div><div class="cmp"><div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
 ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${cmpRow("Eficiência · ritmo a FC 140", "eff", mmss, v => Math.round(v) + " s", -1, 5)}${cmpRow("HRV · média semanal", "hrv", v => Math.round(v) + " ms", v => Math.round(v) + " ms", 1, 2)}${cmpRow("Sono · média por noite", "sl", hm, v => Math.round(v * 60) + " min", 1, .25)}
 <div class="small" style="padding:8px 0 10px">Verde = melhor, amarelo = pior, cinzento = dentro do ruído (volume não tem sentido certo). [calculado]</div></div>`;
-  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + heroP + `<div class="sh"><h2>Indicadores</h2><span>toca para o detalhe</span></div>` + out.join("");
+  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
 }
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-pgtab]"); if (!b) return; window.PGT = b.dataset.pgtab;
+  document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-tf]"); if (!b) return; const box = b.closest(".tf");
   box.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("on", x === b)); box.querySelectorAll("[data-tfp]").forEach(x => x.style.display = x.dataset.tfp === b.dataset.tf ? "" : "none"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-pgk]"); if (!el) return; const k = el.dataset.pgk, i = +el.dataset.pgi, box = document.getElementById("pgi-" + k);
