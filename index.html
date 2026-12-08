@@ -474,13 +474,13 @@ details.tlr>summary .ax::before{content:"";position:absolute;left:8px;top:14px;b
 /* ===== Tema "Performance" (linguagem visual do protótipo do ChatGPT, aplicada ao Running OS · 7 Dez 2026) ===== */
 :root{
 --bg:#0b1115; --card:#131e24; --card2:#0d161b; --border:#2b3c43; --line:#22323a; --rail:#34474f;
---orange:#c8f169; --teal:#72d7c8; --gold:#ffbd78; --purple:#b6a6ff;
+--orange:#ff7628; --teal:#72d7c8; --gold:#ffbd78; --purple:#b6a6ff;
 --text:#edf4f1; --sub:#91a4a7; --dim:#3a4d54;
 --z1:#72d7c8; --z2:#a9ecd9; --z3:#ffbd78; --z4:#ff9f6e; --z5:#ff817a;
 --num:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --r:19px; --r-s:12px; --panel:linear-gradient(145deg,#17252b,#111a20);
 }
-body{background:radial-gradient(ellipse at 75% -12%,#21413d 0,transparent 36%) no-repeat,var(--bg);background-attachment:fixed;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+body{background:radial-gradient(ellipse at 75% -12%,#1d3540 0,transparent 36%) no-repeat,var(--bg);background-attachment:fixed;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
 .num,.vh .vw,.sg-v,.ss-code,.ss-km,.wh .big,.trio b,.rh .nm,.rh .cd,.rc .cd,.goal .big b,.ph .big b,.cmp-r b,.pg-big,.tf-big,.mo-kv b,.sd-v b,.mo-v .big,.wk7 .k,.tl-r .d b,details.tlr>summary .d b,details.tlr .km,.season-r .dt,.vol .v,.wkc-v,.pg-rv b,.sh h2,.pg-head,.pg-sec,.st .label,.sh-h .t,.today .code,.race-date{font-weight:850;letter-spacing:-.04em;}
 .sh h2,.pg-sec,.st .label{font-size:17px;letter-spacing:-.02em;text-transform:none;}
 /* cabeçalho e navegação */
@@ -488,11 +488,11 @@ body{background:radial-gradient(ellipse at 75% -12%,#21413d 0,transparent 36%) n
 .wm{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--sub);}
 .wm span{color:var(--orange);}
 .who{font-size:11px;}
-.badge{color:var(--orange);background:#27371f;border-color:#536a3c;}
+.badge{color:var(--orange);background:#ff76281b;border-color:#536a3c;}
 .refreshBtn{background:var(--card2);border-color:var(--border);}
 .nav{background:#0a1115ed;border-top-color:var(--border);padding:7px 6px calc(7px + env(safe-area-inset-bottom));}
 .nav button{border-radius:12px;min-height:54px;padding:7px 0 8px;}
-.nav button.active{background:#27372c;color:var(--orange);}
+.nav button.active{background:#ff76281b;color:var(--orange);}
 .nav button.active::before{display:none;}
 /* cartões: painéis com gradiente e contorno */
 .pn,.sigs,.ss,.rc,.goal,.ph,.cmp,.card,.pg-card,.mo-ring,.mr,.wk7 div{background:var(--panel);border:1px solid var(--border);}
@@ -534,11 +534,11 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .rh .cd{font-size:72px;}
 .goal .k{color:var(--gold);}
 .tf-tabs button.on{background:var(--orange);border-color:var(--orange);color:#18210e;}
-.tf-tab tr.me td{background:#c8f16914;}
+.tf-tab tr.me td{background:#ff762814;}
 /* Progresso e Saúde */
 .ph .big b{font-size:68px;}
 .ph .big span em{color:var(--orange);}
-.pg-tag{color:var(--orange);background:#c8f1691f;}
+.pg-tag{color:var(--orange);background:#ff76281f;}
 .mo-hrv .band{background:#72d7c822;border-color:#72d7c866;}
 .eb{letter-spacing:.15em;font-weight:850;font-size:10.5px;}
 .mode{border-radius:999px;}
@@ -582,6 +582,138 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .cx span{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cx b{display:block;font-size:22px;font-weight:850;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
 .cx em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+
+/* ===== Tema do index do Nelson (8 Dez 2026): laranja de acento, menta para "bem", cartões azul-petróleo ===== */
+:root{--bg:#0b1116;--card:#14212a;--card2:#101d25;--border:#ffffff16;--line:#ffffff12;
+--orange:#ff7628;--teal:#27d6a1;--z1:#27d6a1;--z2:#8edb69;--gold:#f2c66d;--z3:#f2c66d;--cyan:#39c9d6;--qual:#ff7628;
+--text:#f3f6f7;--sub:#9aabb4;--panel:linear-gradient(145deg,#192a34,#101a21);}
+body{background:radial-gradient(ellipse at 50% -20%,#1d3540,var(--bg) 55%) no-repeat,var(--bg);background-attachment:fixed;}
+.wm{font-size:19px;font-weight:900;font-style:italic;letter-spacing:-.03em;color:var(--text);}
+.wm span{color:var(--orange);}
+.nav{background:#091016f2;backdrop-filter:blur(15px);}
+
+/* componentes do index do Nelson, com prefixo x- para não colidir com o motor */
+.x-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:17px}
+.x-eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.x-date{text-align:right;color:var(--muted);font-size:12px}
+.x-date b{display:block;color:var(--txt);font-size:14px}
+.x-card{background:linear-gradient(145deg,#192a34,#101a21);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 12px 30px #0003}
+.x-grid{display:grid;gap:14px}
+.x-two{grid-template-columns:1.1fr .9fr}
+.x-three{grid-template-columns:repeat(3,1fr)}
+.x-four{grid-template-columns:repeat(4,1fr)}
+.x-status{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#10352f,#10252a);border-color:#27d6a144}
+.x-statusleft{display:flex;align-items:center;gap:14px}
+.x-check{width:48px;height:48px;border:2px solid var(--mint);border-radius:50%;display:grid;place-items:center;color:var(--mint);font-size:24px}
+.x-muted{color:var(--muted);font-size:12px}
+.x-verdict{font-size:27px;color:var(--mint);font-weight:900}
+.x-confidence{border-left:1px solid var(--line);padding-left:20px;text-align:center}
+.x-confidence b{display:block;font-size:23px}
+.x-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.x-title h2{font-size:16px;margin:0}
+.x-tag{font-size:10px;color:var(--mint);background:#27d6a11b;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.x-tag.x-orange{color:var(--orange);background:#ff76281b}
+.x-workout{display:flex;gap:13px}
+.x-ico{width:43px;height:43px;border-radius:13px;background:#ff76281b;color:var(--orange);display:grid;place-items:center;font-size:23px;flex:none}
+.x-kind{font-size:10px;color:var(--orange);font-weight:800;letter-spacing:1px}
+.x-workname{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.x-detail{font-size:13px;color:#c3d0d5}
+.x-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.x-stat{text-align:center;border-right:1px solid var(--line)}
+.x-stat:last-child{border:0}
+.x-stat b{display:block;font-size:20px}
+.x-stat small{color:var(--muted);font-size:10px}
+.x-ringrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.x-ringbox{text-align:center}
+.x-ring{--p:75;--c:var(--mint);width:84px;height:84px;margin:0 auto 8px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#293941 0);display:grid;place-items:center;position:relative}
+.x-ring:before{content:"";position:absolute;inset:7px;background:#14212a;border-radius:50%}
+.x-ringin{z-index:1;position:relative}
+.x-ringin b{display:block;font-size:18px}
+.x-ringin small{font-size:9px;color:var(--muted)}
+.x-ringlabel{font-size:11px;color:var(--muted)}
+.x-bar{height:9px;border-radius:20px;background:#293941;overflow:hidden}
+.x-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffa15d);border-radius:20px}
+.x-bar.x-mint i{background:linear-gradient(90deg,#159d79,var(--mint))}
+.x-weekbars{height:100px;display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;margin-top:12px}
+.x-daybar{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+.x-daybar i{width:25px;height:var(--h);background:linear-gradient(var(--mint),#14846e);border-radius:5px 5px 2px 2px}
+.x-daybar.x-current i{background:linear-gradient(#ffa15d,var(--orange))}
+.x-daybar b{font-size:10px;color:var(--muted)}
+.x-insight{border-left:3px solid var(--orange);padding-left:13px;color:#c5d2d7;font-size:13px}
+.x-insight strong{color:var(--txt)}
+.x-racehero{background:linear-gradient(120deg,#1d3540,#17232c);position:relative;overflow:hidden}
+.x-racehero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-30px;top:-60px;background:radial-gradient(circle,#ff762833,transparent 70%)}
+.x-raceline{display:flex;justify-content:space-between;gap:12px;align-items:end;position:relative;z-index:1}
+.x-racename{font-size:26px;font-weight:900;letter-spacing:-.8px}
+.x-count{text-align:right;color:var(--orange)}
+.x-count b{display:block;font-size:31px;line-height:1}
+.x-kpi b{display:block;font-size:25px;margin:4px 0}
+.x-kpi small{color:var(--muted);font-size:11px}
+.x-listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.x-listrow:last-child{border:0}
+.x-listrow b{font-size:13px}
+.x-listrow small{display:block;color:var(--muted);font-size:11px}
+.x-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.x-calday{background:#101d25;border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 3px}
+.x-calday.x-active{border-color:var(--orange);background:#ff762812}
+.x-calday b{display:block;font-size:10px}
+.x-calday small{font-size:9px;color:var(--muted)}
+.x-calday strong{display:block;color:var(--mint);margin:7px 0 2px}
+.x-calday.x-active strong{color:var(--orange)}
+.x-note{font-size:11px;color:var(--muted);line-height:1.5}
+.x-eyebrow{color:var(--orange)}
+.x-head h1{font-size:32px;line-height:1.1;margin:4px 0 0;letter-spacing:-1px}
+@media(max-width:700px){.x-two,.x-three{grid-template-columns:1fr}.x-status{padding:15px}.x-verdict{font-size:23px}.x-card{padding:15px}.x-ring{width:74px;height:74px}.x-racename{font-size:23px}.x-calendar{gap:3px}.x-calday{padding:8px 1px}}
+.x-card{margin-bottom:14px}.x-grid>.x-card{margin-bottom:0}.x-grid{margin-bottom:14px}
+.x-tag,.x-kind,.x-ringlabel,.x-stat small,.x-daybar b,.x-calday b,.x-calday small,.x-note,.x-listrow small,.x-ringin small{font-size:11px}
+.x-ring{background:conic-gradient(var(--c) calc(var(--p)*1%),#293941 0)}
+button.x-ringbox{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.x-check{flex:none}.x-status .x-detail{margin-top:2px}
+.x-card details{margin-top:12px}.x-card details summary{font-size:13px;color:var(--sub)}
+.x-daybar i.pl{background:none;border:1.5px dashed #ffffff40}
+.x-daybar .v{font-size:11px;color:var(--sub)}
+.x-listrow .r{text-align:right}
+.x-ctx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:10px}.x-ctx b{color:var(--text)}
+.x-racehero{cursor:pointer}
+.x-calday{cursor:default}.x-calday.done strong{color:var(--mint,#27d6a1)}
+.x-calday.rest{opacity:.55}
+@media(min-width:701px){.x-head h1{font-size:32px}}
+
+.x-calendar{grid-template-columns:repeat(7,minmax(0,1fr))}
+.x-calday{min-width:0;overflow:hidden}
+.x-calday small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* separadores do Progresso (visual do index do Nelson) */
+.x-pills{display:flex;gap:6px;background:#0b141a;padding:4px;border-radius:12px;max-width:100%;overflow-x:auto;margin:4px 0 14px;scrollbar-width:none}
+.x-pills button{flex:none;border:0;background:transparent;color:var(--sub);padding:8px 10px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.x-pills button.on{background:var(--orange);color:#17120e;font-weight:800}
+/* treino de hoje em cartão fechado (8 Dez) */
+details.x-sess>summary{list-style:none;cursor:pointer}
+details.x-sess>summary::-webkit-details-marker{display:none}
+details.x-sess>summary::after{display:none}
+.x-sess .x-workname{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.x-skm{text-align:right;flex:none}.x-skm b{display:block;font-size:26px;font-weight:850;line-height:1}.x-skm small{font-size:11px;color:var(--sub)}
+.x-open{margin-top:12px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.x-open i{font-style:normal;transition:transform .2s}
+details.x-sess[open] .x-open i{transform:rotate(90deg)}
+.x-sbody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.x-sbody .x-detail{margin-bottom:4px}
+.x-grid>*{min-width:0}
+.x-two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:700px){.x-two{grid-template-columns:minmax(0,1fr)}}
+.x-sess summary{min-width:0}
+details.x-sess{padding:18px}
+details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0;min-height:0;font-size:inherit;color:inherit}
+@media(max-width:700px){details.x-sess{padding:15px}}
+/* cartão de treino feito com percurso (8 Dez) */
+.x-dn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.x-dn-l{min-width:0;flex:1}
+.x-dn-n{font-size:16px;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+.x-dn-row{display:flex;align-items:center;gap:12px}
+.x-dn-ic{width:52px;height:52px;border-radius:50%;background:#f39a3e;display:grid;place-items:center;font-size:24px;flex:none}
+.x-dn-km{font-size:30px;font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums}.x-dn-km small{font-size:18px;font-weight:700}
+.x-dn-s{font-size:14px;color:var(--sub);margin-top:2px}
+.x-route{flex:none}.x-route path{fill:none;stroke:#8a979d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 </style>
 </head>
@@ -873,6 +1005,34 @@ function sessCard(x, kind, nx) {
 }
 
 /* ===== HOJE · como estou, o que faço, o que merece atenção ===== */
+function xRing(key, p, col, big, unit, label) {
+  const pc = Math.max(0, Math.min(100, p == null ? 0 : p)).toFixed(0);
+  return `<button class="x-ringbox gz" data-gz="${key}"><div class="x-ring" style="--p:${pc};--c:${col}"><div class="x-ringin"><b>${big}</b><small>${unit}</small></div></div><div class="x-ringlabel">${label}</div></button>`;
+}
+
+/* percurso: D.routes = {"AAAA-MM-DD": ["polilinha codificada (Strava, reduzida)", ...]} · desenho em SVG, sem mapa nem dependências */
+function decPoly(str) { const pts = []; let i = 0, lat = 0, lng = 0;
+  while (i < str.length) { for (const k of [0, 1]) { let b, sh = 0, r = 0; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < str.length); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k === 0) lat += d; else lng += d; } pts.push([lat / 1e5, lng / 1e5]); }
+  return pts; }
+function routeSVG(iso, w = 96, h = 96) {
+  const R = D.routes && D.routes[iso]; if (!R) return "";
+  const lines = (Array.isArray(R) ? R : [R]).map(p => { try { return decPoly(p); } catch (e) { return []; } }).filter(l => l.length > 1);
+  if (!lines.length) return "";
+  const all = lines.flat(), c = Math.cos(all[0][0] * Math.PI / 180);
+  const xs = all.map(p => p[1] * c), ys = all.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((w - 8) / ((x1 - x0) || 1e-9), (h - 8) / ((y1 - y0) || 1e-9)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const path = l => l.map((p, j) => (j ? "L" : "M") + (ox + (p[1] * c - x0) * sc).toFixed(1) + " " + (oy + (y1 - p[0]) * sc).toFixed(1)).join("");
+  return `<svg class="x-route" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-label="percurso">${lines.map(l => `<path d="${path(l)}"/>`).join("")}</svg>`;
+}
+/* cartão de treino feito, ao estilo Garmin/Strava: nome, km grandes, tempo · ritmo e o desenho do percurso */
+function doneCardX(x, label, right) {
+  const parts = String((x.detail && x.detail.real) || "").split(" · ");
+  const tm = parts.find(p => /^\d+:\d{2}(:\d{2})?$/.test(p.trim())), pc = parts.find(p => /\/km/.test(p)), fc = parts.find(p => /^FC /.test(p.trim()));
+  const km = x.kmReal != null ? f1c(x.kmReal) : "";
+  const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
+  return `<details class="x-card x-sess x-done"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn"><div class="x-dn-l"><div class="x-dn-n">${x.code}</div><div class="x-dn-row"><span class="x-dn-ic">${x.icon || "🏃"}</span><div><div class="x-dn-km">${km}<small> km</small></div><div class="x-dn-s">${[tmS, pc ? pc.trim().replace("/km", " /km") : ""].filter(Boolean).join(" · ")}</div>${fc ? `<div class="x-dn-s">${fc.trim().split("/")[0]} média</div>` : ""}</div></div></div>${routeSVG(x.iso)}</div><div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+}
+
 function renderHoje() {
   const p = document.getElementById("pane-hoje");
   const v = verdict(), S = v.sig || {};
@@ -881,6 +1041,7 @@ function renderHoje() {
   const cur = idx >= 0 ? PLAN[idx] : null;
   const next = PLAN.find(x => x.iso > t && x.status !== "done");
   const nextRace = D.races.find(r => daysUntil(r.dateISO) >= 0 && !r.off && !/conclu|provis/i.test(r.prio || ""));
+  const f1 = v => v.toFixed(1).replace(".", ",");
 
   /* frase do treinador: só traduz o veredicto das regras v5.1 (a função verdict decide) */
   const names = [];
@@ -891,9 +1052,7 @@ function renderHoje() {
   const act = S.sono5 ? "Sem sessão intensa hoje." : v.lvl === "ok" ? "Cumpre o plano." : v.lvl === "am" ? "Microajuste, não corte." : "A qualidade desce a fácil.";
   const sub = [names.length ? names.join(" · ") : "", S.hrvRhr && !(S.n >= 2) ? `FC de repouso ${S.rhr} ≥ mediana +3 (${S.med + 3})` : "", S.avg7 == null ? "Sem a média de HRV de hoje: a HRV fica fora do veredicto." : ""].filter(Boolean).join(". ");
   const dN = new Date(t + "T00:00:00");
-  /* semáforo: a cor vem só do verdict() (3 sinais v5.1). Confiança e contexto são leitura, não decidem */
   const lightN = v.lvl === "ok" ? "Verde" : v.lvl === "am" ? "Amarelo" : "Vermelho";
-  const lightA = v.lvl === "ok" ? "executar o treino planeado" : v.lvl === "am" ? "ponderar ajuste de volume ou intensidade" : "reavaliar a sessão e privilegiar a recuperação";
   const Mt = D.morning && D.morning.asOf === t ? D.morning : null;
   const miss = [S.avg7 == null ? "HRV de 7 dias" : "", D.rhr == null ? "FC de repouso" : "", D.sleepH == null ? "sono" : ""].filter(Boolean);
   const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
@@ -906,74 +1065,90 @@ function renderHoje() {
   if (acw != null && acw > 1.5) contra.push("ACWR " + acw.toFixed(2).replace(".", ",") + " acima de 1,5");
   if (streak >= 7) contra.push(streak + " dias seguidos de treino");
   const conf = miss.length >= 2 ? "baixa" : miss.length === 1 || contra.length ? "média" : "alta";
-  const confWhy = miss.length ? "sem dado de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "os 3 sinais têm dado de hoje e o contexto não contradiz";
-  const ctxI = (k, val, note, warn) => `<div class="cx"><span>${k}</span><b${warn ? ' style="color:var(--z3)"' : ""}>${val}</b><em>${note}</em></div>`;
-  const ctxHTML = `<div class="sh"><h2>Contexto</h2><span>não decide · regras v5.1</span></div><div class="cxg">
-${ctxI("Bateria", bbW ?? "—", "ao acordar", bbW != null && bbW < 30)}
-${ctxI("Prontidão", rdy ?? "—", "Garmin", rdy != null && rdy < 30)}
-${ctxI("ACWR", acw == null ? "—" : acw.toFixed(2).replace(".", ","), acw == null ? "" : acw > 1.5 ? "acima de 1,5" : acw < .8 ? "baixo" : "na faixa", acw != null && acw > 1.5)}
-${ctxI("Seguidos", streak, streak === 1 ? "dia de treino" : "dias de treino", streak >= 7)}
-${ctxI("Provas 7 d", races7.length, races7.length ? cut(races7.map(r => r.date).join(", "), 22) : "nenhuma", races7.length >= 2)}
-${ctxI("Recuperar", D.recoveryH != null ? D.recoveryH + " h" : "—", "Garmin", false)}
-</div>`;
-  let html = `<div class="vh"><div class="eb">${WDN[dN.getDay()]} ${dN.getDate()} ${MESC[dN.getMonth()]} · prontidão para a próxima sessão</div>
-<div class="lgt"><i style="background:${v.col}"></i><b style="color:${v.col}">${lightN}</b><span>${lightA}</span></div><div class="vw" style="color:${v.col}">${v.txt}</div><div class="vs">${head} ${act}</div>${sub ? `<div class="vx">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="vc">⚠ ${v.cav}</div>` : ""}
-<div class="conf">Confiança <b>${conf}</b> · ${confWhy}</div>
-<details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
+  const confWhy = miss.length ? "sem dado de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "3 sinais com dado de hoje";
 
-  /* os 3 sinais (decidem) + ACWR (contexto). Tocar mostra o detalhe (mesmos textos de antes) */
+  /* GZI: o detalhe de cada sinal ao tocar (mesmos textos de antes) */
   const med = D.rhrMed28 || 48, low = D.hrvLow || 45, bal = D.hrvBal || [48, 58], rLim = med + 5, sl = D.sleepH;
   const hmS = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
   const G = "var(--z1)", A = "var(--z3)", R = "var(--z5)", N = "var(--sub)";
-  const hv = D.hrv, rv = D.rhr, av = D.acwr != null ? +D.acwr : null;
-  const Mh = (D.morning && D.morning.asOf === t && D.morning.hrv) ? D.morning.hrv : null, h7 = Mh && Mh.avg7 != null ? Mh.avg7 : null, balH = (Mh && Mh.bal) || bal;
-  const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "dentro da faixa";
+  const hv = D.hrv, rv = D.rhr, av = acw;
+  const Mh = Mt && Mt.hrv ? Mt.hrv : null, h7 = Mh && Mh.avg7 != null ? Mh.avg7 : null, balH = (Mh && Mh.bal) || bal;
+  const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
   const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? "sem dado" : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
-  const aC = av == null ? N : (av > 1.3 || av < .8) ? A : N, aS = av == null ? "sem dado" : av > 1.5 ? "alto · contexto" : av > 1.3 ? "a subir · contexto" : av < .8 ? "baixo · contexto" : "contexto";
   const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
-    hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH[0]}–${balH[1]} ms (zona verde da barra). Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
-    rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}. Traço vermelho = sinal (${String(rLim).replace(".", ",")} = mediana +5). Traço amarelo = mediana +3 (${String(med + 3).replace(".", ",")}): sozinho não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
+    hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH[0]}–${balH[1]} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
+    rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${String(med).replace(".", ",")}. Sinal a partir de ${String(rLim).replace(".", ",")} (mediana +5). Mediana +3 (${String(med + 3).replace(".", ",")}) sozinha não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
     acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
-  html += `<div class="sigs">
-${sigRow("hrv", "HRV · média 7 dias", h7, h7 ?? "—", "ms", 30, 70, hC, hS, balH, [], `faixa ${balH[0]}–${balH[1]} · noite ${hv ?? "—"} ms (contexto)`)}
-${sigRow("rhr", "FC de repouso", rv, rv ?? "—", "bpm", 40, 60, rC, rS, null, [{v: med + 3, c: "var(--z3)", l: "+3"}, {v: rLim, c: "var(--z5)", l: "+5"}], `mediana 28 dias ${String(med).replace(".", ",")}`)}
-${sigRow("sono", "Sono", sl, sl == null ? "—" : hmS(sl), "", 4, 9, sC, sS, [6, 7], [{v: 5, c: "var(--z5)", l: "5h"}, {v: 5.5, c: "var(--z3)", l: "5h30"}], "")}
-${sigRow("acwr", "ACWR · só contexto", av, av == null ? "—" : av.toFixed(2).replace(".", ","), "", .5, 1.6, aC, aS, [.8, 1.3], [{v: 1.5, c: "var(--z3)", l: "1,5"}], "", true)}
-</div><div class="gz-info" id="gz-info" style="display:none"></div>
-${mChip()}` + ctxHTML;
-  if (!(D.morning && D.morning.asOf === t)) html += `<div class="alert">⚠ Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>`;
+
+  const wkN = (() => { const d = new Date(t + "T00:00:00"); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); })();
+  const MESL = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const WDL = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  let html = `<div class="x-head"><div><div class="x-eyebrow">${WDL[dN.getDay()]} · ${dN.getDate()} ${MESL[dN.getMonth()]}</div><h1>Hoje</h1></div><div class="x-date"><b>Semana ${wkN}</b>Plano de treino</div></div>`;
+
+  /* estado: a cor vem só de verdict() (3 sinais v5.1) */
+  const bg = v.lvl === "ok" ? "linear-gradient(110deg,#10352f,#10252a)" : v.lvl === "am" ? "linear-gradient(110deg,#3a3116,#1f2526)" : "linear-gradient(110deg,#3d1b1b,#22201f)";
+  html += `<div class="x-card x-status" style="background:${bg};border-color:${v.col}55"><div class="x-statusleft"><div class="x-check" style="border-color:${v.col};color:${v.col}">${v.lvl === "ok" ? "✓" : v.lvl === "am" ? "!" : "✕"}</div><div><div class="x-muted">${lightN} · regras v5.1</div><div class="x-verdict" style="color:${v.col}">${v.txt}</div><div class="x-detail">${head} ${act}</div></div></div><div class="x-confidence"><span class="x-muted">Confiança</span><b>${conf[0].toUpperCase() + conf.slice(1)}</b><span class="x-muted">${3 - miss.length} de 3 sinais</span></div></div>`;
+  html += `<div class="x-card" style="padding:12px 16px">${sub ? `<div class="x-detail">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted" style="margin-top:${sub || v.cav ? 6 : 0}px">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
+
+  /* coluna esquerda: treino de hoje, último treino, próxima prova */
+  const sessX = (x, label) => {
+    const m = modeOf(x), done = x.status === "done", km = String(x.km == null ? "" : x.km).replace("~", "").replace(".", ",");
+    const tagC = isHard(m) ? " x-orange" : "";
+    const kmB = done && x.kmReal != null ? f1c(x.kmReal) : km && km !== "0" ? km : "";
+    /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
+    if (done && x.kmReal > 0) return doneCardX(x, label);
+    let h = `<details class="x-card x-sess"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
+    else h += `<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
+    return h + `</div></details>`;
+  };
+  let L = "";
+  if (cur) L += sessX(cur, "Treino de hoje");
+  if (next && (!cur || cur.status === "done")) L += sessX(next, "Próxima sessão");
+  if (!cur && !next) L += `<div class="x-card"><div class="x-detail">Sem sessões planeadas a partir de hoje: atualizar o plano.</div></div>`;
+  const last = [...PLAN].reverse().find(x => x.iso < t && x.status === "done" && x.kmReal > 0);
+  if (last) L += doneCardX(last, "Último treino");
+  if (nextRace) {
+    const dd = daysUntil(nextRace.dateISO);
+    L += `<div class="x-card x-racehero" data-go="provas"><div class="x-eyebrow">Próxima prova${nextRace.cls ? " · classe " + nextRace.cls : ""}</div><div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${nextRace.date}${nextRace.dist ? " · " + cut(nextRace.dist, 40) : ""}</div></div><div class="x-count"><b>${dd}</b><small>${dd === 1 ? "dia" : "dias"}</small></div></div></div>`;
+  }
+
+  /* coluna direita: os 3 sinais, semana, leitura do treinador, a seguir */
+  const pr = (x, a, b) => x == null ? 0 : (x - a) / (b - a) * 100;
+  let Rt = `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM</span></div><div class="x-ringrow">
+${xRing("hrv", pr(h7, 30, 70), hC, h7 ?? "—", "ms", "HRV · 7 dias<br><span style=\"color:" + hC + "\">" + hS + "</span>")}
+${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br><span style=\"color:" + sC + "\">" + sS + "</span>")}
+${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
+</div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
+<div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
+<p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${mChip()}</div>`;
+  const wk = weekOf(t), kw = weekKm(wk[0]);
+  const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
+  const pK = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
+  const rK = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
+  const plan = kw.plan || D.weekTarget || 0, pct = plan ? Math.round(kw.real / plan * 100) : 0;
+  const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
+  Rt += `<div class="x-card" data-go="semana" style="cursor:pointer"><div class="x-title"><h2>Semana até agora</h2><span class="x-muted">${f1c(kw.real)} / ${f1c(plan)} km</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:22px">${pct}%</b><span class="x-muted">do planeado</span></div><div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t;
+    return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
   const AL = D.alerts || [];
-  if (AL.length) html += `<div class="alert">⚠ ${AL[0]}</div>${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}`;
+  const morningMiss = !Mt ? `<div class="x-insight" style="border-color:var(--gold);margin-bottom:10px">Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>` : "";
+  if (AL.length || morningMiss) Rt += `<div class="x-card"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">AVISOS</span></div>${morningMiss}${AL.length ? `<div class="x-insight">${AL[0]}</div>` : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}</div>`;
 
-  /* o treino */
-  html += `<div class="sh"><h2>O treino</h2><span>${D.weekLabel ? cut(D.weekLabel.split(" · ")[0], 30) : ""}</span></div>`;
-  if (cur) html += sessCard(cur, "Hoje");
-  if (next && (!cur || cur.status === "done")) html += sessCard(next, "Próxima sessão", true);
-  if (!cur && !next) html += `<div class="alert">Sem sessões planeadas a partir de hoje: atualizar o plano.</div>`;
-
-  /* próximos 3 dias e carga (contexto): calculado das folhas Plano e Provas, como antes */
+  /* próximos 3 dias e carga (contexto) */
   const dayPlus = n => { const d = new Date(t + "T00:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
   const n3 = [1, 2, 3].map(dayPlus).map(iso => PLAN.find(x => x.iso === iso) || {iso}).filter(x => !(next && x.iso === next.iso && (!cur || cur.status === "done")));
   const kmOn = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   let k7 = 0, k28 = 0; for (let i = 0; i < 7; i++) k7 += kmOn(dayPlus(-i)); for (let i = 7; i < 35; i++) k28 += kmOn(dayPlus(-i));
   const avg4 = k28 / 4, jump = avg4 > 0 && PLAN.some(x => x.kmReal != null) ? k7 / avg4 : null;
   const soon = D.races.filter(r => !r.off && daysUntil(r.dateISO) >= 0 && daysUntil(r.dateISO) <= 14);
-  const f1 = v => v.toFixed(1).replace(".", ",");
-  html += `<div class="sh"><h2>A seguir</h2><span>folha Plano</span></div><div class="pn"><div class="tl">${n3.map(x => { const [wd, dn] = dayLab(x.iso), m = x.code ? modeOf(x) : null;
-    return `<div class="tl-r"><div class="d">${wd}<b>${dn}</b></div><div class="ax"><i style="background:${m ? modeColor(m) : "var(--dim)"}"></i></div><div class="c"><div class="t">${x.code ? (x.icon || "") + " " + x.code : '<span style="color:var(--sub)">sem sessão na folha</span>'}</div><div class="s">${[m ? m.toLowerCase() : "", x.km && x.km !== "0" ? String(x.km).replace(".", ",") + " km" : "", x.fc || (x.detail && x.detail.fc) || ""].filter(Boolean).join(" · ")}</div></div></div>`; }).join("")}</div>
-<div class="ldline">Carga (contexto): 7 dias <b>${f1(k7)} km</b>${jump != null ? ` · média das 4 semanas anteriores ${f1(avg4)} km · <b style="color:${jump > 1.3 ? "var(--gold)" : "inherit"}">×${jump.toFixed(2).replace(".", ",")}</b>${jump > 1.3 ? " · salto de volume" : ""}` : ""}${D.acwr != null ? ` · ACWR ${Number(D.acwr).toFixed(2).replace(".", ",")}` : ""}${soon.length ? `<br>Provas e pacers em 14 dias: ${soon.map(r => `${r.date} ${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}${r.cls ? " (" + r.cls + ")" : ""}`).join(" · ")}` : ""}</div></div>`;
+  Rt += `<div class="x-card"><div class="x-title"><h2>A seguir</h2><span class="x-muted">folha Plano</span></div>${n3.map(x => { const [wd, dn] = dayLab(x.iso), m = x.code ? modeOf(x) : null;
+    return `<div class="x-listrow"><div><b>${x.code ? (x.icon || "") + " " + x.code : '<span style="color:var(--sub)">sem sessão na folha</span>'}</b><small>${[m ? m.toLowerCase() : "", x.fc || (x.detail && x.detail.fc) || ""].filter(Boolean).join(" · ")}</small></div><div class="r"><b>${wd} ${dn}</b><small>${x.km && x.km !== "0" ? String(x.km).replace(".", ",") + " km" : ""}</small></div></div>`; }).join("")}
+<p class="x-note" style="margin:10px 0 0">Carga (contexto): 7 dias <b>${f1(k7)} km</b>${jump != null ? ` · média das 4 semanas anteriores ${f1(avg4)} km · <b style="color:${jump > 1.3 ? "var(--gold)" : "inherit"}">×${jump.toFixed(2).replace(".", ",")}</b>${jump > 1.3 ? " · salto de volume" : ""}` : ""}${soon.length ? `<br>Provas e pacers em 14 dias: ${soon.map(r => `${r.date} ${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}${r.cls ? " (" + r.cls + ")" : ""}`).join(" · ")}` : ""}</p></div>`;
 
-  /* semana e próxima prova: uma linha cada, o detalhe vive nos separadores Semana e Provas */
-  const wk = weekOf(t), kw = weekKm(wk[0]);
-  const wDone = wk.filter(d => PLAN.some(x => x.iso === d && x.status === "done" && x.kmReal > 0)).length, wPlan = wk.filter(d => PLAN.some(x => x.iso === d && !/DESCANSO/i.test(x.code))).length;
-  html += `<div class="golink" data-go="semana"><span class="gl-k">Esta semana</span><span class="gl-v"><b>${f1c(kw.real)}</b> de ${f1c(kw.plan || D.weekTarget)} km · ${wDone}/${wPlan} sessões</span><i>›</i></div>`;
-  if (nextRace) {
-    const dd = daysUntil(nextRace.dateISO);
-    html += `<div class="golink" data-go="provas"><span class="gl-k">Próxima prova</span><span class="gl-v"><b>${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 38)}</b> · ${dd === 0 ? "hoje" : dd === 1 ? "amanhã" : "em " + dd + " dias"}${nextRace.cls ? " · classe " + nextRace.cls : ""}</span><i>›</i></div>`;
-  }
+  html += `<div class="x-grid x-two"><div class="x-grid" style="align-content:start;margin:0">${L}</div><div class="x-grid" style="align-content:start;margin:0">${Rt}</div></div>`;
   p.innerHTML = html;
 }
 
@@ -999,13 +1174,14 @@ function renderSemana() {
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
 
-  /* gráfico dos 7 dias: contorno = planeado, cheio = feito; cor = tipo */
-  const mx = Math.max(1, ...wkNow.map(iso => Math.max(planKm(iso), realKm(iso))));
-  html += `<div class="pn"><div class="wkc">${wkNow.map(iso => {
-    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", c = modeColor(m), pk = planKm(iso), rk = realKm(iso), isT = iso === t;
-    return `<div class="wkc-c${isT ? " now" : ""}"><div class="wkc-v">${rk ? f1c(rk) : pk ? f1c(pk) : "–"}</div><div class="wkc-p">${pk ? `<i class="pl" style="height:${(pk / mx * 100).toFixed(1)}%;border-color:${c}"></i>` : ""}${rk ? `<i class="dn" style="height:${(rk / mx * 100).toFixed(1)}%;background:${c}"></i>` : ""}</div><div class="wkc-d">${WDN[new Date(iso + "T00:00:00").getDay()]}</div></div>`;
-  }).join("")}</div><div class="wkc-l"><span><i style="border:1.5px dashed var(--sub)"></i>planeado</span><span><i style="background:var(--teal)"></i>fácil</span><span><i style="background:var(--qual)"></i>qualidade</span><span><i style="background:var(--gold)"></i>prova/pacer</span><span>cheio = feito</span></div></div>`;
+  /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
+  html += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
+    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), pk = planKm(iso), rk = realKm(iso);
+    const lbl = m === "DESCANSO" ? "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
+    return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
+  }).join("")}</div></div>`;
 
+  /* o gráfico dos 7 dias saiu: o calendário acima mostra o mesmo (cada coisa num só sítio) */
   /* linha do tempo da semana: tocar abre o detalhe (ritmo, FC, plano vs real, estrutura, regra) */
   const timeline = (days, open) => {
     const items = PLAN.filter(x => days.includes(x.iso));
@@ -1059,9 +1235,9 @@ function trofeuMarcasHTML() {
       <div data-tfp="g">${geral}</div><div data-tfp="p" style="display:none">${porProva}<div class="pg-note">Pontos pelo regulamento (8.1): 1.º 15, 2.º 14 … 15.º e seguintes 1. Soma de todas as provas, sem descarte.</div></div></div>`);
   }
 
-  // Marcas
+  // Marcas: desde 8 Dez vivem no Progresso (separador Marcas)
   const prs = P.prs || [];
-  prov.push(card("Marcas", prs[0] ? `${prs[0][1]} <small>${prs[0][0]}</small>` : "—", prs[0] ? prs[0][2] : "", "",
+  if (false) prov.push(card("Marcas", prs[0] ? `${prs[0][1]} <small>${prs[0][0]}</small>` : "—", prs[0] ? prs[0][2] : "", "",
     `<table class="pg-tab">${prs.map(p => `<tr><td>${p[0]}</td><td style="font-family:monospace">${p[1]}</td><td class="pg-dim">${p[2]}</td></tr>`).join("")}</table><div class="pg-note">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</div>`));
 
   return prov.join("");
@@ -1083,7 +1259,7 @@ function renderProvas() {
     html += `<div class="rc" style="margin-top:0"><div><div class="eb" style="margin-bottom:4px;color:var(--orange)">Prova A · ${aRace.date}</div><div class="n">${aRace.name}</div><div class="small">${cut(aRace.dist, 120)}</div></div><div class="cd">${dd}<small>dias</small></div></div>`; }
 
   /* Troféu Sintra e marcas logo a seguir à próxima prova (pedido dele, 7 Dez) */
-  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados e marcas</span></div>${trofeuMarcasHTML()}`;
+  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados</span></div>${trofeuMarcasHTML()}`;
 
   /* época: linha do tempo das provas dos próximos 60 dias, cor = classe */
   const near = up.filter(r => daysUntil(r.dateISO) <= 60), later = up.filter(r => daysUntil(r.dateISO) > 60);
@@ -1112,6 +1288,55 @@ ${txRows("Troféu · regras", TROFEU_REGRAS).map(([k, v]) => k ? `<div class="kv
 <div class="race-row" style="border-left:3px solid ${r.col}"><div class="race-top"><div><div class="race-prio">${r.prio}</div><div class="race-name">${r.name}</div><div class="race-dist">${r.dist}</div></div><div class="race-date" style="color:${r.col}">${r.date}</div></div></div>`).join("")}</div></details>`;
   p.innerHTML = html;
 }
+
+/* Saúde: os 3 sinais em anéis e o contexto numa lista (visual do index de 8 Dez; só leitura dos mesmos dados) */
+function saudeTopHTML() {
+  const t = todayISO(), Mt = D.morning && D.morning.asOf === t ? D.morning : null;
+  const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
+  const bal = (Mt && Mt.hrv && Mt.hrv.bal) || D.hrvBal || [48, 58], h7 = Mt && Mt.hrv && Mt.hrv.avg7 != null ? Mt.hrv.avg7 : null;
+  const med = D.rhrMed28 || 48, rLim = med + 5, rv = D.rhr, sl = D.sleepH;
+  const G = "var(--z1)", A = "var(--z3)", R = "var(--z5)", N = "var(--sub)";
+  const hmS = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
+  const pr = (x, a, b) => x == null ? 0 : Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
+  const ring = (p, c, big, unit, lab) => `<div class="x-ringbox"><div class="x-ring" style="--p:${p.toFixed(0)};--c:${c}"><div class="x-ringin"><b>${big}</b><small>${unit}</small></div></div><div class="x-ringlabel">${lab}</div></div>`;
+  const F = (D.feel || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), lf = F[F.length - 1];
+  const rdy = Mt && Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), bb = Mt && Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), acw = numOf(D.acwr);
+  const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
+  return `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM · v5.1</span></div><div class="x-ringrow">
+${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}
+${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
+${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rv ?? "—", "bpm", "FC repouso")}
+</div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal[0]}–${bal[1]} ms · mediana FC 28 dias ${String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
+<div class="x-grid x-two"><div class="x-card"><div class="x-title"><h2>Carga e recuperação</h2><span class="x-muted">contexto · não decide</span></div>
+<div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
+<div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></div>
+<p class="x-note" style="margin:8px 0 0">Sono, Body Battery e prontidão da Garmin estão no relatório da manhã, logo abaixo.</p></div>
+<div class="x-card"><div class="x-title"><h2>Diário de sensações</h2><span class="x-tag">RELÓGIO</span></div>${lf ? `<div class="x-listrow"><div><b>RPE · último treino</b><small>${dayLab(lf.d).join(" ")} · ${lf.s}</small></div><b>${lf.rpe ?? "—"} / 10</b></div>
+<div class="x-listrow"><div><b>Sensação</b><small>avaliação no fim da atividade</small></div><b>${feelTxt(lf.feel)}</b></div>
+<div class="x-listrow"><div><b>Pernas</b><small>palavra no "treino feito"</small></div><b>${lf.pernas || "—"}</b></div>
+<p class="x-note" style="margin:8px 0 0">Últimos 7 registos · RPE: ${F.slice(-7).map(f => f.rpe ?? "—").join(" · ")}. Contexto, nunca gatilho.</p>` : `<p class="x-note">Ainda sem registos (chave D.feel).</p>`}</div></div>`;
+}
+
+/* Saúde em separadores: os blocos desenhados por renderSaude agrupam-se por secção (.st); nada se esconde, só muda de separador */
+function saudeTabs(pane) {
+  const kids = [...pane.children], head = kids[0] && kids[0].classList.contains("sh-h") ? kids.shift() : null;
+  const name = t => /^Prontid/.test(t) ? ["pr", "Prontidão"] : /^Sono/.test(t) ? ["so", "Sono"] : /^HRV/.test(t) ? ["hr", "HRV e FC"] : /doen/i.test(t) ? ["sd", "Doença"] : [t.slice(0, 2), t.split(" · ")[0]];
+  const groups = [["rs", "Resumo", []]];
+  kids.forEach((el, i) => {
+    const nx = kids[i + 1], pv = kids[i - 1], preAlert = el.classList.contains("alert") && nx && nx.classList.contains("st");
+    const startsSec = preAlert || (el.classList.contains("st") && !(pv && pv.classList.contains("alert") && groups[groups.length - 1][2].length === 1 && groups[groups.length - 1][2][0] === pv && groups.length > 1));
+    if (startsSec) { const st = el.classList.contains("st") ? el : nx; const [k, l] = name(st.innerText.trim()); groups.push([k, l, []]); }
+    groups[groups.length - 1][2].push(el);
+  });
+  if (groups.length < 2) return;
+  if (!groups.some(g => g[0] === window.SDT)) window.SDT = "rs";
+  const pills = document.createElement("div"); pills.className = "x-pills";
+  pills.innerHTML = groups.map(([k, l]) => `<button data-sdtab="${k}"${window.SDT === k ? ' class="on"' : ""}>${l}</button>`).join("");
+  pane.innerHTML = ""; if (head) pane.appendChild(head); pane.appendChild(pills);
+  groups.forEach(([k, , els]) => { const w = document.createElement("div"); w.className = "sd-tab"; w.dataset.sdt = k; if (window.SDT !== k) w.style.display = "none"; els.forEach(e => w.appendChild(e)); pane.appendChild(w); });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-sdtab]"); if (!b) return; window.SDT = b.dataset.sdtab;
+  document.querySelectorAll("[data-sdtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".sd-tab").forEach(x => x.style.display = x.dataset.sdt === b.dataset.sdtab ? "" : "none"); });
 
 document.addEventListener("click", ev => { const g = ev.target.closest("[data-gz]"); if (!g) return; const box = document.getElementById("gz-info"); if (!box || !window.GZI) return;
   const on = g.classList.contains("sel"); document.querySelectorAll(".gz").forEach(e => e.classList.remove("sel"));
@@ -1151,6 +1376,7 @@ function renderProgresso() {
     <div class="pg-row"><div><div class="pg-big">${big}</div><div class="pg-sub">${sub || ""}</div></div><div class="pg-right">${right || ""}</div></div></summary><div class="pg-detail">${detail}</div></details>`;
   const sec = t => `<div class="pg-sec">${t}</div>`;
   const labels = W.map(x => dlab(x.w)), tgt = parseFloat(D.weekTarget) || null, out = [], prov = [];
+  const PT = window.PGT || "ev", tabOpen = k => `<div class="pg-tab" data-pgt="${k}"${PT === k ? "" : ' style="display:none"'}>`;
 
   // ===== Esta semana: anéis + dias (toca num dia) =====
   const DY = D.daily || [], dOf = iso => DY.find(x => x.d === iso), today = todayISO();
@@ -1236,7 +1462,9 @@ function renderProgresso() {
     `<table class="pg-tab"><tr><th>Semana</th><th>Média</th><th>&lt;6 h</th><th>HRV</th><th>km</th></tr>${slW.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${hm(x.sl)}</td><td>${x.lt6}</td><td>${x.hrv || "—"}</td><td>${Math.round(x.km)}</td></tr>`).join("")}</table>
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
 
-  out.push(sec("Testes e calibrações"));
+  { const prs = P.prs || [];
+    out.push("</div>" + tabOpen("mk") + `<div class="x-card"><div class="x-title"><h2>Marcas</h2><span class="x-tag">REGISTO</span></div>${prs.length ? prs.map(p => `<div class="x-listrow"><div><b>${p[0]}</b><small>${p[2]}</small></div><b style="font-size:20px;font-variant-numeric:tabular-nums">${p[1]}</b></div>`).join("") : '<p class="x-note">Sem marcas registadas (D.progress.prs).</p>'}<p class="x-note" style="margin:10px 0 0">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</p></div>`); }
+  out.push("</div>" + tabOpen("te")); out.push(sec("Testes e calibrações"));
   // Teste A
   const tA = P.testeA || [], tl = tA[tA.length - 1];
   out.push(card("Teste A (FC 135–139)", tl ? `${mmss(tl.pace)} <small>/km</small>` : "—", tl ? `${dlab(tl.d)} · ${tl.note || ""}` : "sem leituras", "",
@@ -1269,7 +1497,7 @@ function renderProgresso() {
     `<table class="pg-tab"><tr><th>Data</th><th>Calibração</th><th>Critério / resultado</th></tr>${(P.calib || []).map(c => `<tr><td>${dlab(c[0])}</td><td>${c[1]}</td><td class="pg-dim">${c[3] || c[2]}</td></tr>`).join("")}</table>
     <div class="pg-note">Uma calibração ajusta a tabela de ritmos, não a semana. Só muda o plano com confirmação tua.</div>`));
 
-  out.push(sec("Hábitos e consistência"));
+  out.push("</div>" + tabOpen("ha")); out.push(sec("Hábitos e consistência"));
   // Semana
   const t = todayISO(), wk = wkOf(t), end = (() => { const d = new Date(wk + "T00:00:00"); d.setDate(d.getDate() + 6); return isoOf(d); })();
   const wkAll = PLAN.filter(x => x.iso >= wk && x.iso <= end && !/DESCANSO/i.test(x.code)), wkS = wkAll.filter((x, i, a) => a.findIndex(y => y.iso === x.iso) === i || x.status === "done"), due = wkS.filter(x => x.iso <= t), done = due.filter(x => x.status === "done");
@@ -1304,8 +1532,10 @@ function renderProgresso() {
 <div class="sh"><h2>4 semanas vs 4 anteriores</h2><span>semanas completas</span></div><div class="cmp"><div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
 ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${cmpRow("Eficiência · ritmo a FC 140", "eff", mmss, v => Math.round(v) + " s", -1, 5)}${cmpRow("HRV · média semanal", "hrv", v => Math.round(v) + " ms", v => Math.round(v) + " ms", 1, 2)}${cmpRow("Sono · média por noite", "sl", hm, v => Math.round(v * 60) + " min", 1, .25)}
 <div class="small" style="padding:8px 0 10px">Verde = melhor, amarelo = pior, cinzento = dentro do ruído (volume não tem sentido certo). [calculado]</div></div>`;
-  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + heroP + `<div class="sh"><h2>Indicadores</h2><span>toca para o detalhe</span></div>` + out.join("");
+  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["mk", "Marcas"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
 }
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-pgtab]"); if (!b) return; window.PGT = b.dataset.pgtab;
+  document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-tf]"); if (!b) return; const box = b.closest(".tf");
   box.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("on", x === b)); box.querySelectorAll("[data-tfp]").forEach(x => x.style.display = x.dataset.tfp === b.dataset.tf ? "" : "none"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-pgk]"); if (!el) return; const k = el.dataset.pgk, i = +el.dataset.pgi, box = document.getElementById("pgi-" + k);
@@ -1414,8 +1644,8 @@ function sdChip() {
   return `<div class="gz-ctx sd-go" data-go="saude">Sinais de doença: <b style="color:${b.c}">${Math.round(I.score)} · ${b.n}</b>${old ? " · leitura de " + I.nightLabel : ""} ›</div>`;
 }
 function renderSaude() {
-  const pane = document.getElementById("pane-saude"), I = D.illness, top = `<div class="sh-h"><div class="eb">Recuperação e prontidão · Garmin</div><div class="t">Saúde</div></div>` + morningHTML();
-  if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; return; }
+  const pane = document.getElementById("pane-saude"), I = D.illness, top = `<div class="sh-h"><div class="eb">Recuperação e prontidão · Garmin</div><div class="t">Saúde</div></div>` + saudeTopHTML() + morningHTML();
+  if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; saudeTabs(pane); return; }
   const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
   const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
   const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
@@ -1447,7 +1677,7 @@ function renderSaude() {
 <div class="small" id="pgi-sdh" style="margin-top:6px">${H[H.length - 1][0].slice(8)}/${H[H.length - 1][0].slice(5, 7)}: ${dec(H[H.length - 1][1])}</div></div>`;
   window.PGI = window.PGI || {}; window.PGI.sdh = H.map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${dec(v)} · ${sdBand(v).n}`);
   h += `<div class="small">Média = os 7 dias anteriores, sem a noite de hoje. Pesos: FC repouso 30, HRV 25, respiração 25, SpO2 20; métrica sinalizada quando o desvio passa 35% do intervalo de alerta. É contexto, como a prontidão e o body battery: não entra no veredicto do Hoje. Indicador de tendência, não é um dispositivo médico e não diagnostica doença.</div>`;
-  pane.innerHTML = h;
+  pane.innerHTML = h; saudeTabs(pane);
 }
 document.addEventListener("click", ev => { const a = ev.target.closest("[data-tfall]"); if (a) { const c = a.closest(".tf") || a.parentElement; c.classList.toggle("tf-open"); a.textContent = c.classList.contains("tf-open") ? "Mostrar só os 5 primeiros" : "Ver a classificação toda"; } const st = ev.target.closest("#stamp"); if (st) st.classList.toggle("open"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-go]"); if (!el) return; const btn = document.querySelector(`.nav button[data-tab="${el.dataset.go}"]`); if (btn) btn.click(); });
