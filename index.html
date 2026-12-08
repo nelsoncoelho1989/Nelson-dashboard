@@ -872,6 +872,8 @@ body.rl-open{overflow:hidden}
 .rl-t1{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#1d2a22;color:#9ee6c4;font-size:13px}
 .rl-t1.over{background:#2e1f18;color:#ffb48a}
 
+.x-tot{margin:-4px 0 12px;font-size:12px;color:var(--sub)}
+.x-stats4 b{overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -1187,9 +1189,15 @@ function doneCardX(x, label, right) {
   const tm = parts.find(p => /^\d+:\d{2}(:\d{2})?$/.test(p.trim())), pc = parts.find(p => /\/km/.test(p)), fc = parts.find(p => /^FC /.test(p.trim()));
   const km = x.kmReal != null ? f1c(x.kmReal) : "";
   const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
-  const st = [["Distância", km, "km"], ["Ritmo", pc ? pc.trim().replace("/km", "").trim() : "", "/km"], ["Tempo", tmS, ""], ["FC média", fc ? fc.trim().replace(/^FC\s*/, "").split("/")[0] : "", "bpm"]].filter(r => r[1]);
+  const full = String((x.detail && x.detail.real) || ""), pm = (pc || full).match(/(\d{1,2}:\d{2})\s*\/km/);
+  const fcV = fc ? (fc.trim().replace(/^FC\s*/, "").match(/\d{2,3}/) || [""])[0] : "";
+  /* dia de prova: os números são os da prova (página da prova), o total da sessão fica numa linha à parte */
+  const rl = typeof rlAll === "function" ? rlAll().find(e => e && e.d === x.iso) : null;
+  const st = rl ? [["Distância", rl.km, "km"], ["Ritmo", rl.r, "/km"], ["Tempo", rl.t, ""], ["FC média", rl.fc ? String(rl.fc) : fcV, "bpm"]].filter(r => r[1])
+    : [["Distância", km, "km"], [/prova/i.test(pc || "") ? "Ritmo prova" : "Ritmo", pm ? pm[1] : "", "/km"], ["Tempo", tmS, ""], ["FC média", fcV, "bpm"]].filter(r => r[1]);
+  const tot = rl && km ? `<div class="x-tot">Prova · sessão total ${km} km${tmS ? " em " + tmS : ""}</div>` : "";
   const map = routeSVG(x.iso, 340, 150);
-  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
 
 function renderHoje() {
