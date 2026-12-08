@@ -715,6 +715,63 @@ details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0
 .x-dn-s{font-size:14px;color:var(--sub);margin-top:2px}
 .x-route{flex:none}.x-route path{fill:none;stroke:#8a979d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
+/* ===== Camada "Strava / Runna" (8 Dez): só pele; a organização é a mesma =====
+   Fundo neutro e chapado, cartões lisos, um laranja de destaque, números grandes com rótulo pequeno por cima,
+   e o treino do dia num bloco de cor cheia conforme o tipo (fácil, qualidade, prova, pacer, teste). */
+:root{--bg:#0e0e10;--card:#1b1b1e;--card2:#232327;--border:#2a2a2e;--line:#2a2a2e;--text:#f4f4f5;--sub:#a1a1aa;--muted:#8b8b94;
+ --orange:#fc5a1e;--qual:#fc5a1e;--teal:#2ed3a0;--mint:#2ed3a0;--z1:#2ed3a0;--gold:#f5c044;
+ --m-easy:#35d0a0;--m-qual:#ff6a2b;--m-race:#9d7bff;--m-pacer:#f5c044;--m-test:#4fb3ff;--m-rest:#3a3a40}
+html,body{background:var(--bg)!important}
+body{background-image:none!important}
+.hd{background:#0e0e10f2!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.x-card,.card,.mr,.pg-card,.goal,.today,.gauge-wrap{background:var(--card)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.x-card{padding:16px!important}
+.x-title h2{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.x-muted,.x-detail.x-muted{color:var(--sub)}
+.x-tag{background:#ffffff10!important;color:var(--text)!important;border-radius:6px!important;font-weight:700;letter-spacing:.3px}
+.x-tag.x-orange{background:#fc5a1e22!important;color:var(--orange)!important}
+/* separadores ao estilo Strava: texto simples com traço laranja por baixo */
+.x-pills{background:transparent!important;padding:0!important;border-bottom:1px solid var(--line);border-radius:0!important;gap:2px!important}
+.x-pills button{border-radius:0!important;padding:10px 10px 9px!important;color:var(--sub)!important;font-weight:600!important;border-bottom:3px solid transparent!important;background:transparent!important}
+.x-pills button.on{color:var(--text)!important;border-bottom-color:var(--orange)!important}
+/* veredicto: bloco de cor sólida, como os cartões de estado do Runna */
+.x-status{border:0!important}
+.x-verdict{font-size:30px!important;font-weight:900!important;letter-spacing:-.5px}
+/* treino do dia (por fazer): bloco de cor cheia conforme o tipo, texto escuro */
+details.x-sess:not(.x-done)[data-mode]{color:#111!important}
+details.x-sess:not(.x-done)[data-mode="FÁCIL"]{background:var(--m-easy)!important}
+details.x-sess:not(.x-done)[data-mode="QUALIDADE"]{background:var(--m-qual)!important}
+details.x-sess:not(.x-done)[data-mode="PROVA"]{background:var(--m-race)!important}
+details.x-sess:not(.x-done)[data-mode="PACER"]{background:var(--m-pacer)!important}
+details.x-sess:not(.x-done)[data-mode="TESTE"]{background:var(--m-test)!important}
+details.x-sess:not(.x-done)[data-mode="DESCANSO"]{background:var(--m-rest)!important;color:var(--text)!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) :is(.x-title h2,.x-workname,.x-kind,.x-detail,.x-skm b,.x-skm small,.x-open,.x-open i,.x-muted,.x-sbody,.x-sbody *){color:#111!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-tag{background:#00000022!important;color:#111!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-ico{background:#00000018!important;border:0!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody{border-top:1px solid #00000022}
+.x-workname{font-size:24px!important;font-weight:900!important;letter-spacing:-.4px;line-height:1.1}
+.x-skm b{font-size:34px!important;font-weight:900!important}
+/* treino feito: cartão de atividade ao estilo Strava (estatísticas em linha e mapa por baixo) */
+.x-done .x-dn-n{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:2px 0 12px}
+.x-done .x-dn-ic{width:34px;height:34px;font-size:17px;background:var(--orange)}
+.x-stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px 12px;margin-bottom:12px}
+.x-stats4>div{min-width:0;border-left:1px solid var(--line);padding-left:10px}.x-stats4>div:first-child{border-left:0;padding-left:0}
+.x-stats4 small{display:block;font-size:11px;color:var(--sub);margin-bottom:3px}
+.x-stats4 b{display:block;font-size:21px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-stats4 em{font-style:normal;font-size:12px;font-weight:600;color:var(--sub);letter-spacing:0}
+.x-map{background:#26262b;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.x-map .x-route{display:block;width:100%;height:auto}
+.x-map .x-route path{stroke:var(--orange)!important;stroke-width:3.2!important;fill:none}
+.x-open{color:var(--orange)!important;font-weight:700}
+/* anéis e números: brancos e pesados; rótulos pequenos e cinzentos por cima */
+.x-ring{filter:none!important}
+.x-racehero{background:var(--card)!important}
+.x-count b{color:var(--orange)!important}
+.nav{background:#0e0e10f5!important;border-top:1px solid var(--line)!important;box-shadow:none!important}
+.nav button.on,.nav button.active{color:var(--orange)!important;background:transparent!important}
+.mo-ring,.golink,.metric,.tile,.gz,.cx,.pg-info{background:var(--card)!important;border:0!important;box-shadow:none!important}
+.x-racehero{background-image:none!important}
+
 </style>
 </head>
 
@@ -1030,7 +1087,9 @@ function doneCardX(x, label, right) {
   const tm = parts.find(p => /^\d+:\d{2}(:\d{2})?$/.test(p.trim())), pc = parts.find(p => /\/km/.test(p)), fc = parts.find(p => /^FC /.test(p.trim()));
   const km = x.kmReal != null ? f1c(x.kmReal) : "";
   const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
-  return `<details class="x-card x-sess x-done"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn"><div class="x-dn-l"><div class="x-dn-n">${x.code}</div><div class="x-dn-row"><span class="x-dn-ic">${x.icon || "🏃"}</span><div><div class="x-dn-km">${km}<small> km</small></div><div class="x-dn-s">${[tmS, pc ? pc.trim().replace("/km", " /km") : ""].filter(Boolean).join(" · ")}</div>${fc ? `<div class="x-dn-s">${fc.trim().split("/")[0]} média</div>` : ""}</div></div></div>${routeSVG(x.iso)}</div><div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+  const st = [["Distância", km, "km"], ["Ritmo", pc ? pc.trim().replace("/km", "").trim() : "", "/km"], ["Tempo", tmS, ""], ["FC média", fc ? fc.trim().replace(/^FC\s*/, "").split("/")[0] : "", "bpm"]].filter(r => r[1]);
+  const map = routeSVG(x.iso, 340, 150);
+  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || "🏃"}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
 
 function renderHoje() {
@@ -1100,7 +1159,7 @@ function renderHoje() {
     const kmB = done && x.kmReal != null ? f1c(x.kmReal) : km && km !== "0" ? km : "";
     /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
     if (done && x.kmReal > 0) return doneCardX(x, label);
-    let h = `<details class="x-card x-sess"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    let h = `<details class="x-card x-sess" data-mode="${m}"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
     else h += `<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
     return h + `</div></details>`;
