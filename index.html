@@ -715,6 +715,97 @@ details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0
 .x-dn-s{font-size:14px;color:var(--sub);margin-top:2px}
 .x-route{flex:none}.x-route path{fill:none;stroke:#8a979d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
+
+
+/* RUNNING OS — direção visual original: Cockpit × Treinador | v2 */
+:root{
+ --bg:#080d12;--card:#111b23;--card2:#172630;--line:rgba(164,190,199,.16);
+ --txt:#f2f6f5;--text:#f2f6f5;--sub:#9aadb2;--muted:#9aadb2;
+ --orange:#ff7a36;--mint:#42dfb0;--cyan:#62cbd3;--gold:#efc56f;
+}
+html{background:#080d12}
+body{background:radial-gradient(ellipse at 82% -12%,rgba(38,112,105,.22),transparent 38%),radial-gradient(ellipse at 8% 18%,rgba(255,122,54,.09),transparent 32%),#080d12;color:var(--txt);letter-spacing:.005em}
+.wrap{max-width:760px;background:transparent}
+.hd{background:linear-gradient(180deg,rgba(8,13,18,.98),rgba(8,13,18,.86));border-bottom:1px solid rgba(164,190,199,.14);box-shadow:0 12px 36px rgba(0,0,0,.24);padding-top:calc(12px + env(safe-area-inset-top));}
+.hd-in{max-width:760px;padding-left:19px;padding-right:19px}
+.wm{font-size:21px!important;letter-spacing:-1.1px;font-weight:950!important}
+.wm span{color:var(--orange)}
+.who{font-size:11px!important;letter-spacing:1.55px;text-transform:uppercase;color:#9eb0b3!important}
+.stamp{font-size:11px!important;color:#82969b!important;letter-spacing:.2px;padding:2px 19px 9px}
+.badge{font-size:11px!important;border-radius:999px;padding:6px 10px;background:rgba(66,223,176,.09)!important;border-color:rgba(66,223,176,.25)!important;color:var(--mint)!important}
+.refreshBtn{border-radius:11px!important;background:#15232b!important;border-color:#344750!important;color:#d9e5e3!important;min-width:36px;min-height:34px}
+.content{max-width:760px;margin:0 auto;padding:20px 17px 112px}
+.pane{animation:runIn .24s cubic-bezier(.2,.7,.2,1)}
+@keyframes runIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+/* Reforço da hierarquia editorial sem tocar no conteúdo dinâmico */
+.pane h1,.pane .title,.pane .pg-head{letter-spacing:-.65px}
+.pane h1{font-size:clamp(25px,6vw,34px)!important;font-weight:900;line-height:1.04}
+.pane h2,.pane .title h2{font-size:16px!important;font-weight:800;letter-spacing:-.3px}
+.pane .st{margin:23px 3px 12px!important;gap:11px!important}
+.pane .st .bar{width:4px!important;height:21px!important;border-radius:8px;background:linear-gradient(180deg,var(--orange),#ffb16b)!important;box-shadow:0 0 15px rgba(255,122,54,.24)}
+.pane .st .label{font-size:11px!important;letter-spacing:1.8px!important;color:#a9b9ba!important;font-weight:800}
+/* Cartões com profundidade, recortes e variação de peso */
+.pane .card,.pane .verdict,.pane .today,.pane .goal,.pane .gauge-wrap,.pane .pg-card,.pane .mr,.pane .x-card{
+ background:linear-gradient(145deg,rgba(24,39,47,.98),rgba(13,22,28,.98))!important;
+ border:1px solid rgba(157,188,190,.17)!important;border-radius:19px!important;
+ box-shadow:0 14px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+.pane .card{padding:17px!important;margin-bottom:14px!important}
+.pane .verdict{border-left:3px solid var(--mint)!important;background:linear-gradient(110deg,rgba(22,76,63,.7),rgba(14,26,31,.98) 66%)!important}
+.pane .today{border-color:rgba(255,122,54,.42)!important;background:linear-gradient(125deg,rgba(88,48,29,.78),rgba(18,27,32,.98) 72%)!important}
+.pane .goal{border-color:rgba(239,197,111,.35)!important;background:linear-gradient(125deg,rgba(76,60,29,.72),rgba(17,26,31,.98) 72%)!important}
+.pane .metric,.pane .tile,.pane .gz,.pane .mo-ring,.pane .card2{background:linear-gradient(145deg,#172832,#101b22)!important;border:1px solid rgba(157,188,190,.13)!important;border-radius:14px!important}
+.pane .metric .mval,.pane .tile .tv{font-size:clamp(23px,6vw,29px)!important;font-weight:850;letter-spacing:-1px}
+.pane .metric .mlabel,.pane .tile .tl{font-size:11px!important;letter-spacing:1.15px!important;color:#9db0b2!important}
+.pane .metric .msub,.pane .tile .ts{font-size:11px!important}
+.pane .today .code{font-size:27px!important;font-weight:900;letter-spacing:-.8px}
+.pane .verdict .vv{font-size:34px!important;font-weight:950;letter-spacing:-1.2px}
+.pane .goal .big b{font-size:40px!important;font-weight:950;letter-spacing:-1.6px}
+/* Barras, anéis e dados: linguagem de instrumento desportivo */
+.pane .gauge-wrap{background:linear-gradient(145deg,#172b31,#101b21)!important}
+.pane .pg-ring,.pane .gauge-wrap svg{filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}
+.pane .zonebar-track,.pane .bar{background:#263b40!important;border-radius:99px!important}
+.pane .zonebar-fill{border-radius:99px!important}
+.pane .weekstrip{gap:7px!important}
+.pane .wd{background:#13232a!important;border:1px solid rgba(157,188,190,.12)!important;border-radius:13px!important;min-height:62px}
+.pane .wd.now{background:linear-gradient(180deg,rgba(255,122,54,.2),rgba(255,122,54,.06))!important;border-color:rgba(255,122,54,.62)!important;box-shadow:0 0 0 1px rgba(255,122,54,.12)!important}
+.pane .wd .d{font-size:11px!important;font-weight:800}
+.pane .wd .k{font-size:11px!important}
+/* Provas: destaque editorial para objetivo principal */
+.pane .race-row{border-radius:16px!important;background:linear-gradient(120deg,#1c3038,#111d24)!important;border:1px solid rgba(157,188,190,.15)!important;margin-bottom:10px}
+.pane .race-name{font-size:16px!important;font-weight:850!important;letter-spacing:-.3px}
+.pane .race-prio{font-size:11px!important;letter-spacing:1.3px!important}
+.pane .race-days{font-size:11px!important}
+/* Progresso: navegação segmentada e leitura de relatório */
+.pane .pg-head{font-size:18px!important;font-weight:850!important}
+.pane .pg-sec{font-size:11px!important;letter-spacing:1.7px!important;color:#a8b9b9!important;font-weight:800}
+.pane .pg-card{overflow:hidden}
+.pane .pg-card summary{padding:16px!important}
+.pane .pg-t{font-size:13px!important;font-weight:750}
+.pane .pg-big{font-size:28px!important;font-weight:900;letter-spacing:-.8px}
+.pane .pg-sub,.pane .pg-day,.pane .pg-tab th{font-size:11px!important}
+.pane .pg-tab{font-size:12px!important}
+.pane .pg-tab td{padding:9px 4px!important}
+.pane .pg-tab th{color:#9db0b2!important;letter-spacing:.5px}
+/* Saúde: indicadores não competem todos pela mesma atenção */
+.pane .sd-g{background:linear-gradient(145deg,#172a30,#101b21)!important;border-radius:18px!important}
+.pane .sd-m{border-bottom:1px solid rgba(157,188,190,.12)}
+.pane .sd-mh{font-size:13px!important;font-weight:750}
+.pane .sd-v b{font-size:19px!important;font-weight:850}
+.pane .sd-meta,.pane .sd-meta *{font-size:11px!important}
+/* Navegação fixa: barra própria, não uma extensão do conteúdo */
+.nav{background:rgba(7,13,17,.94)!important;border-top:1px solid rgba(157,188,190,.18)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}
+.nav-in{max-width:560px!important;gap:4px}
+.nav button{min-height:58px!important;border-radius:13px!important;color:#82979b!important;font-size:11px!important;font-weight:650!important;gap:5px!important}
+.nav button svg{width:21px!important;height:21px!important}
+.nav button.active{background:linear-gradient(180deg,rgba(255,122,54,.16),rgba(255,122,54,.045))!important;color:#ff9a61!important}
+.nav button.active svg{stroke:var(--orange)!important;filter:drop-shadow(0 0 5px rgba(255,122,54,.25))}
+.nav button.active::before{display:none!important}
+/* Texto pequeno nunca abaixo de 11px */
+.pane small,.pane .note,.pane .rule,.pane .alert,.pane .sday,.pane .scode,.pane .skm small,.pane .mr .mt,.pane .mr .mk,.pane .pg-sec,.pane .calib-col-label,.pane .race-prio,.pane .race-days{font-size:11px!important}
+@media(min-width:701px){.wrap,.hd-in,.content{max-width:860px}.content{padding:26px 24px 120px}.nav-in{max-width:620px}}
+@media(max-width:420px){.content{padding:16px 13px 108px}.pane .card{padding:15px!important}.pane .metric{padding:11px 8px!important}.pane .verdict .vv{font-size:30px!important}.nav button{min-height:55px!important}}
+
 </style>
 </head>
 
