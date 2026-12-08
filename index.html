@@ -1317,6 +1317,27 @@ ${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ?
 <p class="x-note" style="margin:8px 0 0">Últimos 7 registos · RPE: ${F.slice(-7).map(f => f.rpe ?? "—").join(" · ")}. Contexto, nunca gatilho.</p>` : `<p class="x-note">Ainda sem registos (chave D.feel).</p>`}</div></div>`;
 }
 
+/* Saúde em separadores: os blocos desenhados por renderSaude agrupam-se por secção (.st); nada se esconde, só muda de separador */
+function saudeTabs(pane) {
+  const kids = [...pane.children], head = kids[0] && kids[0].classList.contains("sh-h") ? kids.shift() : null;
+  const name = t => /^Prontid/.test(t) ? ["pr", "Prontidão"] : /^Sono/.test(t) ? ["so", "Sono"] : /^HRV/.test(t) ? ["hr", "HRV e FC"] : /doen/i.test(t) ? ["sd", "Doença"] : [t.slice(0, 2), t.split(" · ")[0]];
+  const groups = [["rs", "Resumo", []]];
+  kids.forEach((el, i) => {
+    const nx = kids[i + 1], pv = kids[i - 1], preAlert = el.classList.contains("alert") && nx && nx.classList.contains("st");
+    const startsSec = preAlert || (el.classList.contains("st") && !(pv && pv.classList.contains("alert") && groups[groups.length - 1][2].length === 1 && groups[groups.length - 1][2][0] === pv && groups.length > 1));
+    if (startsSec) { const st = el.classList.contains("st") ? el : nx; const [k, l] = name(st.innerText.trim()); groups.push([k, l, []]); }
+    groups[groups.length - 1][2].push(el);
+  });
+  if (groups.length < 2) return;
+  if (!groups.some(g => g[0] === window.SDT)) window.SDT = "rs";
+  const pills = document.createElement("div"); pills.className = "x-pills";
+  pills.innerHTML = groups.map(([k, l]) => `<button data-sdtab="${k}"${window.SDT === k ? ' class="on"' : ""}>${l}</button>`).join("");
+  pane.innerHTML = ""; if (head) pane.appendChild(head); pane.appendChild(pills);
+  groups.forEach(([k, , els]) => { const w = document.createElement("div"); w.className = "sd-tab"; w.dataset.sdt = k; if (window.SDT !== k) w.style.display = "none"; els.forEach(e => w.appendChild(e)); pane.appendChild(w); });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-sdtab]"); if (!b) return; window.SDT = b.dataset.sdtab;
+  document.querySelectorAll("[data-sdtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".sd-tab").forEach(x => x.style.display = x.dataset.sdt === b.dataset.sdtab ? "" : "none"); });
+
 document.addEventListener("click", ev => { const g = ev.target.closest("[data-gz]"); if (!g) return; const box = document.getElementById("gz-info"); if (!box || !window.GZI) return;
   const on = g.classList.contains("sel"); document.querySelectorAll(".gz").forEach(e => e.classList.remove("sel"));
   if (on) { box.style.display = "none"; return; } g.classList.add("sel"); box.innerHTML = window.GZI[g.dataset.gz] || ""; box.style.display = "block"; });
@@ -1624,7 +1645,7 @@ function sdChip() {
 }
 function renderSaude() {
   const pane = document.getElementById("pane-saude"), I = D.illness, top = `<div class="sh-h"><div class="eb">Recuperação e prontidão · Garmin</div><div class="t">Saúde</div></div>` + saudeTopHTML() + morningHTML();
-  if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; return; }
+  if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; saudeTabs(pane); return; }
   const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
   const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
   const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
@@ -1656,7 +1677,7 @@ function renderSaude() {
 <div class="small" id="pgi-sdh" style="margin-top:6px">${H[H.length - 1][0].slice(8)}/${H[H.length - 1][0].slice(5, 7)}: ${dec(H[H.length - 1][1])}</div></div>`;
   window.PGI = window.PGI || {}; window.PGI.sdh = H.map(([d, v]) => `${d.slice(8)}/${d.slice(5, 7)}: ${dec(v)} · ${sdBand(v).n}`);
   h += `<div class="small">Média = os 7 dias anteriores, sem a noite de hoje. Pesos: FC repouso 30, HRV 25, respiração 25, SpO2 20; métrica sinalizada quando o desvio passa 35% do intervalo de alerta. É contexto, como a prontidão e o body battery: não entra no veredicto do Hoje. Indicador de tendência, não é um dispositivo médico e não diagnostica doença.</div>`;
-  pane.innerHTML = h;
+  pane.innerHTML = h; saudeTabs(pane);
 }
 document.addEventListener("click", ev => { const a = ev.target.closest("[data-tfall]"); if (a) { const c = a.closest(".tf") || a.parentElement; c.classList.toggle("tf-open"); a.textContent = c.classList.contains("tf-open") ? "Mostrar só os 5 primeiros" : "Ver a classificação toda"; } const st = ev.target.closest("#stamp"); if (st) st.classList.toggle("open"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-go]"); if (!el) return; const btn = document.querySelector(`.nav button[data-tab="${el.dataset.go}"]`); if (btn) btn.click(); });
