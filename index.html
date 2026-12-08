@@ -805,6 +805,13 @@ svg text{font-family:"InterRO",system-ui,sans-serif}
 .badge{padding:5px 8px!important;font-size:11px!important;letter-spacing:.2px!important}
 .refreshBtn{flex:none}
 .x-workname{font-size:clamp(18px,5.6vw,24px)!important}
+/* ícones de linha */
+svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.x-ico svg.ic{width:26px;height:26px;vertical-align:middle}
+.x-ico{display:grid;place-items:center}
+.x-dn-ic{color:#fff}.x-dn-ic svg.ic{width:19px;height:19px}
+.x-listrow b svg.ic,.ss-code svg.ic,.code svg.ic,.n3c svg.ic{color:var(--orange);margin-right:2px}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-ico{color:#111!important}
 
 </style>
 </head>
@@ -1123,7 +1130,7 @@ function doneCardX(x, label, right) {
   const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
   const st = [["Distância", km, "km"], ["Ritmo", pc ? pc.trim().replace("/km", "").trim() : "", "/km"], ["Tempo", tmS, ""], ["FC média", fc ? fc.trim().replace(/^FC\s*/, "").split("/")[0] : "", "bpm"]].filter(r => r[1]);
   const map = routeSVG(x.iso, 340, 150);
-  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || "🏃"}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
 
 function renderHoje() {
@@ -1430,6 +1437,19 @@ function saudeTabs(pane) {
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-sdtab]"); if (!b) return; window.SDT = b.dataset.sdtab;
   document.querySelectorAll("[data-sdtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".sd-tab").forEach(x => x.style.display = x.dataset.sdt === b.dataset.sdtab ? "" : "none"); });
+
+/* ícones de linha (SVG, cor do texto) no lugar dos emojis */
+const SVG_IC = {
+  run: '<path d="M2.5 16.5h12.2c3 0 5.3-1.6 6.8-3.6l-5.6-2.2-1.7-3.9H11l-.9 2.5H6.6L2.5 13.3z"/><path d="M2.5 19.5h19"/><path d="M10.1 9.3l1.5 2.2M7.8 9.3l1.4 2.2"/>',
+  race: '<path d="M5 21V3.5"/><path d="M5 4h12.5l-2.5 4.25L17.5 12.5H5"/>',
+  pacer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 2.5h5M18.5 6.5l1.5-1.5"/>',
+  test: '<path d="M9 3h6M10 3v6.2L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+  rest: '<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/>',
+  rec: '<path d="M2.5 12h4.2l2.1-5 4.4 10 2.2-5h6.1"/>',
+  hill: '<path d="M2.5 19.5l6.2-11 4.3 7 2.8-4.3 5.7 8.3z"/>',
+  qual: '<path d="M13.2 2.5L4.5 13.6h6.6l-1 7.9 8.9-11.3h-6.7z"/>'
+};
+function svgIcon(k) { return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_IC[k] || SVG_IC.run}</svg>`; }
 
 document.addEventListener("click", ev => { const g = ev.target.closest("[data-gz]"); if (!g) return; const box = document.getElementById("gz-info"); if (!box || !window.GZI) return;
   const on = g.classList.contains("sel"); document.querySelectorAll(".gz").forEach(e => e.classList.remove("sel"));
@@ -1853,8 +1873,8 @@ function applyPlanoRows(rows) {
       });
     } else {
       for (let i = PLAN.length - 1; i >= 0; i--) if (PLAN[i].iso === iso) PLAN.splice(i, 1);
-      const icon = mode === "DESCANSO" ? "😴" : mode === "PROVA" ? "🏁" : mode === "PACER" ? "🎯" : mode === "TESTE" ? "🧪"
-        : mode === "FÁCIL" ? (/^REC/i.test(code) ? "🦵" : "🏃") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "⛰️" : "⚡";
+      const icon = svgIcon(mode === "DESCANSO" ? "rest" : mode === "PROVA" ? "race" : mode === "PACER" ? "pacer" : mode === "TESTE" ? "test"
+        : mode === "FÁCIL" ? (/^REC/i.test(code) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "hill" : "qual");
       const d = new Date(iso + "T00:00:00"), dia = cellTxt(c[1]) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
       PLAN.push({day: dia + " " + d.getDate(), iso, code: restCode, km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, status, icon, mode, ritmo, fc, nota,
         detail: Object.assign({ritmo, fc}, status === "done" && real ? {real} : {})});
