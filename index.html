@@ -903,6 +903,20 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule{backgro
 .ru-src{grid-column:1/-1;font-size:11px;color:var(--sub);margin-top:-4px}
 .x-coach .ru-i{background:var(--card2,#1e1e22)}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-go{background:#00000022!important;color:#111!important}
+.co-s{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.co-s b{font-size:17px;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.co-v{flex:none;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#111;border-radius:999px;padding:5px 10px}
+.co-3{display:grid;gap:8px}
+.co-3>div{background:var(--card2,#1e1e22);border-radius:12px;padding:10px 12px}
+.co-3 small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:3px}
+.co-3 span{font-size:14px;line-height:1.45}
+.co-l{margin-top:12px;font-size:14px;line-height:1.55;border-left:3px solid var(--orange);padding-left:12px}
+.co-h{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:16px 0 8px}
+.co-n{display:grid;gap:8px}
+.co-n>div{display:grid;grid-template-columns:52px 1fr;gap:10px;background:var(--card2,#1e1e22);border-radius:12px;padding:10px 12px}
+.co-d{font-size:12px;font-weight:800;color:var(--orange);padding-top:2px}
+.co-n b{display:block;font-size:14px}
+.co-n span:not(.co-d){display:block;font-size:13px;line-height:1.45;color:var(--sub)}
 </style>
 </head>
 
@@ -1377,8 +1391,16 @@ function renderSemana() {
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
 
   /* notas do treinador: o que nas regras A/B não é da sessão (semana, contexto, outros dias) */
-  { const by = new Map(); PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNow[6]).sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a) && String(a[1] || "").trim()).forEach(a => by.set(String(a[0]).trim().toLowerCase(), [a[0], a[1], x]))); const notes = [...by.values()];
-    if (notes.length) html += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
+  { const by = new Map(); PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNow[6]).sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a) && String(a[1] || "").trim()).forEach(a => by.set(String(a[0]).trim().toLowerCase(), [a[0], a[1], x]))); const C = D.coach && D.coach.d && D.coach.d >= wkNow[0] ? D.coach : null; if (C && C.semana) by.delete("semana"); const notes = [...by.values()];
+    if (C) { const esc = v => String(v == null ? "" : v); const vc = /acima|abaixo|falh/i.test(C.veredicto || "") ? "var(--qual)" : "var(--teal)";
+      html += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">DEPOIS DE ${dayLab(C.d).join(" ").toUpperCase()}</span></div>
+<div class="co-s"><b>${esc(C.sess)}</b>${C.veredicto ? `<span class="co-v" style="background:${vc}">${esc(C.veredicto)}</span>` : ""}</div>
+<div class="co-3">${[["Planeado", C.plan], ["Prescrito", C.presc], ["Feito", C.feito]].filter(r => r[1]).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join("")}</div>
+${C.leitura ? `<div class="co-l">${esc(C.leitura)}</div>` : ""}
+${(C.proximos || []).length ? `<h3 class="co-h">Próximos treinos</h3><div class="co-n">${C.proximos.map(r => `<div><span class="co-d">${esc(r[0])}</span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>` : ""}
+${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</div>` : ""}
+<div class="ru-src" style="margin-top:10px">Escrita a ${dayLab(C.asOf || C.d).join(" ")} depois do treino. Dá indicações; o plano só muda com decisão tua.</div></div>`; }
+    if (notes.length) html += `<div class="x-card x-coach"><div class="x-title"><h2>${C ? "Notas dos cartões A/B" : "Leitura do treinador"}</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
   html += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
     const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), pk = planKm(iso), rk = realKm(iso);
