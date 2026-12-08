@@ -896,6 +896,13 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .ru-i{backgro
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .ru-k{background:#111!important;color:#fff!important}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .ru-a .ru-k{background:#ffffffcc!important;color:#111!important}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule{background:transparent!important;border:0!important;padding:0!important}
+.x-sigwhy{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.x-sigwhy .x-detail{font-size:14px;color:var(--text)}
+.x-sigwhy .x-muted{font-size:12px;margin-top:4px}
+.x-coach .ru-t{color:var(--text)}
+.ru-src{grid-column:1/-1;font-size:11px;color:var(--sub);margin-top:-4px}
+.x-coach .ru-i{background:var(--card2,#1e1e22)}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-go{background:#00000022!important;color:#111!important}
 </style>
 </head>
 
@@ -1146,9 +1153,11 @@ function sessionDetailHTML(x) {
 ${stepsHTML(x)}${execHTML(x)}${est ? `<div style="margin-top:5px"><span style="color:var(--sub)">Estrutura</span><div>${est}</div></div>` : ""}
 ${real ? `<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);color:var(--teal)">${real}</div>` : ""}`;
 }
-function ruleHTML(r) {
+const ruleSess = a => { const k = String(a[0] || "").trim(); return /^[AB]$/i.test(k) || /^(sess|hoje|treino|aquec|estrutura|se )/i.test(k); };
+function ruleHTML(r, only) {
+  const rows = only === "sess" ? r.rows.filter(ruleSess) : r.rows; if (!rows.length && !r.now && !r.note) return "";
   return `<div class="rule"><b>${r.title}</b>
-<div class="ru-l">${r.rows.map(a => { const k = String(a[0] || "").trim(), ab = /^[AB]$/i.test(k); return `<div class="ru-i${ab ? " ru-" + k.toLowerCase() : ""}">${ab ? `<span class="ru-k">${k}</span>` : `<span class="ru-h">${k}</span>`}<span class="ru-t">${a[1]}</span></div>`; }).join("")}</div>
+<div class="ru-l">${rows.map(a => { const k = String(a[0] || "").trim(), ab = /^[AB]$/i.test(k); return `<div class="ru-i${ab ? " ru-" + k.toLowerCase() : ""}">${ab ? `<span class="ru-k">${k}</span>` : `<span class="ru-h">${k}</span>`}<span class="ru-t">${a[1]}</span></div>`; }).join("")}</div>
 ${r.now ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><span class="ok">●</span> ${r.now}</div>` : ""}
 ${r.note ? `<div style="margin-top:6px;color:var(--gold)">${r.note}</div>` : ""}</div>`;
 }
@@ -1280,7 +1289,7 @@ function renderHoje() {
   /* estado: a cor vem só de verdict() (3 sinais v5.1) */
   const bg = v.lvl === "ok" ? "linear-gradient(110deg,#10352f,#10252a)" : v.lvl === "am" ? "linear-gradient(110deg,#3a3116,#1f2526)" : "linear-gradient(110deg,#3d1b1b,#22201f)";
   html += `<div class="x-card x-status" style="background:${bg};border-color:${v.col}55"><div class="x-statusleft"><div class="x-check" style="border-color:${v.col};color:${v.col}">${v.lvl === "ok" ? "✓" : v.lvl === "am" ? "!" : "✕"}</div><div><div class="x-muted">${lightN} · regras v5.1</div><div class="x-verdict" style="color:${v.col}">${v.txt}</div><div class="x-detail">${head} ${act}</div></div></div><div class="x-confidence"><span class="x-muted">Confiança</span><b>${conf[0].toUpperCase() + conf.slice(1)}</b><span class="x-muted">${3 - miss.length} de 3 sinais</span></div></div>`;
-  html += `<div class="x-card" style="padding:12px 16px">${sub ? `<div class="x-detail">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted" style="margin-top:${sub || v.cav ? 6 : 0}px">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
+  const whyX = `<div class="x-sigwhy">${sub ? `<div class="x-detail">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
   const sessX = (x, label) => {
@@ -1294,7 +1303,7 @@ function renderHoje() {
     else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
       h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
-    if (!done) h += `${x.rule ? ruleHTML(x.rule) : ""}`;
+    if (!done) h += `${x.rule ? ruleHTML(x.rule, "sess") : ""}${x.rule && x.rule.rows.some(a => !ruleSess(a)) ? `<button class="rl-go" data-go="semana">Notas do treinador para a semana <i>›</i></button>` : ""}`;
     return h + `</div></details>`;
   };
   let L = "";
@@ -1316,7 +1325,8 @@ ${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br
 ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
 </div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
 <div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
-<p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${mChip()}</div>`;
+<p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
+  html += Rt; Rt = "";
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
   const pK = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
@@ -1366,6 +1376,9 @@ function renderSemana() {
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
 
+  /* notas do treinador: o que nas regras A/B não é da sessão (semana, contexto, outros dias) */
+  { const seen = new Set(), notes = []; PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNext[6] && x.status !== "done").sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a)).forEach(a => { const key = String(a[1]).trim(); if (!key || seen.has(key)) return; seen.add(key); notes.push([a[0], a[1], x]); }));
+    if (notes.length) html += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">nota de ${dayLab(x.iso).join(" ")} · ${x.code}</span></div>`).join("")}</div></div>`; }
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
   html += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
     const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), pk = planKm(iso), rk = realKm(iso);
