@@ -687,6 +687,24 @@ button.x-ringbox{background:none;border:0;color:inherit;font:inherit;cursor:poin
 .x-pills{display:flex;gap:6px;background:#0b141a;padding:4px;border-radius:12px;max-width:100%;overflow-x:auto;margin:4px 0 14px;scrollbar-width:none}
 .x-pills button{flex:none;border:0;background:transparent;color:var(--sub);padding:8px 10px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
 .x-pills button.on{background:var(--orange);color:#17120e;font-weight:800}
+/* treino de hoje em cartão fechado (8 Dez) */
+details.x-sess>summary{list-style:none;cursor:pointer}
+details.x-sess>summary::-webkit-details-marker{display:none}
+details.x-sess>summary::after{display:none}
+.x-sess .x-workname{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.x-skm{text-align:right;flex:none}.x-skm b{display:block;font-size:26px;font-weight:850;line-height:1}.x-skm small{font-size:11px;color:var(--sub)}
+.x-open{margin-top:12px;font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.x-open i{font-style:normal;transition:transform .2s}
+details.x-sess[open] .x-open i{transform:rotate(90deg)}
+.x-sbody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.x-sbody .x-detail{margin-bottom:4px}
+.x-grid>*{min-width:0}
+.x-two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media(max-width:700px){.x-two{grid-template-columns:minmax(0,1fr)}}
+.x-sess summary{min-width:0}
+details.x-sess{padding:18px}
+details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0;min-height:0;font-size:inherit;color:inherit}
+@media(max-width:700px){details.x-sess{padding:15px}}
 
 </style>
 </head>
@@ -1046,10 +1064,12 @@ function renderHoje() {
   const sessX = (x, label) => {
     const m = modeOf(x), done = x.status === "done", km = String(x.km == null ? "" : x.km).replace("~", "").replace(".", ",");
     const tagC = isHard(m) ? " x-orange" : "";
-    let h = `<div class="x-card"><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div><div class="x-kind">${dayLab(x.iso).join(" ")}${x.nota ? " · " + cut(x.nota, 60) : ""}</div><div class="x-workname">${x.code}</div>`;
-    if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${cut(x.detail.real, 200)}</div>` : "") + `</div></div>` + execHTML(x);
-    else h += `${km && km !== "0" ? `<div class="x-detail"><b style="color:var(--text)">${km} km</b></div>` : ""}<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div></div></div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
-    return h + `</div>`;
+    const kmB = done && x.kmReal != null ? f1c(x.kmReal) : km && km !== "0" ? km : "";
+    /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
+    let h = `<details class="x-card x-sess"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
+    else h += `<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
+    return h + `</div></details>`;
   };
   let L = "";
   if (cur) L += sessX(cur, "Treino de hoje");
