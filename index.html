@@ -778,13 +778,10 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody{bord
 .x-title h2{font-size:18px}
 .hd,.nav{background:#000000f2!important}
 .x-status{border-radius:22px!important}
-/* letra: Inter alojada no próprio site (fonts/, licença OFL), igual em todos os telemóveis; antes o Android caía na Roboto */
-@font-face{font-family:"InterRO";src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"InterRO";src:url(fonts/inter-600.woff2) format("woff2");font-weight:500 600;font-display:swap}
-@font-face{font-family:"InterRO";src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"InterRO";src:url(fonts/inter-800.woff2) format("woff2");font-weight:800 950;font-display:swap}
-body,body *:not(svg):not(svg *){font-family:"InterRO",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
-svg text{font-family:"InterRO",system-ui,sans-serif}
+/* letra: Plus Jakarta Sans (escolha do Nelson, 8 Dez 13h07), alojada no próprio site (fonts/, licença OFL), igual em todos os telemóveis */
+@font-face{font-family:"PJS";src:url(fonts/plusjakartasans-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body,body *:not(svg):not(svg *){font-family:"PJS",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+svg text{font-family:"PJS",system-ui,sans-serif}
 .wm,.wm *{font-style:italic}
 /* veredicto: o texto encolhe e quebra em vez de empurrar a confiança para fora do ecrã */
 .x-status{gap:10px!important}
