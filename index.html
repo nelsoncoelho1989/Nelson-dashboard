@@ -812,6 +812,8 @@ svg.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex
 .x-dn-ic{color:#fff}.x-dn-ic svg.ic{width:19px;height:19px}
 .x-listrow b svg.ic,.ss-code svg.ic,.code svg.ic,.n3c svg.ic{color:var(--orange);margin-right:2px}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-ico{color:#111!important}
+.rh,.rc,.pn,.season,.tlr,.tlr>summary,.tf,details.mr,.x-calendar,.x-calday{background:var(--card)!important;background-image:none!important;border-color:var(--line)!important;box-shadow:none!important}
+.rh,.rc,.pn{border:0!important;border-radius:22px!important}
 
 </style>
 </head>
@@ -1451,6 +1453,31 @@ const SVG_IC = {
 };
 function svgIcon(k) { return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_IC[k] || SVG_IC.run}</svg>`; }
 
+/* Provas em separadores: Próximas (próxima prova, prova A e época) · Troféu (resultados e regras) · Objetivo · Feitas */
+function provasTabs(pane) {
+  if (!pane || pane.querySelector(":scope > .x-pills")) return;
+  const kids = [...pane.children]; if (kids.length < 3) return;
+  const T = [["pr", "Próximas"], ["tf", "Troféu"], ["ob", "Objetivo"], ["fe", "Feitas"]], G = {pr: [], tf: [], ob: [], fe: []};
+  let cur = "pr";
+  kids.forEach(el => {
+    const t = (el.innerText || "").trim();
+    if (el.classList.contains("sh")) cur = /^Trof/i.test(t) ? "tf" : /^Objetivo/i.test(t) ? "ob" : /^(Época|Epoca)/i.test(t) ? "pr" : cur;
+    let g = cur;
+    if (el.tagName === "DETAILS" && /Regras do Trof/i.test(t)) g = "tf";
+    if (el.tagName === "DETAILS" && /já feitas/i.test(t)) g = "fe";
+    if (el.id === "pg-provas") g = "tf";
+    G[g].push(el);
+  });
+  const tabs = T.filter(([k]) => G[k].length); if (tabs.length < 2) return;
+  if (!tabs.some(([k]) => k === window.PVT)) window.PVT = "pr";
+  const pills = document.createElement("div"); pills.className = "x-pills";
+  pills.innerHTML = tabs.map(([k, l]) => `<button data-pvtab="${k}"${window.PVT === k ? ' class="on"' : ""}>${l}</button>`).join("");
+  pane.innerHTML = ""; pane.appendChild(pills);
+  tabs.forEach(([k]) => { const w = document.createElement("div"); w.className = "pv-tab"; w.dataset.pvt = k; if (window.PVT !== k) w.style.display = "none"; G[k].forEach(e => w.appendChild(e)); pane.appendChild(w); });
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-pvtab]"); if (!b) return; window.PVT = b.dataset.pvtab;
+  document.querySelectorAll("[data-pvtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pv-tab").forEach(x => x.style.display = x.dataset.pvt === b.dataset.pvtab ? "" : "none"); });
+
 document.addEventListener("click", ev => { const g = ev.target.closest("[data-gz]"); if (!g) return; const box = document.getElementById("gz-info"); if (!box || !window.GZI) return;
   const on = g.classList.contains("sel"); document.querySelectorAll(".gz").forEach(e => e.classList.remove("sel"));
   if (on) { box.style.display = "none"; return; } g.classList.add("sel"); box.innerHTML = window.GZI[g.dataset.gz] || ""; box.style.display = "block"; });
@@ -1934,6 +1961,7 @@ document.getElementById("statusBadge").textContent = D.trainingStatus;   // depo
   const src = SHEET_OK_AT ? "" : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
   el.textContent = "Atualizado " + (D.stamp || "—") + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
   el.style.color = age >= 1 || SHEET_FAILED ? "var(--gold)" : ""; })();
+setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } catch (e) { console.warn("separadores das Provas", e); } }, 0);
 [renderHoje, renderSemana, renderProvas, renderProgresso, renderSaude].forEach(fn => {
   try { fn(); } catch (err) {
     const pane = document.getElementById("pane-" + fn.name.replace("render", "").toLowerCase());
