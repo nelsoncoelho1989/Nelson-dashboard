@@ -879,6 +879,23 @@ body.rl-open{overflow:hidden}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule{background:#00000014!important;border:1px solid #00000022!important}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule *{color:#111!important}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule span[style*="--sub"]{color:#1d1d1d!important;opacity:.85}
+.x-gts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.x-gt{background:#00000014;border-radius:14px;padding:10px 12px;min-width:0}
+.x-gt small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.x-gt b{display:block;white-space:nowrap;font-size:22px;font-weight:800;line-height:1.15;margin:2px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.x-gt b i{font-style:normal;font-size:12px;font-weight:700;margin-left:3px;letter-spacing:0;opacity:.75}
+.x-gt span{display:block;font-size:12px;line-height:1.4;opacity:.85;overflow-wrap:anywhere}
+.ru-l{display:grid;gap:8px;margin-top:10px}
+.ru-i{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:#ffffff0d;border-radius:12px;padding:10px 11px}
+.ru-k{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:14px;background:var(--orange);color:#111}
+.ru-a .ru-k{background:#7fd6b8}
+.ru-h{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:-6px}
+.ru-t{font-size:13px;line-height:1.5;color:var(--sub);min-width:0;overflow-wrap:anywhere}
+.ru-i:has(.ru-h) .ru-t{grid-column:1/-1}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .ru-i{background:#ffffff40}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .ru-k{background:#111!important;color:#fff!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .ru-a .ru-k{background:#ffffffcc!important;color:#111!important}
+details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule{background:transparent!important;border:0!important;padding:0!important}
 </style>
 </head>
 
@@ -1131,7 +1148,7 @@ ${real ? `<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--
 }
 function ruleHTML(r) {
   return `<div class="rule"><b>${r.title}</b>
-${r.rows.map(a => `<div style="margin-top:5px"><span style="font-weight:700">${a[0]}</span><br><span style="color:var(--sub)">${a[1]}</span></div>`).join("")}
+<div class="ru-l">${r.rows.map(a => { const k = String(a[0] || "").trim(), ab = /^[AB]$/i.test(k); return `<div class="ru-i${ab ? " ru-" + k.toLowerCase() : ""}">${ab ? `<span class="ru-k">${k}</span>` : `<span class="ru-h">${k}</span>`}<span class="ru-t">${a[1]}</span></div>`; }).join("")}</div>
 ${r.now ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><span class="ok">●</span> ${r.now}</div>` : ""}
 ${r.note ? `<div style="margin-top:6px;color:var(--gold)">${r.note}</div>` : ""}</div>`;
 }
@@ -1274,7 +1291,10 @@ function renderHoje() {
     if (done && x.kmReal > 0) return doneCardX(x, label);
     let h = `<details class="x-card x-sess" data-mode="${m}"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
-    else h += `<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
+    else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+      const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
+      h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
+    if (!done) h += `${x.rule ? ruleHTML(x.rule) : ""}`;
     return h + `</div></details>`;
   };
   let L = "";
