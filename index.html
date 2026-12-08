@@ -1006,6 +1006,12 @@ ${ticks}
 <text x="${cx}" y="${cy-12}" text-anchor="middle" fill="var(--orange)" font-size="13" font-weight="600">~${vdotEst} estimado</text>
 </svg>`;
 }
+/* tendência do VDOT: pontos embutidos + provas novas de D.progress.vdot.hist (a fonte que a calibração atualiza) */
+function raceTrendData(){
+  const base = (D.raceTrend || []).slice(), hist = ((D.progress || {}).vdot || {}).hist || [];
+  hist.forEach(h => { if (h && h[1] && h[2] != null && !base.some(d => d.time === h[1])) base.push({ x: String(h[0]).split(" ").slice(-2).join(" "), vdot: +h[2], time: h[1], name: h[0] }); });
+  return base;
+}
 function renderRaceTrendChart(data, vdotCur){
 const W=300,H=140,padL=26,padR=10,padT=10,padB=18;
 const vmin=49, vmax=57;
@@ -1382,7 +1388,9 @@ function renderSemana() {
   const pDays = wkNow.filter(iso => planOfDay(iso).length), doneDays = wkNow.filter(iso => PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0));
   let easy = 0, hard = 0; wkNow.forEach(iso => { const ps = planOfDay(iso); if (!ps.length) return; const x = ps[0]; if (isHard(modeOf(x))) hard += planKm(iso); else easy += planKm(iso); });
   const remain = Math.max(0, plan - real);
-  const lbl = D.weekLabel ? D.weekLabel.split(" · ") : [];
+  /* D.weekLabel só vale na semana a que se refere ("Semana NN" = semana ISO de hoje); senão, fica o rótulo genérico */
+  const wkNo = (() => { const t = new Date(wkNow[3] + "T12:00:00"), y0 = new Date(t.getFullYear(), 0, 1); return Math.ceil((Math.floor((t - y0) / 864e5) + 1) / 7); })();
+  const lbl0 = D.weekLabel ? D.weekLabel.split(" · ") : [], lbl = lbl0[0] === "Semana " + wkNo ? lbl0 : [];
   let html = `<div class="pn wh"><div class="eb">${lbl[0] || "Esta semana"} · ${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}</div>
 <div class="big">${f1c(real)}<small>/ ${f1c(plan)} km</small></div><div class="lb">${lbl.slice(2).join(" · ") || "feitos / planeados na folha Plano"}</div>
 <div class="pbar"><i style="width:${plan ? Math.min(100, real / plan * 100).toFixed(1) : 0}%"></i></div>
@@ -1878,7 +1886,7 @@ function renderProgresso() {
   // VDOT oficial vs estimado
   const VD = P.vdot;
   if (VD) out.push(card("VDOT", `${dec(VD.official)} <small>oficial · estimado ${VD.est}</small>`, `próximo patamar ${dec(VD.next)}: chip ≤${VD.nextTime} num 10 km plano`, "",
-    `<div class="gauge-wrap">${renderVDOTGauge(VD.official, D.vdotEst)}</div>${(D.raceTrend || []).length > 1 ? renderRaceTrendChart(D.raceTrend, VD.official) : ""}<table class="pg-tab"><tr><th>Prova</th><th>Chip</th><th>VDOT (fórmula)</th></tr>${(VD.hist || []).slice().reverse().map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td><td>${dec(h[2])}</td></tr>`).join("")}</table>
+    `<div class="gauge-wrap">${renderVDOTGauge(VD.official, D.vdotEst)}</div>${raceTrendData().length > 1 ? renderRaceTrendChart(raceTrendData(), VD.official) : ""}<table class="pg-tab"><tr><th>Prova</th><th>Chip</th><th>VDOT (fórmula)</th></tr>${(VD.hist || []).slice().reverse().map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td><td>${dec(h[2])}</td></tr>`).join("")}</table>
     <div class="pg-note">${txOne("Nota · VDOT e ritmos", "O oficial sai só da fórmula Daniels sobre o chip de um 10 km plano (prova A ou teste formal). Calor, subida e ritmo irregular ficam no estimado. Ritmos de treino em vigor: T 4:03–4:07 · 10K 3:56–4:00 · I 3:41–3:46.")}</div>`, "oficial"));
 
   // Próximas calibrações
@@ -1918,7 +1926,7 @@ function renderProgresso() {
     if (a == null || b == null) return `<div class="cmp-r"><span>${lab}</span><b>${a == null ? "—" : fmt(a)}</b><span class="pw">${b == null ? "—" : fmt(b)}</span><span class="dl" style="color:var(--sub)">—</span></div>`;
     const d = a - b, col = Math.abs(d) < noise || !better ? "var(--sub)" : (better > 0 ? d > 0 : d < 0) ? "var(--teal)" : "var(--gold)";
     return `<div class="cmp-r"><span>${lab}</span><b>${fmt(a)}</b><span class="pw">${fmt(b)}</span><span class="dl" style="color:${col}">${Math.abs(d) < noise ? "≈ igual" : (d > 0 ? "+" : "−") + dfmt(Math.abs(d))}</span></div>`; };
-  const heroP = `<div class="ph"><div class="eb">VDOT oficial · fórmula Daniels sobre o chip</div><div class="big"><b>${dec(vOff)}</b><span>estimado <strong style="color:var(--text)">${VDh.est || D.vdotEst || "—"}</strong>${vNext > vOff ? `<br>a <em>${dec(vNext - vOff)}</em> do ${String(vNext).replace(".", ",")}${VDh.nextTime ? ": chip ≤" + VDh.nextTime + " num 10 km plano" : ""}` : ""}</span></div>${(D.raceTrend || []).length > 1 ? renderRaceTrendChart(D.raceTrend, vOff) : ""}<div class="small">Linha = VDOT pela fórmula nas provas de referência (chip); tracejado = oficial em vigor. Relevo, calor e ritmo irregular vão para o estimado.</div></div>
+  const heroP = `<div class="ph"><div class="eb">VDOT oficial · fórmula Daniels sobre o chip</div><div class="big"><b>${dec(vOff)}</b><span>estimado <strong style="color:var(--text)">${VDh.est || D.vdotEst || "—"}</strong>${vNext > vOff ? `<br>a <em>${dec(vNext - vOff)}</em> do ${String(vNext).replace(".", ",")}${VDh.nextTime ? ": chip ≤" + VDh.nextTime + " num 10 km plano" : ""}` : ""}</span></div>${raceTrendData().length > 1 ? renderRaceTrendChart(raceTrendData(), vOff) : ""}<div class="small">Linha = VDOT pela fórmula nas provas de referência (chip); tracejado = oficial em vigor. Relevo, calor e ritmo irregular vão para o estimado.</div></div>
 <div class="sh"><h2>4 semanas vs 4 anteriores</h2><span>semanas completas</span></div><div class="cmp"><div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
 ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${cmpRow("Eficiência · ritmo a FC 140", "eff", mmss, v => Math.round(v) + " s", -1, 5)}${cmpRow("HRV · média semanal", "hrv", v => Math.round(v) + " ms", v => Math.round(v) + " ms", 1, 2)}${cmpRow("Sono · média por noite", "sl", hm, v => Math.round(v * 60) + " min", 1, .25)}
 <div class="small" style="padding:8px 0 10px">Verde = melhor, amarelo = pior, cinzento = dentro do ruído (volume não tem sentido certo). [calculado]</div></div>`;
