@@ -583,6 +583,10 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .cx b{display:block;font-size:22px;font-weight:850;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
 .cx em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
+/* 8 Dez: treino primeiro, semáforo a seguir; contexto recolhido */
+#pane-hoje .vh{margin-top:14px}
+.ctxd .cxg{margin:10px 0 2px}
+
 </style>
 </head>
 
@@ -908,15 +912,20 @@ function renderHoje() {
   const conf = miss.length >= 2 ? "baixa" : miss.length === 1 || contra.length ? "média" : "alta";
   const confWhy = miss.length ? "sem dado de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "os 3 sinais têm dado de hoje e o contexto não contradiz";
   const ctxI = (k, val, note, warn) => `<div class="cx"><span>${k}</span><b${warn ? ' style="color:var(--z3)"' : ""}>${val}</b><em>${note}</em></div>`;
-  const ctxHTML = `<div class="sh"><h2>Contexto</h2><span>não decide · regras v5.1</span></div><div class="cxg">
+  const ctxHTML = `<details class="ctxd"><summary>Contexto · não decide (regras v5.1)</summary><div class="cxg">
 ${ctxI("Bateria", bbW ?? "—", "ao acordar", bbW != null && bbW < 30)}
 ${ctxI("Prontidão", rdy ?? "—", "Garmin", rdy != null && rdy < 30)}
 ${ctxI("ACWR", acw == null ? "—" : acw.toFixed(2).replace(".", ","), acw == null ? "" : acw > 1.5 ? "acima de 1,5" : acw < .8 ? "baixo" : "na faixa", acw != null && acw > 1.5)}
 ${ctxI("Seguidos", streak, streak === 1 ? "dia de treino" : "dias de treino", streak >= 7)}
 ${ctxI("Provas 7 d", races7.length, races7.length ? cut(races7.map(r => r.date).join(", "), 22) : "nenhuma", races7.length >= 2)}
 ${ctxI("Recuperar", D.recoveryH != null ? D.recoveryH + " h" : "—", "Garmin", false)}
-</div>`;
-  let html = `<div class="vh"><div class="eb">${WDN[dN.getDay()]} ${dN.getDate()} ${MESC[dN.getMonth()]} · prontidão para a próxima sessão</div>
+</div></details>`;
+  /* ordem pedida a 8 Dez: o treino primeiro, depois o semáforo; Porquê e contexto fechados */
+  let tr = `<div class="sh"><h2>O treino</h2><span>${D.weekLabel ? cut(D.weekLabel.split(" · ")[0], 30) : ""}</span></div>`;
+  if (cur) tr += sessCard(cur, "Hoje");
+  if (next && (!cur || cur.status === "done")) tr += sessCard(next, "Próxima sessão", true);
+  if (!cur && !next) tr += `<div class="alert">Sem sessões planeadas a partir de hoje: atualizar o plano.</div>`;
+  let html = tr + `<div class="vh"><div class="eb">${WDN[dN.getDay()]} ${dN.getDate()} ${MESC[dN.getMonth()]} · prontidão para a próxima sessão</div>
 <div class="lgt"><i style="background:${v.col}"></i><b style="color:${v.col}">${lightN}</b><span>${lightA}</span></div><div class="vw" style="color:${v.col}">${v.txt}</div><div class="vs">${head} ${act}</div>${sub ? `<div class="vx">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="vc">⚠ ${v.cav}</div>` : ""}
 <div class="conf">Confiança <b>${conf}</b> · ${confWhy}</div>
 <details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
@@ -948,11 +957,6 @@ ${mChip()}` + ctxHTML;
   const AL = D.alerts || [];
   if (AL.length) html += `<div class="alert">⚠ ${AL[0]}</div>${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}`;
 
-  /* o treino */
-  html += `<div class="sh"><h2>O treino</h2><span>${D.weekLabel ? cut(D.weekLabel.split(" · ")[0], 30) : ""}</span></div>`;
-  if (cur) html += sessCard(cur, "Hoje");
-  if (next && (!cur || cur.status === "done")) html += sessCard(next, "Próxima sessão", true);
-  if (!cur && !next) html += `<div class="alert">Sem sessões planeadas a partir de hoje: atualizar o plano.</div>`;
 
   /* próximos 3 dias e carga (contexto): calculado das folhas Plano e Provas, como antes */
   const dayPlus = n => { const d = new Date(t + "T00:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
