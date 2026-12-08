@@ -571,6 +571,17 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .tf-open .tf-tab tr.tf-more{display:table-row;}
 .tf-all{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--orange);font-size:13px;font-weight:700;}
 .pg-big .pg-empty{font-size:15px;color:var(--sub);font-weight:600;letter-spacing:0;}
+/* semáforo */
+.lgt{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub);flex-wrap:wrap;}
+.lgt i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 4px rgba(255,255,255,.05);}
+.lgt b{font-size:13px;text-transform:uppercase;letter-spacing:1px;}
+.conf{font-size:12.5px;color:var(--sub);line-height:1.45;margin:10px 0 2px;}
+.conf b{color:var(--text);}
+.cxg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.cx{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0;}
+.cx span{display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cx b{display:block;font-size:22px;font-weight:850;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.cx em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 </style>
 </head>
@@ -880,8 +891,34 @@ function renderHoje() {
   const act = S.sono5 ? "Sem sessão intensa hoje." : v.lvl === "ok" ? "Cumpre o plano." : v.lvl === "am" ? "Microajuste, não corte." : "A qualidade desce a fácil.";
   const sub = [names.length ? names.join(" · ") : "", S.hrvRhr && !(S.n >= 2) ? `FC de repouso ${S.rhr} ≥ mediana +3 (${S.med + 3})` : "", S.avg7 == null ? "Sem a média de HRV de hoje: a HRV fica fora do veredicto." : ""].filter(Boolean).join(". ");
   const dN = new Date(t + "T00:00:00");
+  /* semáforo: a cor vem só do verdict() (3 sinais v5.1). Confiança e contexto são leitura, não decidem */
+  const lightN = v.lvl === "ok" ? "Verde" : v.lvl === "am" ? "Amarelo" : "Vermelho";
+  const lightA = v.lvl === "ok" ? "executar o treino planeado" : v.lvl === "am" ? "ponderar ajuste de volume ou intensidade" : "reavaliar a sessão e privilegiar a recuperação";
+  const Mt = D.morning && D.morning.asOf === t ? D.morning : null;
+  const miss = [S.avg7 == null ? "HRV de 7 dias" : "", D.rhr == null ? "FC de repouso" : "", D.sleepH == null ? "sono" : ""].filter(Boolean);
+  const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
+  const bbW = Mt && Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), rdy = Mt && Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), acw = numOf(D.acwr);
+  let streak = 0; { const d0 = new Date(t + "T00:00:00"); const doneOn = iso => PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0); if (!doneOn(t)) d0.setDate(d0.getDate() - 1); while (doneOn(isoOf(d0)) && streak < 60) { streak++; d0.setDate(d0.getDate() - 1); } }
+  const races7 = D.races.filter(r => !r.off && daysUntil(r.dateISO) >= 0 && daysUntil(r.dateISO) <= 7);
+  const contra = [];
+  if (v.lvl === "ok" && bbW != null && bbW < 30) contra.push("body battery " + bbW + " ao acordar");
+  if (v.lvl === "ok" && rdy != null && rdy < 30) contra.push("prontidão Garmin " + rdy);
+  if (acw != null && acw > 1.5) contra.push("ACWR " + acw.toFixed(2).replace(".", ",") + " acima de 1,5");
+  if (streak >= 7) contra.push(streak + " dias seguidos de treino");
+  const conf = miss.length >= 2 ? "baixa" : miss.length === 1 || contra.length ? "média" : "alta";
+  const confWhy = miss.length ? "sem dado de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "os 3 sinais têm dado de hoje e o contexto não contradiz";
+  const ctxI = (k, val, note, warn) => `<div class="cx"><span>${k}</span><b${warn ? ' style="color:var(--z3)"' : ""}>${val}</b><em>${note}</em></div>`;
+  const ctxHTML = `<div class="sh"><h2>Contexto</h2><span>não decide · regras v5.1</span></div><div class="cxg">
+${ctxI("Bateria", bbW ?? "—", "ao acordar", bbW != null && bbW < 30)}
+${ctxI("Prontidão", rdy ?? "—", "Garmin", rdy != null && rdy < 30)}
+${ctxI("ACWR", acw == null ? "—" : acw.toFixed(2).replace(".", ","), acw == null ? "" : acw > 1.5 ? "acima de 1,5" : acw < .8 ? "baixo" : "na faixa", acw != null && acw > 1.5)}
+${ctxI("Seguidos", streak, streak === 1 ? "dia de treino" : "dias de treino", streak >= 7)}
+${ctxI("Provas 7 d", races7.length, races7.length ? cut(races7.map(r => r.date).join(", "), 22) : "nenhuma", races7.length >= 2)}
+${ctxI("Recuperar", D.recoveryH != null ? D.recoveryH + " h" : "—", "Garmin", false)}
+</div>`;
   let html = `<div class="vh"><div class="eb">${WDN[dN.getDay()]} ${dN.getDate()} ${MESC[dN.getMonth()]} · prontidão para a próxima sessão</div>
-<div class="vw" style="color:${v.col}">${v.txt}</div><div class="vs">${head} ${act}</div>${sub ? `<div class="vx">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="vc">⚠ ${v.cav}</div>` : ""}
+<div class="lgt"><i style="background:${v.col}"></i><b style="color:${v.col}">${lightN}</b><span>${lightA}</span></div><div class="vw" style="color:${v.col}">${v.txt}</div><div class="vs">${head} ${act}</div>${sub ? `<div class="vx">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="vc">⚠ ${v.cav}</div>` : ""}
+<div class="conf">Confiança <b>${conf}</b> · ${confWhy}</div>
 <details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
 
   /* os 3 sinais (decidem) + ACWR (contexto). Tocar mostra o detalhe (mesmos textos de antes) */
@@ -906,7 +943,7 @@ ${sigRow("rhr", "FC de repouso", rv, rv ?? "—", "bpm", 40, 60, rC, rS, null, [
 ${sigRow("sono", "Sono", sl, sl == null ? "—" : hmS(sl), "", 4, 9, sC, sS, [6, 7], [{v: 5, c: "var(--z5)", l: "5h"}, {v: 5.5, c: "var(--z3)", l: "5h30"}], "")}
 ${sigRow("acwr", "ACWR · só contexto", av, av == null ? "—" : av.toFixed(2).replace(".", ","), "", .5, 1.6, aC, aS, [.8, 1.3], [{v: 1.5, c: "var(--z3)", l: "1,5"}], "", true)}
 </div><div class="gz-info" id="gz-info" style="display:none"></div>
-<div class="ctxl">Contexto Garmin, não decide: prontidão <b>${D.readiness ?? "—"}</b>${D.bodyBattery ? " · body battery <b>" + D.bodyBattery + "</b>" : ""}${D.recoveryH ? " · recuperação <b>" + D.recoveryH + " h</b>" : ""}</div>${mChip()}`;
+${mChip()}` + ctxHTML;
   if (!(D.morning && D.morning.asOf === t)) html += `<div class="alert">⚠ Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>`;
   const AL = D.alerts || [];
   if (AL.length) html += `<div class="alert">⚠ ${AL[0]}</div>${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}`;
