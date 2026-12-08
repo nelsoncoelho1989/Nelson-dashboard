@@ -558,6 +558,19 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .stamp,.who,.pg-legend span,.sd-leg span,.sd-mh,.mo-pills span,.td.pg-dim,.sg-n,.tf-note{font-size:12px;}
 .pane .tk em,.pane .trio small,.pane .vol .w,.pane .tf-tab th,.pane table th,.pane .mo-kv small,.pane .mk,.pane .mr .mt,.pane .sd-v small{font-size:11px;}
 .pane .mk{letter-spacing:1.2px;}
+/* 8 Dez · melhorias */
+:root{--qual:#ff9f5a;}
+.stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
+.stamp.open{white-space:normal;}
+.golink{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:13px 16px;margin:12px 0;cursor:pointer;}
+.golink .gl-k{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);flex:none;max-width:38%;}
+.golink .gl-v{flex:1;min-width:0;font-size:13.5px;line-height:1.35;color:var(--sub);}
+.golink .gl-v b{color:var(--text);font-weight:750;}
+.golink i{font-style:normal;color:var(--orange);font-size:20px;flex:none;}
+.tf-tab tr.tf-more{display:none;}
+.tf-open .tf-tab tr.tf-more{display:table-row;}
+.tf-all{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--orange);font-size:13px;font-weight:700;}
+.pg-big .pg-empty{font-size:15px;color:var(--sub);font-weight:600;letter-spacing:0;}
 
 </style>
 </head>
@@ -704,7 +717,7 @@ function applyTextosRows(rows) {
 const WDN = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 const isoOf = dt => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
 const todayISO = () => isoOf(new Date());
-const modeColor = m => ({"FÁCIL":"var(--teal)","QUALIDADE":"var(--orange)","PROVA":"var(--gold)","PACER":"var(--gold)","TESTE":"var(--purple)","DESCANSO":"var(--sub)"}[m] || "var(--sub)");
+const modeColor = m => ({"FÁCIL":"var(--teal)","QUALIDADE":"var(--qual)","PROVA":"var(--gold)","PACER":"var(--gold)","TESTE":"var(--purple)","DESCANSO":"var(--sub)"}[m] || "var(--sub)");
 const modeOf = x => x.mode || (/DESCANSO/i.test(x.code) ? "DESCANSO" : /EASY|REC|SHAKEOUT/i.test(x.code) ? "FÁCIL" : /SFRAA|Volkswagen|PROVA/i.test(x.code) ? "PROVA" : "QUALIDADE");
 const modeTag = m => `<span class="mode" style="color:${modeColor(m)};background:${modeColor(m)}22">${m}</span>`;
 const statusColor = st => ({done:"var(--teal)", today:"var(--orange)", planned:"var(--dim)", race:"var(--gold)"}[st] || "var(--dim)");
@@ -916,17 +929,13 @@ ${sigRow("acwr", "ACWR · só contexto", av, av == null ? "—" : av.toFixed(2).
     return `<div class="tl-r"><div class="d">${wd}<b>${dn}</b></div><div class="ax"><i style="background:${m ? modeColor(m) : "var(--dim)"}"></i></div><div class="c"><div class="t">${x.code ? (x.icon || "") + " " + x.code : '<span style="color:var(--sub)">sem sessão na folha</span>'}</div><div class="s">${[m ? m.toLowerCase() : "", x.km && x.km !== "0" ? String(x.km).replace(".", ",") + " km" : "", x.fc || (x.detail && x.detail.fc) || ""].filter(Boolean).join(" · ")}</div></div></div>`; }).join("")}</div>
 <div class="ldline">Carga (contexto): 7 dias <b>${f1(k7)} km</b>${jump != null ? ` · média das 4 semanas anteriores ${f1(avg4)} km · <b style="color:${jump > 1.3 ? "var(--gold)" : "inherit"}">×${jump.toFixed(2).replace(".", ",")}</b>${jump > 1.3 ? " · salto de volume" : ""}` : ""}${D.acwr != null ? ` · ACWR ${Number(D.acwr).toFixed(2).replace(".", ",")}` : ""}${soon.length ? `<br>Provas e pacers em 14 dias: ${soon.map(r => `${r.date} ${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}${r.cls ? " (" + r.cls + ")" : ""}`).join(" · ")}` : ""}</div></div>`;
 
-  /* semana em 7 pontos */
+  /* semana e próxima prova: uma linha cada, o detalhe vive nos separadores Semana e Provas */
   const wk = weekOf(t), kw = weekKm(wk[0]);
-  html += `<div class="sh"><h2>Esta semana</h2><span><b style="color:var(--text)">${f1c(kw.real)}</b> de ${f1c(kw.plan || D.weekTarget)} km</span></div><div class="wk7">${wk.map(d => {
-    const x = PLAN.find(y => y.iso === d);
-    const c = x ? (d === t && x.status !== "done" ? "var(--orange)" : statusColor(x.status)) : "transparent";
-    return `<div class="${d === t ? "now" : ""}"><div class="d">${WDN[new Date(d + "T00:00:00").getDay()]}</div><i style="background:${c};${x ? "" : "border:1px dashed var(--dim)"}"></i><div class="k">${x ? String(x.km).replace("~", "").replace(".", ",") : "—"}</div></div>`;
-  }).join("")}</div><div class="small" style="margin:8px 2px 0">verde = feito · laranja = hoje · dourado = prova · cinzento = planeado</div>`;
-
+  const wDone = wk.filter(d => PLAN.some(x => x.iso === d && x.status === "done" && x.kmReal > 0)).length, wPlan = wk.filter(d => PLAN.some(x => x.iso === d && !/DESCANSO/i.test(x.code))).length;
+  html += `<div class="golink" data-go="semana"><span class="gl-k">Esta semana</span><span class="gl-v"><b>${f1c(kw.real)}</b> de ${f1c(kw.plan || D.weekTarget)} km · ${wDone}/${wPlan} sessões</span><i>›</i></div>`;
   if (nextRace) {
     const dd = daysUntil(nextRace.dateISO);
-    html += `<div class="rc"><div><div class="eb" style="margin-bottom:4px">Próxima prova · ${nextRace.cls ? "classe " + nextRace.cls : nextRace.prio || "sem classe"}</div><div class="n">${nextRace.name}</div><div class="small">${nextRace.date}</div>${goalLine(nextRace)}</div><div class="cd">${dd}<small>${dd === 0 ? "hoje" : dd === 1 ? "dia" : "dias"}</small></div></div>`;
+    html += `<div class="golink" data-go="provas"><span class="gl-k">Próxima prova</span><span class="gl-v"><b>${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 38)}</b> · ${dd === 0 ? "hoje" : dd === 1 ? "amanhã" : "em " + dd + " dias"}${nextRace.cls ? " · classe " + nextRace.cls : ""}</span><i>›</i></div>`;
   }
   p.innerHTML = html;
 }
@@ -950,7 +959,7 @@ function renderSemana() {
 <div class="big">${f1c(real)}<small>/ ${f1c(plan)} km</small></div><div class="lb">${lbl.slice(2).join(" · ") || "feitos / planeados na folha Plano"}</div>
 <div class="pbar"><i style="width:${plan ? Math.min(100, real / plan * 100).toFixed(1) : 0}%"></i></div>
 <div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Faltam</small><b>${f1c(remain)}</b><em>km planeados</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
-<div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--orange)"></i></div>
+<div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
 
   /* gráfico dos 7 dias: contorno = planeado, cheio = feito; cor = tipo */
@@ -958,7 +967,7 @@ function renderSemana() {
   html += `<div class="pn"><div class="wkc">${wkNow.map(iso => {
     const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", c = modeColor(m), pk = planKm(iso), rk = realKm(iso), isT = iso === t;
     return `<div class="wkc-c${isT ? " now" : ""}"><div class="wkc-v">${rk ? f1c(rk) : pk ? f1c(pk) : "–"}</div><div class="wkc-p">${pk ? `<i class="pl" style="height:${(pk / mx * 100).toFixed(1)}%;border-color:${c}"></i>` : ""}${rk ? `<i class="dn" style="height:${(rk / mx * 100).toFixed(1)}%;background:${c}"></i>` : ""}</div><div class="wkc-d">${WDN[new Date(iso + "T00:00:00").getDay()]}</div></div>`;
-  }).join("")}</div><div class="wkc-l"><span><i style="border:1.5px dashed var(--sub)"></i>planeado</span><span><i style="background:var(--teal)"></i>fácil</span><span><i style="background:var(--orange)"></i>qualidade</span><span><i style="background:var(--gold)"></i>prova/pacer</span><span>cheio = feito</span></div></div>`;
+  }).join("")}</div><div class="wkc-l"><span><i style="border:1.5px dashed var(--sub)"></i>planeado</span><span><i style="background:var(--teal)"></i>fácil</span><span><i style="background:var(--qual)"></i>qualidade</span><span><i style="background:var(--gold)"></i>prova/pacer</span><span>cheio = feito</span></div></div>`;
 
   /* linha do tempo da semana: tocar abre o detalhe (ritmo, FC, plano vs real, estrutura, regra) */
   const timeline = (days, open) => {
@@ -1003,7 +1012,7 @@ function trofeuMarcasHTML() {
     const ahead = meRow && pos > 1 ? rows.find(r => r[0] === pos - 1) : null, behind = meRow ? rows.find(r => r[0] === pos + 1) : null;
     const short = n => { const w = String(n).split(/\s+/); return w.length > 2 ? w[0] + " " + w[w.length - 1] : n; };
     const medal = p => p === 1 ? "#F5C542" : p === 2 ? "#C8CDD6" : p === 3 ? "#D08A4E" : "";
-    const geral = !rows.length ? `<div class="small" style="padding:10px 0">Geral ainda sem leitura do site.</div>` : `<table class="tf-tab"><tr><th>#</th><th>Nome</th><th>Provas</th><th>Pontos</th></tr>${rows.map(r => `<tr class="${r[1] === meName ? "me" : ""}"><td><span class="tf-pos" style="${medal(r[0]) ? `background:${medal(r[0])}33;color:${medal(r[0])}` : ""}">${r[0]}</span></td><td>${short(r[1])}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>`;
+    const geral = !rows.length ? `<div class="small" style="padding:10px 0">Geral ainda sem leitura do site.</div>` : `<table class="tf-tab"><tr><th>#</th><th>Nome</th><th>Provas</th><th>Pontos</th></tr>${rows.map(r => `<tr class="${r[1] === meName ? "me" : r[0] > 5 ? "tf-more" : ""}"><td><span class="tf-pos" style="${medal(r[0]) ? `background:${medal(r[0])}33;color:${medal(r[0])}` : ""}">${r[0]}</span></td><td>${short(r[1])}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>${rows.length > 6 ? `<button class="tf-all" data-tfall>Ver a classificação toda (${rows.length})</button>` : ""}`;
     const porProva = `<table class="tf-tab"><tr><th>Prova</th><th>Data</th><th>Pos. M35</th><th>Pts</th><th>Tempo</th></tr>${(T.races || []).map(r => { const x = ST.find(y => y.d === r[0]);
       return `<tr class="${x ? "" : "tf-dim"}"><td>${r[1]}</td><td>${dlab(r[0])}</td><td>${x ? x.pos + ".º" : r[0] < t0 ? "—" : ""}</td><td>${x ? "<b>" + ptsOf(x.pos) + "</b>" : ""}</td><td style="font-family:monospace">${x && x.time ? x.time : ""}</td></tr>`; }).join("")}<tr class="tf-tot"><td colspan="3">Total · ${done} de ${T.total} provas</td><td><b>${myPts}</b></td><td></td></tr></table>`;
     prov.push(`<div class="card tf"><div class="tf-h"><div><div class="race-prio">Troféu "Sintra a Correr" ${T.season} · M35</div><div class="tf-big">${pos ? pos + ".º" : "—"} <small>${pts ?? 0} pts · ${done}/${T.total} provas</small></div>
@@ -1219,7 +1228,7 @@ function renderProgresso() {
 
   // Próximas calibrações
   const CA = (P.calib || []).filter(c => c[0] > todayISO());
-  if ((P.calib || []).length) out.push(card("Calibrações", CA[0] ? `${dlab(CA[0][0])} <small>${CA[0][1]}</small>` : "nenhuma marcada", CA[0] ? CA[0][2] : "", `<div class="pg-dots">${(P.calib || []).map(c => `<span style="background:${c[0] <= todayISO() ? "var(--teal)" : "var(--dim)"}"></span>`).join("")}</div>`,
+  if ((P.calib || []).length) out.push(card("Calibrações", CA[0] ? `${dlab(CA[0][0])} <small>${CA[0][1]}</small>` : `<span class="pg-empty">nenhuma marcada</span>`, CA[0] ? CA[0][2] : "", `<div class="pg-dots">${(P.calib || []).map(c => `<span style="background:${c[0] <= todayISO() ? "var(--teal)" : "var(--dim)"}"></span>`).join("")}</div>`,
     `<table class="pg-tab"><tr><th>Data</th><th>Calibração</th><th>Critério / resultado</th></tr>${(P.calib || []).map(c => `<tr><td>${dlab(c[0])}</td><td>${c[1]}</td><td class="pg-dim">${c[3] || c[2]}</td></tr>`).join("")}</table>
     <div class="pg-note">Uma calibração ajusta a tabela de ritmos, não a semana. Só muda o plano com confirmação tua.</div>`));
 
@@ -1321,7 +1330,7 @@ function morningHTML() {
 <div class="mo-ring">${moRing(S.score, moCol(S.score, [40, 60, 80]))}<div class="k">Sono</div><div class="q" style="color:${moCol(S.score, [40, 60, 80])}">${moTr(S.q)}</div></div>
 <div class="mo-ring">${moRing(B.wake, moCol(B.wake, [25, 50, 75]), B.charged != null ? "+" + B.charged + " a dormir" : "")}<div class="k">Body battery</div><div class="q" style="color:${moCol(B.wake, [25, 50, 75])}">ao acordar</div></div>
 <div class="mo-ring">${moRing(Q.score, moCol(Q.score, [25, 50, 75]))}<div class="k">Prontidão</div><div class="q" style="color:${moCol(Q.score, [25, 50, 75])}">${moTr(Q.level)}</div></div></div>`;
-  h += vCard;
+  h += `<div class="golink" data-go="hoje"><span class="gl-k">Relatório da manhã${M.time ? " · " + M.time : ""}</span><span class="gl-v"><b style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</b>${M.signals != null ? " · " + M.signals + " sina" + (M.signals === 1 ? "l" : "is") : ""} · decide no Hoje</span><i>›</i></div>`;
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
   if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
@@ -1343,7 +1352,7 @@ function morningHTML() {
   h += `<div class="mo-kv"><div><small>FC repouso</small><b>${R.v ?? "—"}</b><em>bpm</em></div><div><small>Média 7 dias</small><b>${R.avg7 ?? "—"}</b><em>bpm</em></div><div><small>Limiar de sinal</small><b>${rLim == null ? "—" : String(rLim).replace(".", ",")}</b><em>bpm</em></div></div></div>`;
   /* treino de hoje */
   const cur = typeof PLAN !== "undefined" ? PLAN.find(x => x.iso === M.asOf) : null;
-  if (cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
+  if (false && cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
   if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${String(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("")}</div></details>`;
   return h;
 }
@@ -1403,6 +1412,7 @@ function renderSaude() {
   h += `<div class="small">Média = os 7 dias anteriores, sem a noite de hoje. Pesos: FC repouso 30, HRV 25, respiração 25, SpO2 20; métrica sinalizada quando o desvio passa 35% do intervalo de alerta. É contexto, como a prontidão e o body battery: não entra no veredicto do Hoje. Indicador de tendência, não é um dispositivo médico e não diagnostica doença.</div>`;
   pane.innerHTML = h;
 }
+document.addEventListener("click", ev => { const a = ev.target.closest("[data-tfall]"); if (a) { const c = a.closest(".tf") || a.parentElement; c.classList.toggle("tf-open"); a.textContent = c.classList.contains("tf-open") ? "Mostrar só os 5 primeiros" : "Ver a classificação toda"; } const st = ev.target.closest("#stamp"); if (st) st.classList.toggle("open"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-go]"); if (!el) return; const btn = document.querySelector(`.nav button[data-tab="${el.dataset.go}"]`); if (btn) btn.click(); });
 
 /* ===== arranque ===== */
