@@ -1189,7 +1189,7 @@ function doneCardX(x, label, right) {
   const tm = parts.find(p => /^\d+:\d{2}(:\d{2})?$/.test(p.trim())), pc = parts.find(p => /\/km/.test(p)), fc = parts.find(p => /^FC /.test(p.trim()));
   const km = x.kmReal != null ? f1c(x.kmReal) : "";
   const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
-  const full = String((x.detail && x.detail.real) || ""), pm = (pc || full).match(/(\d{1,2}:\d{2})\s*\/km/);
+  const full = String((x.detail && x.detail.real) || ""), pm = (pc || full).match(/(\d:\d{2})\s*\/km/) || (pc || "").match(/\((\d:\d{2})\b/) || (pc || "").match(/\b(\d:\d{2})\b/);
   const fcV = fc ? (fc.trim().replace(/^FC\s*/, "").match(/\d{2,3}/) || [""])[0] : "";
   /* dia de prova: os números são os da prova (página da prova), o total da sessão fica numa linha à parte */
   const rl = typeof rlAll === "function" ? rlAll().find(e => e && e.d === x.iso) : null;
