@@ -715,96 +715,31 @@ details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0
 .x-dn-s{font-size:14px;color:var(--sub);margin-top:2px}
 .x-route{flex:none}.x-route path{fill:none;stroke:#8a979d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
-
-
-/* RUNNING OS — direção visual original: Cockpit × Treinador | v2 */
-:root{
- --bg:#080d12;--card:#111b23;--card2:#172630;--line:rgba(164,190,199,.16);
- --txt:#f2f6f5;--text:#f2f6f5;--sub:#9aadb2;--muted:#9aadb2;
- --orange:#ff7a36;--mint:#42dfb0;--cyan:#62cbd3;--gold:#efc56f;
-}
-html{background:#080d12}
-body{background:radial-gradient(ellipse at 82% -12%,rgba(38,112,105,.22),transparent 38%),radial-gradient(ellipse at 8% 18%,rgba(255,122,54,.09),transparent 32%),#080d12;color:var(--txt);letter-spacing:.005em}
-.wrap{max-width:760px;background:transparent}
-.hd{background:linear-gradient(180deg,rgba(8,13,18,.98),rgba(8,13,18,.86));border-bottom:1px solid rgba(164,190,199,.14);box-shadow:0 12px 36px rgba(0,0,0,.24);padding-top:calc(12px + env(safe-area-inset-top));}
-.hd-in{max-width:760px;padding-left:19px;padding-right:19px}
-.wm{font-size:21px!important;letter-spacing:-1.1px;font-weight:950!important}
-.wm span{color:var(--orange)}
-.who{font-size:11px!important;letter-spacing:1.55px;text-transform:uppercase;color:#9eb0b3!important}
-.stamp{font-size:11px!important;color:#82969b!important;letter-spacing:.2px;padding:2px 19px 9px}
-.badge{font-size:11px!important;border-radius:999px;padding:6px 10px;background:rgba(66,223,176,.09)!important;border-color:rgba(66,223,176,.25)!important;color:var(--mint)!important}
-.refreshBtn{border-radius:11px!important;background:#15232b!important;border-color:#344750!important;color:#d9e5e3!important;min-width:36px;min-height:34px}
-.content{max-width:760px;margin:0 auto;padding:20px 17px 112px}
-.pane{animation:runIn .24s cubic-bezier(.2,.7,.2,1)}
-@keyframes runIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
-/* Reforço da hierarquia editorial sem tocar no conteúdo dinâmico */
-.pane h1,.pane .title,.pane .pg-head{letter-spacing:-.65px}
-.pane h1{font-size:clamp(25px,6vw,34px)!important;font-weight:900;line-height:1.04}
-.pane h2,.pane .title h2{font-size:16px!important;font-weight:800;letter-spacing:-.3px}
-.pane .st{margin:23px 3px 12px!important;gap:11px!important}
-.pane .st .bar{width:4px!important;height:21px!important;border-radius:8px;background:linear-gradient(180deg,var(--orange),#ffb16b)!important;box-shadow:0 0 15px rgba(255,122,54,.24)}
-.pane .st .label{font-size:11px!important;letter-spacing:1.8px!important;color:#a9b9ba!important;font-weight:800}
-/* Cartões com profundidade, recortes e variação de peso */
-.pane .card,.pane .verdict,.pane .today,.pane .goal,.pane .gauge-wrap,.pane .pg-card,.pane .mr,.pane .x-card{
- background:linear-gradient(145deg,rgba(24,39,47,.98),rgba(13,22,28,.98))!important;
- border:1px solid rgba(157,188,190,.17)!important;border-radius:19px!important;
- box-shadow:0 14px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.025)!important;
-}
-.pane .card{padding:17px!important;margin-bottom:14px!important}
-.pane .verdict{border-left:3px solid var(--mint)!important;background:linear-gradient(110deg,rgba(22,76,63,.7),rgba(14,26,31,.98) 66%)!important}
-.pane .today{border-color:rgba(255,122,54,.42)!important;background:linear-gradient(125deg,rgba(88,48,29,.78),rgba(18,27,32,.98) 72%)!important}
-.pane .goal{border-color:rgba(239,197,111,.35)!important;background:linear-gradient(125deg,rgba(76,60,29,.72),rgba(17,26,31,.98) 72%)!important}
-.pane .metric,.pane .tile,.pane .gz,.pane .mo-ring,.pane .card2{background:linear-gradient(145deg,#172832,#101b22)!important;border:1px solid rgba(157,188,190,.13)!important;border-radius:14px!important}
-.pane .metric .mval,.pane .tile .tv{font-size:clamp(23px,6vw,29px)!important;font-weight:850;letter-spacing:-1px}
-.pane .metric .mlabel,.pane .tile .tl{font-size:11px!important;letter-spacing:1.15px!important;color:#9db0b2!important}
-.pane .metric .msub,.pane .tile .ts{font-size:11px!important}
-.pane .today .code{font-size:27px!important;font-weight:900;letter-spacing:-.8px}
-.pane .verdict .vv{font-size:34px!important;font-weight:950;letter-spacing:-1.2px}
-.pane .goal .big b{font-size:40px!important;font-weight:950;letter-spacing:-1.6px}
-/* Barras, anéis e dados: linguagem de instrumento desportivo */
-.pane .gauge-wrap{background:linear-gradient(145deg,#172b31,#101b21)!important}
-.pane .pg-ring,.pane .gauge-wrap svg{filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))}
-.pane .zonebar-track,.pane .bar{background:#263b40!important;border-radius:99px!important}
-.pane .zonebar-fill{border-radius:99px!important}
-.pane .weekstrip{gap:7px!important}
-.pane .wd{background:#13232a!important;border:1px solid rgba(157,188,190,.12)!important;border-radius:13px!important;min-height:62px}
-.pane .wd.now{background:linear-gradient(180deg,rgba(255,122,54,.2),rgba(255,122,54,.06))!important;border-color:rgba(255,122,54,.62)!important;box-shadow:0 0 0 1px rgba(255,122,54,.12)!important}
-.pane .wd .d{font-size:11px!important;font-weight:800}
-.pane .wd .k{font-size:11px!important}
-/* Provas: destaque editorial para objetivo principal */
-.pane .race-row{border-radius:16px!important;background:linear-gradient(120deg,#1c3038,#111d24)!important;border:1px solid rgba(157,188,190,.15)!important;margin-bottom:10px}
-.pane .race-name{font-size:16px!important;font-weight:850!important;letter-spacing:-.3px}
-.pane .race-prio{font-size:11px!important;letter-spacing:1.3px!important}
-.pane .race-days{font-size:11px!important}
-/* Progresso: navegação segmentada e leitura de relatório */
-.pane .pg-head{font-size:18px!important;font-weight:850!important}
-.pane .pg-sec{font-size:11px!important;letter-spacing:1.7px!important;color:#a8b9b9!important;font-weight:800}
-.pane .pg-card{overflow:hidden}
-.pane .pg-card summary{padding:16px!important}
-.pane .pg-t{font-size:13px!important;font-weight:750}
-.pane .pg-big{font-size:28px!important;font-weight:900;letter-spacing:-.8px}
-.pane .pg-sub,.pane .pg-day,.pane .pg-tab th{font-size:11px!important}
-.pane .pg-tab{font-size:12px!important}
-.pane .pg-tab td{padding:9px 4px!important}
-.pane .pg-tab th{color:#9db0b2!important;letter-spacing:.5px}
-/* Saúde: indicadores não competem todos pela mesma atenção */
-.pane .sd-g{background:linear-gradient(145deg,#172a30,#101b21)!important;border-radius:18px!important}
-.pane .sd-m{border-bottom:1px solid rgba(157,188,190,.12)}
-.pane .sd-mh{font-size:13px!important;font-weight:750}
-.pane .sd-v b{font-size:19px!important;font-weight:850}
-.pane .sd-meta,.pane .sd-meta *{font-size:11px!important}
-/* Navegação fixa: barra própria, não uma extensão do conteúdo */
-.nav{background:rgba(7,13,17,.94)!important;border-top:1px solid rgba(157,188,190,.18)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important}
-.nav-in{max-width:560px!important;gap:4px}
-.nav button{min-height:58px!important;border-radius:13px!important;color:#82979b!important;font-size:11px!important;font-weight:650!important;gap:5px!important}
-.nav button svg{width:21px!important;height:21px!important}
-.nav button.active{background:linear-gradient(180deg,rgba(255,122,54,.16),rgba(255,122,54,.045))!important;color:#ff9a61!important}
-.nav button.active svg{stroke:var(--orange)!important;filter:drop-shadow(0 0 5px rgba(255,122,54,.25))}
-.nav button.active::before{display:none!important}
-/* Texto pequeno nunca abaixo de 11px */
-.pane small,.pane .note,.pane .rule,.pane .alert,.pane .sday,.pane .scode,.pane .skm small,.pane .mr .mt,.pane .mr .mk,.pane .pg-sec,.pane .calib-col-label,.pane .race-prio,.pane .race-days{font-size:11px!important}
-@media(min-width:701px){.wrap,.hd-in,.content{max-width:860px}.content{padding:26px 24px 120px}.nav-in{max-width:620px}}
-@media(max-width:420px){.content{padding:16px 13px 108px}.pane .card{padding:15px!important}.pane .metric{padding:11px 8px!important}.pane .verdict .vv{font-size:30px!important}.nav button{min-height:55px!important}}
+/* RUNNING OS · Runna x Strava editorial redesign — presentation layer */
+:root{--bg:#080d12;--card:#111c25;--card2:#0d1720;--panel:#111c25;--line:#ffffff18;--border:#ffffff18;--orange:#ff6b35;--teal:#b8f36b;--z1:#b8f36b;--z2:#83d8a2;--z3:#ffc66d;--z5:#ff6b55;--text:#f4f6f2;--sub:#9aa8ad;--muted:#9aa8ad;--txt:#f4f6f2;--mint:#b8f36b;--r:18px}
+body{background:#080d12;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 0%,#233d33 0,transparent 34%),radial-gradient(ellipse at 0% 40%,#142938 0,transparent 38%)}
+.wrap{max-width:760px;margin:0 auto}.hd{background:linear-gradient(180deg,#0b141c 0%,#0b141ceF 100%);border-bottom:1px solid #ffffff12;padding:18px 18px 14px}.hd-in{align-items:center}.wm{font-size:21px;font-style:normal;letter-spacing:-1.4px;font-weight:950}.wm span{color:var(--mint)}.who{font-size:11px;letter-spacing:1.2px;text-transform:uppercase}.badge{max-width:58vw;border-radius:8px;background:#b8f36b14;border-color:#b8f36b55;color:var(--mint);font-size:11px;padding:7px 10px}.stamp{font-size:11px;letter-spacing:.1px;margin-top:9px;color:#809198}
+.content{padding:18px 16px 100px}.pane{min-height:60vh}.pane.active{animation:runwayIn .28s ease}@keyframes runwayIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* real page wrapper added around each live pane */
+.runway-page{display:flex;flex-direction:column;gap:14px}.runway-page:before{display:block;color:var(--mint);font-size:11px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;padding:2px 2px 0;content:attr(data-kicker)}
+.runway-page[data-page="hoje"]:before{content:"DAILY PERFORMANCE / HOJE"}.runway-page[data-page="semana"]:before{content:"TRAINING BLOCK / SEMANA"}.runway-page[data-page="provas"]:before{content:"RACE CALENDAR / OBJETIVOS"}.runway-page[data-page="progresso"]:before{content:"PERFORMANCE DATA / EVOLUÇÃO"}.runway-page[data-page="saude"]:before{content:"RECOVERY & READINESS / SAÚDE"}
+.x-head{margin:0 0 4px;align-items:flex-end}.x-head h1{font-size:clamp(30px,7vw,42px);font-weight:950;letter-spacing:-1.8px;line-height:.98}.x-eyebrow{font-size:11px;letter-spacing:2px;color:var(--mint)}
+.x-grid{gap:12px;margin:0 0 12px}.x-two{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start}.x-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.x-card{position:relative;background:linear-gradient(145deg,#15232d 0%,#101820 72%);border:1px solid #ffffff16;border-radius:20px;padding:17px;box-shadow:0 16px 36px #0004;overflow:hidden}.x-card:focus-within{border-color:#b8f36b66}.x-card.x-status{background:linear-gradient(115deg,#20372c 0%,#13251f 58%,#111c25 100%);border:1px solid #b8f36b55;padding:20px}.x-status .x-verdict{font-size:clamp(24px,6vw,32px);letter-spacing:-1px;color:var(--mint)}.x-statusleft{gap:13px}.x-check{width:44px;height:44px;border-color:var(--mint);color:var(--mint)}.x-confidence{border-left-color:#ffffff20}.x-confidence b{font-size:22px;color:var(--mint)}
+.x-title{margin-bottom:15px;align-items:center}.x-title h2{font-size:14px;font-weight:850;letter-spacing:.1px}.x-tag{border-radius:5px;background:#b8f36b16;color:var(--mint);font-size:11px;letter-spacing:.7px;padding:5px 8px}.x-tag.x-orange{background:#ff6b351b;color:var(--orange)}.x-muted{color:#91a1a7}.x-detail{color:#c8d2d3;font-size:13px;line-height:1.55}.x-note{font-size:11px;line-height:1.55;color:#91a1a7}
+.x-workout{align-items:center;gap:14px}.x-ico{width:48px;height:48px;border-radius:15px;background:#ff6b3520;color:var(--orange)}.x-kind{font-size:11px;letter-spacing:1.5px;color:var(--orange)}.x-workname{font-size:clamp(20px,5vw,26px);font-weight:950;letter-spacing:-.8px;line-height:1.12}.x-skm b{font-size:30px;color:var(--mint)}.x-sess{border-left:3px solid var(--orange)}details.x-sess>summary{padding:0}.x-open{font-size:12px;color:var(--mint);letter-spacing:.2px}
+.x-ringrow{gap:5px}.x-ring{width:clamp(68px,19vw,90px);height:clamp(68px,19vw,90px);background:conic-gradient(var(--c) calc(var(--p)*1%),#29353b 0)}.x-ring:before{background:#14212a;inset:7px}.x-ringin b{font-size:18px;font-weight:900}.x-ringlabel{font-size:11px;color:#aab8b8}.x-ctx{gap:8px 13px;font-size:12px}.x-ctx span{background:#ffffff08;border:1px solid #ffffff10;border-radius:7px;padding:5px 7px}.x-ctx b{color:var(--mint)}
+.x-racehero{background:linear-gradient(120deg,#263a32 0%,#15252d 70%);border-color:#b8f36b45;padding:20px}.x-racehero:after{background:radial-gradient(circle,#b8f36b30,transparent 70%)}.x-racename{font-size:clamp(22px,6vw,30px);line-height:1.05;letter-spacing:-1px;font-weight:950}.x-count{color:var(--mint)}.x-count b{font-size:38px;font-weight:950}.x-bar{height:8px;background:#ffffff16}.x-bar i{background:linear-gradient(90deg,#ff6b35,#ffc078)}.x-weekbars{height:112px;gap:6px}.x-daybar i{width:min(28px,70%);background:linear-gradient(180deg,#b8f36b,#559c65)}.x-daybar.x-current i{background:linear-gradient(180deg,#ffb16d,#ff6b35)}.x-daybar b{font-size:11px;color:#aab8b8}
+.x-listrow{padding:13px 0;border-bottom:1px solid #ffffff14}.x-listrow b{font-size:13px}.x-listrow small{font-size:11px;color:#91a1a7}.x-calendar{gap:5px}.x-calday{background:#0d1820;border:1px solid #ffffff14;border-radius:12px;padding:10px 3px}.x-calday.x-active{background:#ff6b3514;border-color:#ff6b3580}.x-calday strong{color:var(--mint)}
+/* editorial sections and varied visual weight */
+#pane-hoje .runway-page>.x-grid:first-of-type{margin-top:2px}#pane-hoje .x-status{order:-2}#pane-hoje .x-racehero{min-height:132px}#pane-semana .x-calendar{margin-top:6px}#pane-provas .x-racehero{min-height:150px}#pane-progresso .pg-card,#pane-saude .pg-card{border-radius:16px;background:linear-gradient(145deg,#15232d,#101820);border-color:#ffffff16}
+.pg-head{font-size:25px;font-weight:950;letter-spacing:-1px}.pg-head span{font-size:12px;color:#91a1a7}.pg-sec{font-size:11px;letter-spacing:2px;color:var(--mint)}.pg-card{border-radius:17px}.pg-big{font-size:27px;font-weight:950}.pg-note,.pg-sub{font-size:11px;color:#aab8b8}.pg-days{gap:3px}.pg-day{font-size:11px;min-width:0}.pg-day.sel{background:#ff6b3518;border-color:var(--orange)}
+.nav{background:#081017ed;border-top:1px solid #ffffff18;backdrop-filter:blur(20px);padding-bottom:env(safe-area-inset-bottom)}.nav-in{max-width:560px}.nav button{min-height:64px;font-size:11px;letter-spacing:.3px;gap:5px}.nav button svg{width:22px;height:22px}.nav button.active{color:var(--mint)}.nav button.active svg{stroke:var(--mint)}.nav button.active:before{left:25%;right:25%;height:3px;background:var(--mint);border-radius:0 0 4px 4px}
+@media(max-width:700px){.content{padding:16px 13px 100px}.hd{padding:16px 14px 12px}.x-two,.x-three{grid-template-columns:minmax(0,1fr)}.x-card{padding:15px;border-radius:18px}.x-status{align-items:flex-start!important}.x-confidence{padding-left:12px}.x-verdict{font-size:24px}.x-ring{width:72px;height:72px}.x-ringrow{gap:2px}.x-calendar{gap:3px}.x-calday{padding:8px 1px}.x-racehero{padding:18px}.x-racename{font-size:23px}.x-count b{font-size:34px}}
+@media(min-width:701px){.content{padding:24px 24px 110px}.runway-page{gap:18px}.x-two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.x-card{padding:20px}}
+/* Legibilidade mínima solicitada */
+.runway-page *, .runway-page *:before,.runway-page *:after{scroll-margin-bottom:90px}
 
 </style>
 </head>
@@ -1944,6 +1879,29 @@ document.querySelectorAll(".nav button").forEach(btn => btn.addEventListener("cl
 }
 boot();
 
+</script>
+
+<script>
+/* RUNNING OS · camada de composição visual; não altera dados nem cálculos */
+(function(){
+ const labels={hoje:"HOJE",semana:"SEMANA",provas:"PROVAS",progresso:"PROGRESSO",saude:"SAÚDE"};
+ function compose(){
+  Object.keys(labels).forEach(function(key){
+   const pane=document.getElementById("pane-"+key); if(!pane)return;
+   let page=pane.querySelector(":scope > .runway-page");
+   if(!page){page=document.createElement("div");page.className="runway-page";page.dataset.page=key;
+    while(pane.firstChild)page.appendChild(pane.firstChild);pane.appendChild(page);}
+   page.dataset.kicker=labels[key];
+   page.querySelectorAll(".x-card").forEach(function(card){card.classList.add("runway-card");});
+   page.querySelectorAll(".x-title h2").forEach(function(h){h.setAttribute("data-editorial-title",h.textContent.trim());});
+  });
+ }
+ const original=window.renderAll;
+ if(typeof original==="function"){window.renderAll=function(){original.apply(this,arguments);compose();};}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",compose);else compose();
+ const observer=new MutationObserver(function(){compose();});
+ observer.observe(document.querySelector("main.content")||document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
