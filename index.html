@@ -705,6 +705,15 @@ details.x-sess[open] .x-open i{transform:rotate(90deg)}
 details.x-sess{padding:18px}
 details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0;min-height:0;font-size:inherit;color:inherit}
 @media(max-width:700px){details.x-sess{padding:15px}}
+/* cartão de treino feito com percurso (8 Dez) */
+.x-dn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.x-dn-l{min-width:0;flex:1}
+.x-dn-n{font-size:16px;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+.x-dn-row{display:flex;align-items:center;gap:12px}
+.x-dn-ic{width:52px;height:52px;border-radius:50%;background:#f39a3e;display:grid;place-items:center;font-size:24px;flex:none}
+.x-dn-km{font-size:30px;font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums}.x-dn-km small{font-size:18px;font-weight:700}
+.x-dn-s{font-size:14px;color:var(--sub);margin-top:2px}
+.x-route{flex:none}.x-route path{fill:none;stroke:#8a979d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 </style>
 </head>
@@ -1000,6 +1009,30 @@ function xRing(key, p, col, big, unit, label) {
   const pc = Math.max(0, Math.min(100, p == null ? 0 : p)).toFixed(0);
   return `<button class="x-ringbox gz" data-gz="${key}"><div class="x-ring" style="--p:${pc};--c:${col}"><div class="x-ringin"><b>${big}</b><small>${unit}</small></div></div><div class="x-ringlabel">${label}</div></button>`;
 }
+
+/* percurso: D.routes = {"AAAA-MM-DD": ["polilinha codificada (Strava, reduzida)", ...]} · desenho em SVG, sem mapa nem dependências */
+function decPoly(str) { const pts = []; let i = 0, lat = 0, lng = 0;
+  while (i < str.length) { for (const k of [0, 1]) { let b, sh = 0, r = 0; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < str.length); const d = r & 1 ? ~(r >> 1) : r >> 1; if (k === 0) lat += d; else lng += d; } pts.push([lat / 1e5, lng / 1e5]); }
+  return pts; }
+function routeSVG(iso, w = 96, h = 96) {
+  const R = D.routes && D.routes[iso]; if (!R) return "";
+  const lines = (Array.isArray(R) ? R : [R]).map(p => { try { return decPoly(p); } catch (e) { return []; } }).filter(l => l.length > 1);
+  if (!lines.length) return "";
+  const all = lines.flat(), c = Math.cos(all[0][0] * Math.PI / 180);
+  const xs = all.map(p => p[1] * c), ys = all.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((w - 8) / ((x1 - x0) || 1e-9), (h - 8) / ((y1 - y0) || 1e-9)), ox = (w - (x1 - x0) * sc) / 2, oy = (h - (y1 - y0) * sc) / 2;
+  const path = l => l.map((p, j) => (j ? "L" : "M") + (ox + (p[1] * c - x0) * sc).toFixed(1) + " " + (oy + (y1 - p[0]) * sc).toFixed(1)).join("");
+  return `<svg class="x-route" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-label="percurso">${lines.map(l => `<path d="${path(l)}"/>`).join("")}</svg>`;
+}
+/* cartão de treino feito, ao estilo Garmin/Strava: nome, km grandes, tempo · ritmo e o desenho do percurso */
+function doneCardX(x, label, right) {
+  const parts = String((x.detail && x.detail.real) || "").split(" · ");
+  const tm = parts.find(p => /^\d+:\d{2}(:\d{2})?$/.test(p.trim())), pc = parts.find(p => /\/km/.test(p)), fc = parts.find(p => /^FC /.test(p.trim()));
+  const km = x.kmReal != null ? f1c(x.kmReal) : "";
+  const tmS = tm ? tm.trim().replace(/^0{1,2}:/, "") : "";
+  return `<details class="x-card x-sess x-done"><summary><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn"><div class="x-dn-l"><div class="x-dn-n">${x.code}</div><div class="x-dn-row"><span class="x-dn-ic">${x.icon || "🏃"}</span><div><div class="x-dn-km">${km}<small> km</small></div><div class="x-dn-s">${[tmS, pc ? pc.trim().replace("/km", " /km") : ""].filter(Boolean).join(" · ")}</div>${fc ? `<div class="x-dn-s">${fc.trim().split("/")[0]} média</div>` : ""}</div></div></div>${routeSVG(x.iso)}</div><div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+}
+
 function renderHoje() {
   const p = document.getElementById("pane-hoje");
   const v = verdict(), S = v.sig || {};
@@ -1066,6 +1099,7 @@ function renderHoje() {
     const tagC = isHard(m) ? " x-orange" : "";
     const kmB = done && x.kmReal != null ? f1c(x.kmReal) : km && km !== "0" ? km : "";
     /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
+    if (done && x.kmReal > 0) return doneCardX(x, label);
     let h = `<details class="x-card x-sess"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
     else h += `<div class="x-detail"><span class="x-muted">Ritmo</span> ${x.ritmo || (x.detail && x.detail.ritmo) || "—"}</div><div class="x-detail"><span class="x-muted">FC</span> ${x.fc || (x.detail && x.detail.fc) || "—"}</div>${stepsHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}`;
@@ -1076,7 +1110,7 @@ function renderHoje() {
   if (next && (!cur || cur.status === "done")) L += sessX(next, "Próxima sessão");
   if (!cur && !next) L += `<div class="x-card"><div class="x-detail">Sem sessões planeadas a partir de hoje: atualizar o plano.</div></div>`;
   const last = [...PLAN].reverse().find(x => x.iso < t && x.status === "done" && x.kmReal > 0);
-  if (last) L += `<div class="x-card"><div class="x-title"><h2>Último treino</h2><span class="x-muted">${dayLab(last.iso).join(" ")}</span></div><div class="x-workout"><div class="x-ico" style="background:#27d6a11b;color:var(--teal)">✓</div><div><b>${last.code}</b>${last.detail && last.detail.real ? `<div class="x-detail">${cut(last.detail.real, 120)}</div>` : ""}${last.nota ? `<div class="x-detail">${cut(last.nota, 140)}</div>` : ""}</div></div></div>`;
+  if (last) L += doneCardX(last, "Último treino");
   if (nextRace) {
     const dd = daysUntil(nextRace.dateISO);
     L += `<div class="x-card x-racehero" data-go="provas"><div class="x-eyebrow">Próxima prova${nextRace.cls ? " · classe " + nextRace.cls : ""}</div><div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${nextRace.date}${nextRace.dist ? " · " + cut(nextRace.dist, 40) : ""}</div></div><div class="x-count"><b>${dd}</b><small>${dd === 1 ? "dia" : "dias"}</small></div></div></div>`;
