@@ -685,7 +685,7 @@ button.x-ringbox{background:none;border:0;color:inherit;font:inherit;cursor:poin
 .x-calday small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* separadores do Progresso (visual do index do Nelson) */
 .x-pills{display:flex;gap:6px;background:#0b141a;padding:4px;border-radius:12px;max-width:100%;overflow-x:auto;margin:4px 0 14px;scrollbar-width:none}
-.x-pills button{flex:none;border:0;background:transparent;color:var(--sub);padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.x-pills button{flex:none;border:0;background:transparent;color:var(--sub);padding:8px 10px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
 .x-pills button.on{background:var(--orange);color:#17120e;font-weight:800}
 
 </style>
@@ -1181,9 +1181,9 @@ function trofeuMarcasHTML() {
       <div data-tfp="g">${geral}</div><div data-tfp="p" style="display:none">${porProva}<div class="pg-note">Pontos pelo regulamento (8.1): 1.º 15, 2.º 14 … 15.º e seguintes 1. Soma de todas as provas, sem descarte.</div></div></div>`);
   }
 
-  // Marcas
+  // Marcas: desde 8 Dez vivem no Progresso (separador Marcas)
   const prs = P.prs || [];
-  prov.push(card("Marcas", prs[0] ? `${prs[0][1]} <small>${prs[0][0]}</small>` : "—", prs[0] ? prs[0][2] : "", "",
+  if (false) prov.push(card("Marcas", prs[0] ? `${prs[0][1]} <small>${prs[0][0]}</small>` : "—", prs[0] ? prs[0][2] : "", "",
     `<table class="pg-tab">${prs.map(p => `<tr><td>${p[0]}</td><td style="font-family:monospace">${p[1]}</td><td class="pg-dim">${p[2]}</td></tr>`).join("")}</table><div class="pg-note">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</div>`));
 
   return prov.join("");
@@ -1205,7 +1205,7 @@ function renderProvas() {
     html += `<div class="rc" style="margin-top:0"><div><div class="eb" style="margin-bottom:4px;color:var(--orange)">Prova A · ${aRace.date}</div><div class="n">${aRace.name}</div><div class="small">${cut(aRace.dist, 120)}</div></div><div class="cd">${dd}<small>dias</small></div></div>`; }
 
   /* Troféu Sintra e marcas logo a seguir à próxima prova (pedido dele, 7 Dez) */
-  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados e marcas</span></div>${trofeuMarcasHTML()}`;
+  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados</span></div>${trofeuMarcasHTML()}`;
 
   /* época: linha do tempo das provas dos próximos 60 dias, cor = classe */
   const near = up.filter(r => daysUntil(r.dateISO) <= 60), later = up.filter(r => daysUntil(r.dateISO) > 60);
@@ -1387,6 +1387,8 @@ function renderProgresso() {
     `<table class="pg-tab"><tr><th>Semana</th><th>Média</th><th>&lt;6 h</th><th>HRV</th><th>km</th></tr>${slW.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${hm(x.sl)}</td><td>${x.lt6}</td><td>${x.hrv || "—"}</td><td>${Math.round(x.km)}</td></tr>`).join("")}</table>
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
 
+  { const prs = P.prs || [];
+    out.push("</div>" + tabOpen("mk") + `<div class="x-card"><div class="x-title"><h2>Marcas</h2><span class="x-tag">REGISTO</span></div>${prs.length ? prs.map(p => `<div class="x-listrow"><div><b>${p[0]}</b><small>${p[2]}</small></div><b style="font-size:20px;font-variant-numeric:tabular-nums">${p[1]}</b></div>`).join("") : '<p class="x-note">Sem marcas registadas (D.progress.prs).</p>'}<p class="x-note" style="margin:10px 0 0">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</p></div>`); }
   out.push("</div>" + tabOpen("te")); out.push(sec("Testes e calibrações"));
   // Teste A
   const tA = P.testeA || [], tl = tA[tA.length - 1];
@@ -1455,7 +1457,7 @@ function renderProgresso() {
 <div class="sh"><h2>4 semanas vs 4 anteriores</h2><span>semanas completas</span></div><div class="cmp"><div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
 ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${cmpRow("Eficiência · ritmo a FC 140", "eff", mmss, v => Math.round(v) + " s", -1, 5)}${cmpRow("HRV · média semanal", "hrv", v => Math.round(v) + " ms", v => Math.round(v) + " ms", 1, 2)}${cmpRow("Sono · média por noite", "sl", hm, v => Math.round(v * 60) + " min", 1, .25)}
 <div class="small" style="padding:8px 0 10px">Verde = melhor, amarelo = pior, cinzento = dentro do ruído (volume não tem sentido certo). [calculado]</div></div>`;
-  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
+  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["mk", "Marcas"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-pgtab]"); if (!b) return; window.PGT = b.dataset.pgtab;
   document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
