@@ -778,6 +778,33 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody{bord
 .x-title h2{font-size:18px}
 .hd,.nav{background:#000000f2!important}
 .x-status{border-radius:22px!important}
+/* letra: Inter alojada no próprio site (fonts/, licença OFL), igual em todos os telemóveis; antes o Android caía na Roboto */
+@font-face{font-family:"InterRO";src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"InterRO";src:url(fonts/inter-600.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"InterRO";src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"InterRO";src:url(fonts/inter-800.woff2) format("woff2");font-weight:800 950;font-display:swap}
+body,body *:not(svg):not(svg *){font-family:"InterRO",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+svg text{font-family:"InterRO",system-ui,sans-serif}
+.wm,.wm *{font-style:italic}
+/* veredicto: o texto encolhe e quebra em vez de empurrar a confiança para fora do ecrã */
+.x-status{gap:10px!important}
+.x-statusleft{min-width:0;flex:1 1 auto}
+.x-statusleft>div:last-child{min-width:0}
+.x-verdict{font-size:clamp(20px,6.6vw,30px)!important;overflow-wrap:anywhere;line-height:1.05}
+.x-confidence{flex:0 0 auto;max-width:34%}
+@media(max-width:480px){
+ .x-status{flex-wrap:wrap!important}
+ .x-statusleft{flex:1 1 100%}
+ .x-confidence{max-width:none;flex:1 1 100%;border-left:0!important;border-top:1px solid #ffffff1a;padding:10px 0 0!important;display:flex;align-items:baseline;gap:10px;text-align:left!important}
+ .x-confidence b{font-size:20px!important;display:inline!important}
+}
+.x-verdict{overflow-wrap:normal!important;word-break:normal}
+.hd-in>.brand,.hd-in>div:first-child{min-width:0}
+.badge{white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.hd-in{gap:8px!important}
+.badge{padding:5px 8px!important;font-size:11px!important;letter-spacing:.2px!important}
+.refreshBtn{flex:none}
+.x-workname{font-size:clamp(18px,5.6vw,24px)!important}
 
 </style>
 </head>
