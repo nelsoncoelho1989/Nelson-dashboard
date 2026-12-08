@@ -1353,7 +1353,7 @@ function renderSemana() {
         return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}</div></details>`; }).join("");
     }).join("");
   };
-  html += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, true)}</div>`;
+  html += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, false)}</div>`;
   const kN = weekKm(wkNext[0]), nItems = PLAN.filter(x => wkNext.includes(x.iso));
   if (nItems.length) html += `<details><summary>Próxima semana · ${f1c(kN.plan || nItems.reduce((a, x) => a + kmPlanOf(x), 0))} km planeados</summary><div class="body tl">${timeline(wkNext, false)}</div></details>`;
 
