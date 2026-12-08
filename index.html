@@ -917,6 +917,29 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 .co-d{font-size:12px;font-weight:800;color:var(--orange);padding-top:2px}
 .co-n b{display:block;font-size:14px}
 .co-n span:not(.co-d){display:block;font-size:13px;line-height:1.45;color:var(--sub)}
+/* Objetivo por distância (8 Dez) */
+.og-hero{border-radius:16px;padding:16px;margin-bottom:12px;background:linear-gradient(160deg,#ff6a1f22,var(--card) 70%);border:1px solid #ff6a1f55}
+.og-hero .k{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--orange)}
+.og-hero .n{font-size:18px;font-weight:800;margin:4px 0 10px;line-height:1.25}
+.og-hero .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.og-hero .t{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.og-hero .t small{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:6px}
+.og-hero .cd{text-align:right;font-size:28px;font-weight:800;line-height:1}
+.og-hero .cd small{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-top:3px}
+.og-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}
+.og-g div{background:#ffffff0d;border-radius:10px;padding:8px}
+.og-g small{display:block;font-size:11px;color:var(--sub)}
+.og-g b{font-size:15px;font-variant-numeric:tabular-nums}
+.og-l{background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.og-r{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:12px 14px;border-top:1px solid var(--line,#ffffff14)}
+.og-r:first-child{border-top:0}
+.og-r .d{font-size:13px;font-weight:800;color:var(--sub);padding-top:2px}
+.og-r .t{font-size:17px;font-weight:800;line-height:1.25}
+.og-r .t.done{color:var(--teal)}
+.og-r .t.none{font-size:14px;font-weight:600;color:var(--sub)}
+.og-r .s{font-size:12px;color:var(--sub);line-height:1.45;margin-top:3px}
+.og-r .s b{color:var(--text);font-weight:700}
+.og-ft{font-size:11px;color:var(--sub);margin:-4px 2px 14px}
 </style>
 </head>
 
@@ -1164,7 +1187,7 @@ function execSummary(items) {
   if (n("over")) bits.push(`<span style="color:var(--z5)">${n("over")} com FC acima do teto</span>`);
   return `<div class="small" style="margin:-4px 0 10px 11px">${done.length} avaliadas · ${bits.join(" · ")}</div>`;
 }
-const goalLine = r => /^10\s?km/i.test(r.dist || "") ? `<div class="small" style="color:var(--gold);margin-top:3px">alvo ${GOAL.txt} · melhor do ano ${GOAL.bestTxt} (+${GOAL.bestS - GOAL.targetS} s)</div>` : "";
+const goalLine = r => /^10\s?km/i.test(r.dist || "") ? `<div class="small" style="color:var(--gold);margin-top:3px">próximo marco: chip ≤39:19 num 10 km plano (VDOT 53) · atual ${GOAL.bestTxt}</div>` : "";
 function sessionDetailHTML(x) {
   const det = x.detail || {};
   const ritmo = x.ritmo || det.ritmo, fc = x.fc || det.fc, est = det.estrutura || x.nota, real = det.real;
@@ -1477,6 +1500,30 @@ function trofeuMarcasHTML() {
 
   return prov.join("");
 }
+/* Objetivos decididos no projeto (fonte: memória do projeto Corrida, 8 Dez 2026). Sem objetivo definido = diz-se, não se inventa. */
+const GOALS_DIST = [
+  ["10 km", "≤39:19 chip", "", "Próximo marco: <b>VDOT oficial 53</b> num 10 km plano e limpo. Atual <b>39:46</b> (Volkswagen, 25 Out, VDOT 52,3). <b>Sub-40 cumprido.</b> Sem prova A de 10 km antes de Badajoz; volta-se a procurar em Abr/Mai 2027."],
+  ["17 km", "melhor que 2019", "", "<b>Corrida Fim da Europa</b> · 31 Jan · classe ainda por fechar (uma semana antes de Cascais). Em 2019: <b>1:18:10</b> (16,49 km no relógio, +409 m)."],
+  ["Milha", "sem tempo-alvo", "none", "URCA (21 Fev) e São Marcos (6 Mar) contam para o Troféu. Corre-se sem preparação específica: o bloco é para Badajoz."],
+  ["5 km", "sem objetivo definido", "none", "Ainda não falámos de um tempo-alvo para os 5 km."],
+  ["Troféu", "melhor posição possível", "", "Fazer as 12 etapas (mínimo 7 para classificar). Etapas = classe B com prioridade Troféu."],
+  ["Carreira", "abaixo de 36:24", "", "10 km, sem data (PB júnior, 2007). 37:22 em 2016 é a referência do caminho, não critério deste ciclo."]];
+function objetivosHTML() {
+  const pr = D.prep || {}, race = pr.race || "Meia Maratona de Badajoz", dISO = pr.date || "2027-03-14", dd = daysUntil(dISO);
+  const vd = (D.progress || {}).vdot || {}, vOff = vd.official || 52.3, vGoal = pr.vdotGoal || 53.0;
+  const dt = new Date(dISO + "T00:00:00"), cps = (pr.checkpoints || []).filter(c => daysUntil(c) >= 0);
+  const cpTxt = cps.length ? (d => d.getDate() + " " + MESC[d.getMonth()])(new Date(cps[0] + "T00:00:00")) : "—";
+  let h = `<div class="og-hero"><div class="k">Prova A · meia maratona</div><div class="n">${race} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}</div>
+<div class="row"><div class="t">${pr.goal || "sub-1:27"}<small>${pr.pace || "4:07"}/km</small></div><div class="cd">${dd}<small>dias</small></div></div>
+<div class="og-g"><div><small>PB (2016)</small><b>1:27:04</b></div><div><small>Meia 2026</small><b>1:32:55</b></div><div><small>VDOT</small><b>${String((+vOff).toFixed(1)).replace(".", ",")}→${String((+vGoal).toFixed(1)).replace(".", ",")}</b></div></div>
+<div class="small" style="margin-top:10px">Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cps.length ? " · próximo ponto de controlo " + cpTxt : ""}${(pr.mustDo || []).length ? " · obrigatórias: " + pr.mustDo.join(", ") : ""}</div></div>`;
+  const tf = D.trofeu || {};
+  h += `<div class="og-l">${GOALS_DIST.map(g => { let s = g[3];
+    if (g[0] === "Troféu" && tf.pos) s = `Agora <b>${tf.pos} M35 · ${tf.pts} pts</b>. ` + s;
+    return `<div class="og-r"><div class="d">${g[0]}</div><div><div class="t ${g[2]}">${g[1]}</div><div class="s">${s}</div></div></div>`; }).join("")}</div>
+<div class="og-ft">Objetivos decididos no projeto. Mudam só por decisão tua; os critérios da meia vêm da folha (D.prep).</div>`;
+  return h;
+}
 /* ===== PROVAS · próxima prova, época, objetivo, Troféu, resultados ===== */
 function renderProvas() {
   const p = document.getElementById("pane-provas");
@@ -1503,11 +1550,8 @@ function renderProvas() {
   html += `<div class="sh"><h2>Época</h2><span>próximos 60 dias · <span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C</span></div><div class="pn season">${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
   if (later.length) html += `<details><summary>Mais à frente · ${later.length} provas</summary><div class="body season">${later.map(srow).join("")}</div></details>`;
 
-  /* objetivo dos 10 km (textos da aba Textos) */
-  html += `<div class="sh"><h2>Objetivo</h2><span>${GOAL.txt}</span></div><div class="goal"><div class="k">Melhor do ano · ${GOAL.bestWhen}</div>
-<div class="big"><b>${gap > 0 ? "+" + gap : "−" + Math.abs(gap)} s</b><span>${GOAL.bestTxt} face aos 40:00</span></div>
-<div class="small">${txOne("Objetivo · resumo", "Sub-40 cumprido na Volkswagen: chip 39:46, 14 s abaixo dos 40:00. Próximo marco: chip ≤39:19 num 10 km plano e limpo (VDOT 53).")}</div>
-<div class="crit">${txRows("Objetivo · critérios", GOAL.crit).map(c => `<span>${c[0]}</span><span>${c[1]}</span>`).join("")}</div></div>`;
+  /* objetivos por distância (8 Dez, pedido dele): só o que foi decidido no projeto; a meia lê D.prep */
+  html += `<div class="sh"><h2>Objetivo</h2><span>por distância</span></div>` + objetivosHTML();
 
   /* Troféu Sintra e marcas (antes eram desenhados pelo Progresso dentro deste separador) */
 
