@@ -1117,6 +1117,8 @@ function verdict() {
     const hrvRhr = sHrv && rhr != null && rhr >= med + 3;
     const sono5 = sl != null && sl < 5;
     lvl = (n >= 2 || hrvRhr || sono5) ? "rd" : n === 1 ? "am" : "ok";
+    // Sem nenhum sinal com dado de hoje não há veredicto (decisão 11 Dez): nem CUMPRIR nem alerta. Com 1 ou 2 válidos, decide por esses.
+    if (avg7 == null && rhr == null && sl == null) lvl = "nd";
     sigInfo = {avg7, balLo, sHrv, sRhr, sSono, n, hrvRhr, sono5, med, rhr, sl};
     const hm = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
     why.push(avg7 == null ? "HRV semanal sem dado (não conta)" : `HRV 7 dias ${avg7} ms ${sHrv ? "<" + balLo + " (sinal)" : "≥" + (balLo ?? "faixa")}`);
@@ -1126,8 +1128,8 @@ function verdict() {
     why.push(sl == null ? "sono sem dado (não conta)" : `sono ${hm(sl)} ${sono5 ? "<5h (sem intensidade)" : sSono ? "<5h30 (sinal)" : "≥5h30"}`);
     criterio = `Critério v5.1: ${n} sinal(is) em 3 (HRV 7 dias, FC repouso, sono). 1 = microajuste; 2 sinais, HRV semanal abaixo da faixa com FC repouso a subir (≥ mediana +3) ou sono <5h = qualidade desce a fácil. A HRV de uma noite, o ACWR, o salto de volume, a Body Battery e a readiness são só contexto. O aquecimento confirma ou corrige.`;
   }
-  const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR"}[lvl];
-  const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)"}[lvl];
+  const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR", nd:"SEM DADOS DE HOJE"}[lvl];
+  const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)", nd:"var(--sub)"}[lvl];
   const cav = D.recoveryH >= 48 ? `Garmin pede ${D.recoveryH} h de recuperação (readiness ${D.readiness}): cumprir = fácil de verdade, sem acelerar.` : "";
   return {lvl, txt, col, cav, reason: why.join(" · ") + ". " + criterio, sig: sigInfo};
 }
@@ -1294,11 +1296,11 @@ function renderHoje() {
   if (S.sHrv) names.push("HRV de 7 dias abaixo da faixa");
   if (S.sRhr) names.push("FC de repouso ≥ mediana +5");
   if (S.sSono) names.push("sono abaixo de 5h30");
-  const head = v.lvl === "ok" ? "Sem sinais." : v.lvl === "am" ? "Um sinal." : S.n >= 2 ? `${S.n} sinais.` : S.sono5 ? "Menos de 5 h de sono." : "HRV em baixo e FC de repouso a subir.";
-  const act = S.sono5 ? "Sem sessão intensa hoje." : v.lvl === "ok" ? "Cumpre o plano." : v.lvl === "am" ? "Microajuste, não corte." : "A qualidade desce a fácil.";
+  const head = v.lvl === "nd" ? "Sem dados de hoje." : v.lvl === "ok" ? "Sem sinais." : v.lvl === "am" ? "Um sinal." : S.n >= 2 ? `${S.n} sinais.` : S.sono5 ? "Menos de 5 h de sono." : "HRV em baixo e FC de repouso a subir.";
+  const act = v.lvl === "nd" ? "Sem veredicto: vale a verificação no aquecimento." : S.sono5 ? "Sem sessão intensa hoje." : v.lvl === "ok" ? "Cumpre o plano." : v.lvl === "am" ? "Microajuste, não corte." : "A qualidade desce a fácil.";
   const sub = [names.length ? names.join(" · ") : "", S.hrvRhr && !(S.n >= 2) ? `FC de repouso ${S.rhr} ≥ mediana +3 (${S.med + 3})` : "", S.avg7 == null ? "Sem a média de HRV de hoje: a HRV fica fora do veredicto." : ""].filter(Boolean).join(". ");
   const dN = new Date(t + "T00:00:00");
-  const lightN = v.lvl === "ok" ? "Verde" : v.lvl === "am" ? "Amarelo" : "Vermelho";
+  const lightN = v.lvl === "nd" ? "Sem dados" : v.lvl === "ok" ? "Verde" : v.lvl === "am" ? "Amarelo" : "Vermelho";
   const Mt = D.morning && D.morning.asOf === t ? D.morning : null;
   const miss = [S.avg7 == null ? "HRV de 7 dias" : "", freshRhr() == null ? "FC de repouso" : "", freshSleep() == null ? "sono" : ""].filter(Boolean);
   const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
@@ -1335,8 +1337,8 @@ function renderHoje() {
   let html = `<div class="x-head"><div><div class="x-eyebrow">${WDL[dN.getDay()]} · ${dN.getDate()} ${MESL[dN.getMonth()]}</div><h1>Hoje</h1></div><div class="x-date"><b>Semana ${wkN}</b>Plano de treino</div></div>`;
 
   /* estado: a cor vem só de verdict() (3 sinais v5.1) */
-  const bg = v.lvl === "ok" ? "linear-gradient(110deg,#10352f,#10252a)" : v.lvl === "am" ? "linear-gradient(110deg,#3a3116,#1f2526)" : "linear-gradient(110deg,#3d1b1b,#22201f)";
-  html += `<div class="x-card x-status" style="background:${bg};border-color:${v.col}55"><div class="x-statusleft"><div class="x-check" style="border-color:${v.col};color:${v.col}">${v.lvl === "ok" ? "✓" : v.lvl === "am" ? "!" : "✕"}</div><div><div class="x-muted">${lightN} · regras v5.1</div><div class="x-verdict" style="color:${v.col}">${v.txt}</div><div class="x-detail">${head} ${act}</div></div></div><div class="x-confidence"><span class="x-muted">Confiança</span><b>${conf[0].toUpperCase() + conf.slice(1)}</b><span class="x-muted">${3 - miss.length} de 3 sinais</span></div></div>`;
+  const bg = v.lvl === "nd" ? "linear-gradient(110deg,#262a2c,#1f2526)" : v.lvl === "ok" ? "linear-gradient(110deg,#10352f,#10252a)" : v.lvl === "am" ? "linear-gradient(110deg,#3a3116,#1f2526)" : "linear-gradient(110deg,#3d1b1b,#22201f)";
+  html += `<div class="x-card x-status" style="background:${bg};border-color:${v.col}55"><div class="x-statusleft"><div class="x-check" style="border-color:${v.col};color:${v.col}">${v.lvl === "nd" ? "–" : v.lvl === "ok" ? "✓" : v.lvl === "am" ? "!" : "✕"}</div><div><div class="x-muted">${lightN} · regras v5.1</div><div class="x-verdict" style="color:${v.col}">${v.txt}</div><div class="x-detail">${head} ${act}</div></div></div><div class="x-confidence"><span class="x-muted">Confiança</span><b>${conf[0].toUpperCase() + conf.slice(1)}</b><span class="x-muted">${3 - miss.length} de 3 sinais</span></div></div>`;
   const whyX = `<div class="x-sigwhy">${sub ? `<div class="x-detail">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
