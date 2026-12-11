@@ -560,8 +560,8 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 .pane .mk{letter-spacing:1.2px;}
 /* 8 Dez · melhorias */
 :root{--qual:#ff9f5a;}
-.stamp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}
-.stamp.open{white-space:normal;}
+.stamp{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer;}
+.stamp.open{display:block;-webkit-line-clamp:unset;}
 .golink{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:13px 16px;margin:12px 0;cursor:pointer;}
 .golink .gl-k{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);flex:none;max-width:38%;}
 .golink .gl-v{flex:1;min-width:0;font-size:13.5px;line-height:1.35;color:var(--sub);}
