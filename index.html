@@ -562,6 +562,8 @@ details.tlr>.body{background:var(--card2);border:1px solid var(--line);}
 :root{--qual:#ff9f5a;}
 .stamp{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer;}
 .stamp.open{display:block;-webkit-line-clamp:unset;}
+.stamp-note{display:none;}
+.stamp.open .stamp-note{display:inline;}
 .golink{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:13px 16px;margin:12px 0;cursor:pointer;}
 .golink .gl-k{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);flex:none;max-width:38%;}
 .golink .gl-v{flex:1;min-width:0;font-size:13.5px;line-height:1.35;color:var(--sub);}
@@ -2286,8 +2288,9 @@ try { badgeColor(); } catch (e) {}
 (() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
   const hhmm = hhmmOf;
   const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
-  const stp = String(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota longa é cortada no ecrã)
-  el.textContent = "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)) + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src + (cut < 0 ? "" : stp.slice(cut));
+  const stp = String(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota do treino só aparece ao tocar)
+  el.textContent = "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)) + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
+  if (cut >= 0) { const n = document.createElement("span"); n.className = "stamp-note"; n.textContent = stp.slice(cut); el.appendChild(n); }   // a nota do treino já está nos cartões: só aparece ao tocar
   el.style.color = age >= 1 || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
 setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } catch (e) { console.warn("separadores das Provas", e); } }, 0);
 [renderHoje, renderSemana, renderProvas, renderProgresso, renderSaude].forEach(fn => {
