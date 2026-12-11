@@ -2286,7 +2286,8 @@ try { badgeColor(); } catch (e) {}
 (() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
   const hhmm = hhmmOf;
   const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
-  el.textContent = "Atualizado " + (D.stamp || "—") + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
+  const stp = String(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota longa é cortada no ecrã)
+  el.textContent = "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)) + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src + (cut < 0 ? "" : stp.slice(cut));
   el.style.color = age >= 1 || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
 setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } catch (e) { console.warn("separadores das Provas", e); } }, 0);
 [renderHoje, renderSemana, renderProvas, renderProgresso, renderSaude].forEach(fn => {
