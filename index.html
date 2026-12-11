@@ -2253,7 +2253,9 @@ function applyProvasRows(rows) {
    A última leitura boa fica guardada no telemóvel: o painel desenha logo com ela e atualiza quando a folha responde.
    Cada aplicação parte dos dados de base (resetData), para não acumular restos de leituras anteriores. */
 const CACHE_KEY = "nc-folhas-v1";
-let BASE_D = null, CACHED = null, SHEET_FROM_CACHE = 0, SHEET_FAILED = false;
+let BASE_D = null, CACHED = null, SHEET_FROM_CACHE = 0, SHEET_FAILED = false, SHEET_STALE = "";
+/* aviso de cópia parcial: abas secundárias que falharam e vêm da cópia local (hora da última leitura boa) ou nem isso */
+const hhmmOf = ms => { const d = new Date(ms); return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); };
 function resetData() { SHEET_KEYS = new Set(); const b = JSON.parse(BASE_D); Object.keys(D).forEach(k => delete D[k]); Object.assign(D, b); PLAN.length = 0; }
 function applyAll(src) {
   resetData();
@@ -2267,9 +2269,14 @@ function applyAll(src) {
 function loadSheet() {
   const soft = name => gviz(name).catch(err => { console.warn("Folha " + name + ":", err); return null; });
   return Promise.all([soft("Plano"), gviz("Dashboard"), soft("Provas"), soft("Textos")]).then(([plano, dash, provas, textos]) => {
-    const src = {at: Date.now(), dash, plano: plano || (CACHED && CACHED.plano) || null, provas: provas || (CACHED && CACHED.provas) || null,
+    const now = Date.now(), old = CACHED && CACHED.parts || {}, oldAt = CACHED && CACHED.at || 0;
+    const src = {at: now, dash, plano: plano || (CACHED && CACHED.plano) || null, provas: provas || (CACHED && CACHED.provas) || null,
       textos: textos || (CACHED && CACHED.textos) || null};
-    SHEET_STATUS = "folha (" + applyAll(src) + ")"; SHEET_OK_AT = Date.now(); SHEET_FAILED = false; CACHED = src;
+    const fresh = {Plano: plano, Provas: provas, Textos: textos};
+    src.parts = {};
+    ["Plano", "Provas", "Textos"].forEach(n => { const k = n.toLowerCase(); src.parts[k] = fresh[n] ? now : (src[k] ? (old[k] || oldAt) : 0); });
+    SHEET_STALE = ["Plano", "Provas", "Textos"].filter(n => !fresh[n]).map(n => { const t = src.parts[n.toLowerCase()]; return n + (t ? " em cópia de " + hhmmOf(t) : " indisponível"); }).join(", ");
+    SHEET_STATUS = "folha (" + applyAll(src) + ")"; SHEET_OK_AT = now; SHEET_FAILED = false; CACHED = src;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(src)); } catch (e) { console.warn("Cópia local:", e); }
   }).catch(err => { SHEET_FAILED = true; if (CACHED) { try { applyAll(CACHED); } catch (e) {} } console.warn("Folha:", err); });
 }
@@ -2277,10 +2284,10 @@ function renderAll() {
 document.getElementById("statusBadge").textContent = D.trainingStatus;   // depois de ler a folha (antes ficava sempre o valor embutido)
 try { badgeColor(); } catch (e) {}
 (() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
-  const hhmm = ms => { const d = new Date(ms); return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); };
-  const src = SHEET_OK_AT ? "" : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
+  const hhmm = hhmmOf;
+  const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
   el.textContent = "Atualizado " + (D.stamp || "—") + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
-  el.style.color = age >= 1 || SHEET_FAILED ? "var(--gold)" : ""; })();
+  el.style.color = age >= 1 || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
 setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } catch (e) { console.warn("separadores das Provas", e); } }, 0);
 [renderHoje, renderSemana, renderProvas, renderProgresso, renderSaude].forEach(fn => {
   try { fn(); } catch (err) {
@@ -2293,8 +2300,8 @@ setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } c
 function reload() {
   if (SHEET_BUSY) return Promise.resolve(); SHEET_BUSY = true;
   const before = SHEET_OK_AT;
-  const failed = SHEET_FAILED;
-  return loadSheet().then(() => { SHEET_BUSY = false; if (SHEET_OK_AT !== before || SHEET_FAILED !== failed) renderAll(); });
+  const failed = SHEET_FAILED, stale = SHEET_STALE;
+  return loadSheet().then(() => { SHEET_BUSY = false; if (SHEET_OK_AT !== before || SHEET_FAILED !== failed || SHEET_STALE !== stale) renderAll(); });
 }
 function boot() {
 BASE_D = JSON.stringify(D);
