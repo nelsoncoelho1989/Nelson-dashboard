@@ -1129,9 +1129,9 @@ function verdict() {
     if (!uH && !uR && !uS) lvl = "nd";
     sigInfo = {avg7, balLo, sHrv, sRhr, sSono, n, hrvRhr, sono5, med, rhr, sl, uH, uR, uS};
     const hm = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
-    why.push(!uH ? "HRV semanal sem dado ou sem faixa de hoje (não conta)" : `HRV 7 dias ${avg7} ms ${sHrv ? "<" + balLo + " (sinal)" : "≥" + (balLo ?? "faixa")}`);
+    why.push(!uH ? (avg7 != null ? `HRV 7 dias ${avg7} ms sem faixa válida de hoje (não avaliável, não conta)` : "HRV semanal sem dado de hoje (não conta)") : `HRV 7 dias ${avg7} ms ${sHrv ? "<" + balLo + " (sinal)" : "≥" + (balLo ?? "faixa")}`);
     if (hrv != null && morningFresh()) why.push(`noite ${hrv} ms${low != null && hrv < low ? " (abaixo do limite, contexto)" : ""}`);
-    why.push(!uR ? "FC repouso sem dado ou sem mediana de hoje (não conta)" : `FC repouso ${rhr} bpm ${sRhr ? "≥" + (med + 5) + " (sinal)" : "<" + (med + 5)}`);
+    why.push(!uR ? (rhr != null ? `FC repouso ${rhr} bpm sem mediana válida de hoje (não avaliável, não conta)` : "FC repouso sem dado de hoje (não conta)") : `FC repouso ${rhr} bpm ${sRhr ? "≥" + (med + 5) + " (sinal)" : "<" + (med + 5)}`);
     if (acwr != null) why.push(`ACWR ${acwr} (contexto${acwr > 1.5 ? ", alto" : ""})`);
     why.push(!uS ? "sono sem dado (não conta)" : `sono ${hm(sl)} ${sono5 ? "<5h (sem intensidade)" : sSono ? "<5h30 (sinal)" : "≥5h30"}`);
     criterio = `Critério v5.1: ${n} sinal(is) em 3 (HRV 7 dias, FC repouso, sono). 1 = microajuste; 2 sinais, HRV semanal abaixo da faixa com FC repouso a subir (≥ mediana +3) ou sono <5h = qualidade desce a fácil. A HRV de uma noite, o ACWR, o salto de volume, a Body Battery e a readiness são só contexto. O aquecimento confirma ou corrige.`;
@@ -1310,7 +1310,7 @@ function renderHoje() {
   const dN = new Date(t + "T00:00:00");
   const lightN = v.lvl === "nd" ? "Sem dados" : v.lvl === "ok" ? "Verde" : v.lvl === "am" ? "Amarelo" : "Vermelho";
   const Mt = D.morning && D.morning.asOf === t ? D.morning : null;
-  const miss = [!S.uH ? "HRV de 7 dias" : "", !S.uR ? "FC de repouso" : "", !S.uS ? "sono" : ""].filter(Boolean);
+  const miss = [!S.uH ? (S.avg7 != null ? "HRV de 7 dias (sem faixa válida)" : "HRV de 7 dias") : "", !S.uR ? (S.rhr != null ? "FC de repouso (medida, sem mediana válida)" : "FC de repouso") : "", !S.uS ? "sono" : ""].filter(Boolean);
   const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
   const bbW = Mt && Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), rdy = Mt && Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), acw = numOf(D.acwr);
   let streak = 0; { const d0 = new Date(t + "T00:00:00"); const doneOn = iso => PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0); if (!doneOn(t)) d0.setDate(d0.getDate() - 1); while (doneOn(isoOf(d0)) && streak < 60) { streak++; d0.setDate(d0.getDate() - 1); } }
@@ -1321,22 +1321,22 @@ function renderHoje() {
   if (acw != null && acw > 1.5) contra.push("ACWR " + acw.toFixed(2).replace(".", ",") + " acima de 1,5");
   if (streak >= 7) contra.push(streak + " dias seguidos de treino");
   const conf = miss.length >= 2 ? "baixa" : miss.length === 1 || contra.length ? "média" : "alta";
-  const confWhy = miss.length ? "sem dado de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "3 sinais com dado de hoje";
+  const confWhy = miss.length ? "sem dado válido de hoje: " + miss.join(", ") : contra.length ? "o contexto pede atenção: " + contra.join(" · ") : "3 sinais com dado de hoje";
 
   /* GZI: o detalhe de cada sinal ao tocar (mesmos textos de antes) */
   const med = rhrMedRef(), low = hrvLowRef(), bal = hrvBalRef(), rLim = med == null ? null : med + 5, sl = freshSleep();
   const hmS = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
   const G = "var(--z1)", A = "var(--z3)", R = "var(--z5)", N = "var(--sub)";
-  const hv = D.hrv, rv = med == null ? null : freshRhr(), av = acw;
+  const hv = D.hrv, rvM = freshRhr(), rv = med == null ? null : rvM, av = acw;
   const Mh = Mt && Mt.hrv ? Mt.hrv : null, balH = (Mh && Mh.bal) || bal, h7 = Mh && Mh.avg7 != null && balH ? Mh.avg7 : null;
   const medS = med == null ? "—" : String(med).replace(".", ","), rLimS = rLim == null ? "—" : String(rLim).replace(".", ","), med3S = med == null ? "—" : String(med + 3).replace(".", ",");
   const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
-  const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? "sem dado" : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
+  const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
   const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH ? balH[0] + "–" + balH[1] : "—"} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low ?? "—"}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
-    rhr: `<b>FC de repouso: ${rv ?? "—"} bpm</b>. Mediana dos últimos 28 dias ${medS}. Sinal a partir de ${rLimS} (mediana +5). Mediana +3 (${med3S}) sozinha não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
+    rhr: `<b>FC de repouso: ${rv ?? rvM ?? "—"} bpm</b>${rv == null && rvM != null ? " (sem mediana válida de hoje: não avaliável)" : ""}. Mediana dos últimos 28 dias ${medS}. Sinal a partir de ${rLimS} (mediana +5). Mediana +3 (${med3S}) sozinha não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
     acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
 
@@ -1381,7 +1381,7 @@ function renderHoje() {
   let Rt = `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM</span></div><div class="x-ringrow">
 ${xRing("hrv", pr(h7, 30, 70), hC, h7 ?? "—", "ms", "HRV · 7 dias<br><span style=\"color:" + hC + "\">" + hS + "</span>")}
 ${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br><span style=\"color:" + sC + "\">" + sS + "</span>")}
-${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
+${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? rvM ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
 </div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
 <div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
@@ -1592,7 +1592,7 @@ function saudeTopHTML() {
   const t = todayISO(), Mt = D.morning && D.morning.asOf === t ? D.morning : null;
   const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
   const bal = (Mt && Mt.hrv && Mt.hrv.bal) || hrvBalRef(), h7 = Mt && Mt.hrv && Mt.hrv.avg7 != null && bal ? Mt.hrv.avg7 : null;
-  const med = rhrMedRef(), rLim = med == null ? null : med + 5, rv = med == null ? null : freshRhr(), sl = freshSleep();
+  const med = rhrMedRef(), rLim = med == null ? null : med + 5, rvM = freshRhr(), rv = med == null ? null : rvM, sl = freshSleep();
   const G = "var(--z1)", A = "var(--z3)", R = "var(--z5)", N = "var(--sub)";
   const hmS = h => Math.floor(h) + "h" + String(Math.round((h % 1) * 60)).padStart(2, "0");
   const pr = (x, a, b) => x == null ? 0 : Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
@@ -1603,7 +1603,7 @@ function saudeTopHTML() {
   return `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM · v5.1</span></div><div class="x-ringrow">
 ${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}
 ${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
-${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rv ?? "—", "bpm", "FC repouso")}
+${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rv ?? rvM ?? "—", "bpm", "FC repouso")}
 </div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal ? bal[0] + "–" + bal[1] : "—"} ms · mediana FC 28 dias ${med == null ? "—" : String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
 <div class="x-grid x-two"><div class="x-card"><div class="x-title"><h2>Carga e recuperação</h2><span class="x-muted">contexto · não decide</span></div>
 <div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
