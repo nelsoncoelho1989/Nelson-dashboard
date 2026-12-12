@@ -1172,9 +1172,9 @@ const txRows = (sec, dflt) => (TX[sec] && TX[sec].length) ? TX[sec] : dflt;
 const txOne = (sec, dflt) => { const r = TX[sec]; return r && r.length ? r.map(x => x[1]).filter(Boolean).join(" ") : dflt; };
 /* Texto vindo da folha entra no painel já escapado (&, <, >), porque o desenho usa templates com innerHTML.
    hx escapa um texto; hxDeep percorre objetos e listas (as chaves ficam como estão); unhx desfaz, só para os poucos sítios com textContent. */
-const hx = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const hx = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const hxDeep = v => typeof v === "string" ? hx(v) : Array.isArray(v) ? v.map(hxDeep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, hxDeep(x)])) : v;
-const unhx = t => String(t == null ? "" : t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const unhx = t => String(t == null ? "" : t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 function applyTextosRows(rows) {
   const t = {};
   rows.forEach(r => { const c = r.c || [], sec = cellTxt(c[0]), lab = cellTxt(c[1]), txt = cellTxt(c[2]);
@@ -1550,9 +1550,9 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
     if (notes.length) sec.coach += `<div class="x-card x-coach"><div class="x-title"><h2>${C ? "Notas dos cartões A/B" : "Leitura do treinador"}</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
   sec.cal += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
-    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), pk = planKm(iso), rk = realKm(iso);
+    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), missed = PLAN.some(x => x.iso === iso && x.status === "not_done"), pk = planKm(iso), rk = realKm(iso);
     const lbl = m === "DESCANSO" ? "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
-    return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
+    return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : missed ? "!" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
   }).join("")}</div></div>`;
 
   /* o gráfico dos 7 dias saiu: o calendário acima mostra o mesmo (cada coisa num só sítio) */
@@ -1565,7 +1565,7 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
       return xs.map(x => { const m = modeOf(x), c = isT && x.status !== "done" ? "var(--orange)" : x.status === "done" ? modeColor(m) : "var(--card2)";
         const brd = x.status === "done" || isT ? "var(--bg)" : modeColor(m);
         const kmTxt = x.status === "done" && x.kmReal != null ? f1c(x.kmReal) : String(x.km || "").replace("~", "").replace(".", ",");
-        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
+        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
     }).join("");
   };
   sec.dia += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, false)}</div>`;
@@ -1920,12 +1920,13 @@ D.daily = D.daily || [{"d":"2026-10-21","atl":1110,"ctl":1116,"km":8.4,"min":51,
 function renderProgresso() {
   const pane = document.getElementById("pane-progresso"), P = D.progress;
   if (!P || !P.weeks || !P.weeks.length) { pane.innerHTML = '<div class="card small">Sem dados de progresso.</div>'; return; }
-  const W = P.weeks, last = W[W.length - 1], full = W.slice(0, -1);
+  const W = P.weeks, last = W[W.length - 1];
   const currentWeekStart = (() => { const d = new Date(todayISO() + "T00:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); })();
-  const lastWeekCurrent = last.w === currentWeekStart, lastWeekLabel = lastWeekCurrent ? "esta semana" : "última semana registada · " + last.w.split("-").reverse().join("/");
+  const lastWeekCurrent = last.w === currentWeekStart, full = lastWeekCurrent ? W.slice(0, -1) : W;
+  const lastWeekLabel = lastWeekCurrent ? "esta semana" : "última semana registada · " + last.w.split("-").reverse().join("/");
   /* semana corrente: o sono e a HRV só ficam na folha quando a revisão de domingo fecha a semana; até lá, calcula-se das noites do relatório da manhã */
   { const MN = (D.morning && D.morning.nights) || [], end = new Date(last.w + "T00:00:00"); end.setDate(end.getDate() + 7);
-    const endISO = end.toISOString().slice(0, 10), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
+    const endISO = isoOf(end), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
     const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
     const hs = ns.map(n => n.h).filter(v => v != null), vs = ns.map(n => n.hrv).filter(v => v != null);
     if (last.sl == null && hs.length) { last.sl = Math.round(avg(hs) * 100) / 100; last.lt6 = hs.filter(h => h < 6).length; last.slLive = hs.length; }
@@ -2076,10 +2077,10 @@ function renderProgresso() {
   // Semana
   const t = todayISO(), wk = wkOf(t), end = (() => { const d = new Date(wk + "T00:00:00"); d.setDate(d.getDate() + 6); return isoOf(d); })();
   const wkAll = PLAN.filter(x => x.iso >= wk && x.iso <= end && !/DESCANSO/i.test(x.code)), wkS = wkAll.filter((x, i, a) => a.findIndex(y => y.iso === x.iso) === i || x.status === "done"), due = wkS.filter(x => x.iso <= t), done = due.filter(x => x.status === "done");
-  const pend = due.length - done.length;
-  out.push(card("Semana", `${done.length}/${wkS.length} <small>sessões feitas na semana</small>`, pend ? `${pend} por registar até hoje` : "em dia até hoje",
-    `<div class="pg-dots">${wkS.map(x => `<span style="background:${x.status === "done" ? "var(--teal)" : x.iso <= t ? "var(--orange)" : "var(--dim)"}"></span>`).join("")}</div>`,
-    `<table class="pg-tab">${wkAll.map(x => `<tr><td>${x.day || x.iso}</td><td>${x.code}</td><td>${x.status === "done" ? "✓" : x.iso <= t ? "por registar" : "planeada"}</td></tr>`).join("")}</table>`));
+  const missed = due.filter(x => x.status === "not_done").length, pend = due.filter(x => x.status === "planned").length;
+  out.push(card("Semana", `${done.length}/${wkS.length} <small>sessões feitas na semana</small>`, [missed ? `${missed} não realizadas` : "", pend ? `${pend} sem registo até hoje` : ""].filter(Boolean).join(" · ") || "em dia até hoje",
+    `<div class="pg-dots">${wkS.map(x => `<span style="background:${x.status === "done" ? "var(--teal)" : x.status === "not_done" ? "var(--qual)" : x.iso <= t ? "var(--orange)" : "var(--dim)"}"></span>`).join("")}</div>`,
+    `<table class="pg-tab">${wkAll.map(x => `<tr><td>${x.day || x.iso}</td><td>${x.code}</td><td>${x.status === "done" ? "✓" : x.status === "not_done" ? "não realizado" : x.iso <= t ? "sem registo" : "planeada"}</td></tr>`).join("")}</table>`));
 
   // Sequência
   // valor-base da revisão semanal (99 na semana de 16 Nov) + semanas seguintes com Km real > 0 na folha Plano; a semana corrente conta quando já tem corrida
@@ -2195,7 +2196,7 @@ function morningHTML() {
   /* treino de hoje */
   const cur = typeof PLAN !== "undefined" ? PLAN.find(x => x.iso === M.asOf) : null;
   if (false && cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
-  if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${String(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("")}</div></details>`;
+  if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${l}</p>`).join("")}</div></details>`;
   return h;
 }
 
@@ -2291,12 +2292,19 @@ function applySheetRows(rows) {
    Corre antes das linhas S. da aba Dashboard, que continuam a ganhar. */
 function gviz(sheet) {
   const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheet) + "&t=" + Date.now();
-  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000));
-  return Promise.race([fetch(url, {cache: "no-store"}).then(r => r.text()), timeout]).then(txt => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  return fetch(url, {cache: "no-store", signal: controller.signal}).then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  }).then(txt => {
     const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
     if (j.status !== "ok") throw new Error(j.status);
     return j.table.rows || [];
-  });
+  }).catch(err => {
+    if (err && err.name === "AbortError") throw new Error("timeout");
+    throw err;
+  }).finally(() => clearTimeout(timer));
 }
 const cellTxt = c => !c ? "" : c.f != null ? String(c.f).trim() : c.v == null ? "" : String(c.v).trim();
 function planoISO(c) {
@@ -2315,8 +2323,9 @@ function applyPlanoRows(rows) {
     const rest = /descanso/i.test(st) || /descanso/i.test(tipo) || /^DESCANSO/i.test(code);
     const mode = rest ? "DESCANSO" : /prova/i.test(tipo) ? "PROVA" : /pacer/i.test(tipo) || /^PACER/i.test(code) ? "PACER" : /teste/i.test(tipo) ? "TESTE"
       : /f[áa]cil|recupera/i.test(tipo) ? "FÁCIL" : "QUALIDADE";
-    const STATUS_DONE = ["feito", "feito (reduzido)", "alterado", "descanso"];   // lista fechada, por igualdade: qualquer outro estado (ex. "Não feito") fica planeado
-    const status = STATUS_DONE.includes(st.trim()) ? "done" : "planned";
+    const STATUS_DONE = ["feito", "feito (reduzido)", "feito (não como prescrito)", "feito (nao como prescrito)", "alterado", "descanso"];
+    const STATUS_NOT_DONE = ["não feito", "nao feito", "não realizado", "nao realizado"];
+    const status = STATUS_DONE.includes(st.trim()) ? "done" : STATUS_NOT_DONE.includes(st.trim()) ? "not_done" : "planned";
     const ok = v => v && v !== "—" && v !== "-";
     const km = hx(cellTxt(c[5]).replace(",", ".")), ritmo = hx(cellTxt(c[6])), fc = hx(cellTxt(c[7]));
     const nFull = cellTxt(c[13]), nota = hx((nFull.match(/^.{1,160}?[.!?](?=\s|$)/) || [nFull.length > 160 ? nFull.slice(0, 157) + "…" : nFull])[0]);   // 1.ª frase (a nota da folha pode ser a análise inteira)
