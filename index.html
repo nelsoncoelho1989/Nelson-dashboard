@@ -1709,7 +1709,7 @@ function saudeTopHTML() {
   const pr = (x, a, b) => x == null ? 0 : Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
   const ring = (p, c, big, unit, lab) => `<div class="x-ringbox"><div class="x-ring" style="--p:${p.toFixed(0)};--c:${c}"><div class="x-ringin"><b>${big}</b><small>${unit}</small></div></div><div class="x-ringlabel">${lab}</div></div>`;
   const F = (D.feel || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), lf = F[F.length - 1];
-  const rdy = !Mt ? null : Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), bb = !Mt ? null : Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), acw = Mt ? numOf(D.acwr) : null;
+  const acw = Mt ? numOf(D.acwr) : null;
   const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
   return `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM · v5.1</span></div><div class="x-ringrow">
 ${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}

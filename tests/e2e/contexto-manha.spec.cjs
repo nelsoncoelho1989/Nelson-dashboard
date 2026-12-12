@@ -72,4 +72,5 @@ test("Saúde, sem D.morning: sem relatório e sem Bateria nem Prontidão", async
   expect(t).toMatch(/Sem relatório da manhã/);
   expect(temNumero(t, 94) || temNumero(t, 26)).toBe(false);
   expect(temNumero(t, MORN.bb.wake)).toBe(false);
+  expect(temNumero(t, MORN.ready.score), "Prontidão do relatório não aparece sem D.morning").toBe(false);
 });
