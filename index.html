@@ -1082,10 +1082,15 @@ const GOAL = {txt:"sub-40:00 nos 10 km", targetS:2400, bestS:2386, bestTxt:"39:4
 let TX = {};
 const txRows = (sec, dflt) => (TX[sec] && TX[sec].length) ? TX[sec] : dflt;
 const txOne = (sec, dflt) => { const r = TX[sec]; return r && r.length ? r.map(x => x[1]).filter(Boolean).join(" ") : dflt; };
+/* Texto vindo da folha entra no painel já escapado (&, <, >), porque o desenho usa templates com innerHTML.
+   hx escapa um texto; hxDeep percorre objetos e listas (as chaves ficam como estão); unhx desfaz, só para os poucos sítios com textContent. */
+const hx = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const hxDeep = v => typeof v === "string" ? hx(v) : Array.isArray(v) ? v.map(hxDeep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, hxDeep(x)])) : v;
+const unhx = t => String(t == null ? "" : t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 function applyTextosRows(rows) {
   const t = {};
   rows.forEach(r => { const c = r.c || [], sec = cellTxt(c[0]), lab = cellTxt(c[1]), txt = cellTxt(c[2]);
-    if (!sec || (!lab && !txt) || /^sec[çc][ãa]o$/i.test(sec)) return; (t[sec] = t[sec] || []).push([lab, txt]); });
+    if (!sec || (!lab && !txt) || /^sec[çc][ãa]o$/i.test(sec)) return; (t[sec] = t[sec] || []).push([hx(lab), hx(txt)]); });
   TX = t; return Object.keys(t).length;
 }
 
@@ -2005,7 +2010,7 @@ document.addEventListener("click", ev => { const el = ev.target.closest("[data-p
 /* ===== Relatório da manhã · dados: D.morning (escrito pelo check matinal, 6h50) ===== */
 function mrHTML() {
   const M = D.morning; if (!M || !M.text || !M.text.length) return "";
-  const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const esc = x => String(x);   // D.morning vem da folha já escapado (hxDeep)
   const today = M.asOf === todayISO(), vc = {CUMPRIR: "var(--z1)", MICROAJUSTAR: "var(--z3)", BAIXAR: "var(--z5)"}[M.verdict] || "var(--text)";
   const d = M.asOf ? M.asOf.slice(8) + "/" + M.asOf.slice(5, 7) : "";
   return `<details class="mr"${today ? " open" : ""}><summary><div><div class="mk">Relatório da manhã${today ? "" : " · " + d + " (não é de hoje)"}</div>
@@ -2153,7 +2158,7 @@ function applySheetRows(rows) {
   rows.forEach(r => {
     const key = String(r[0] || "").trim(), raw = r[1];
     if (!key || raw === null || raw === undefined || raw === "") return;
-    let val; try { val = JSON.parse(raw); } catch (e) { console.warn("Folha: JSON inválido em", key); return; }
+    let val; try { val = hxDeep(JSON.parse(raw)); } catch (e) { console.warn("Folha: JSON inválido em", key); return; }
     if (key.startsWith("D.")) { D[key.slice(2)] = val; SHEET_KEYS.add(key.slice(2)); n++; return; }
     if (key.startsWith("S.")) {
       const [iso, ...rest] = key.slice(2).split("."), code = rest.join(".");
@@ -2203,13 +2208,13 @@ function applyPlanoRows(rows) {
     const STATUS_DONE = ["feito", "feito (reduzido)", "alterado", "descanso"];   // lista fechada, por igualdade: qualquer outro estado (ex. "Não feito") fica planeado
     const status = STATUS_DONE.includes(st.trim()) ? "done" : "planned";
     const ok = v => v && v !== "—" && v !== "-";
-    const km = cellTxt(c[5]).replace(",", "."), ritmo = cellTxt(c[6]), fc = cellTxt(c[7]);
-    const nFull = cellTxt(c[13]), nota = (nFull.match(/^.{1,160}?[.!?](?=\s|$)/) || [nFull.length > 160 ? nFull.slice(0, 157) + "…" : nFull])[0];   // 1.ª frase (a nota da folha pode ser a análise inteira)
-    const real = [cellTxt(c[8]) && cellTxt(c[8]) !== "0" ? cellTxt(c[8]) + " km" : "", cellTxt(c[9]), cellTxt(c[10]),
-      ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · ");
+    const km = cellTxt(c[5]).replace(",", "."), ritmo = hx(cellTxt(c[6])), fc = hx(cellTxt(c[7]));
+    const nFull = cellTxt(c[13]), nota = hx((nFull.match(/^.{1,160}?[.!?](?=\s|$)/) || [nFull.length > 160 ? nFull.slice(0, 157) + "…" : nFull])[0]);   // 1.ª frase (a nota da folha pode ser a análise inteira)
+    const real = hx([cellTxt(c[8]) && cellTxt(c[8]) !== "0" ? cellTxt(c[8]) + " km" : "", cellTxt(c[9]), cellTxt(c[10]),
+      ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · "));
     const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
     const kmPlan = num(cellTxt(c[5])), kmReal = status === "done" ? (num(cellTxt(c[8])) ?? 0) : null;
-    const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : code;   // sessão planeada trocada por descanso: o dia passa a descanso
+    const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : hx(code);   // sessão planeada trocada por descanso: o dia passa a descanso
     const same = PLAN.filter(x => x.iso === iso && x.code === restCode);
     if (same.length) {
       same.forEach(x => {
@@ -2223,7 +2228,7 @@ function applyPlanoRows(rows) {
       for (let i = PLAN.length - 1; i >= 0; i--) if (PLAN[i].iso === iso) PLAN.splice(i, 1);
       const icon = svgIcon(mode === "DESCANSO" ? "rest" : mode === "PROVA" ? "race" : mode === "PACER" ? "pacer" : mode === "TESTE" ? "test"
         : mode === "FÁCIL" ? (/^REC/i.test(code) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "hill" : "qual");
-      const d = new Date(iso + "T00:00:00"), dia = cellTxt(c[1]) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
+      const d = new Date(iso + "T00:00:00"), dia = hx(cellTxt(c[1])) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
       PLAN.push({day: dia + " " + d.getDate(), iso, code: restCode, km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, status, icon, mode, ritmo, fc, nota,
         detail: Object.assign({ritmo, fc}, status === "done" && real ? {real} : {})});
     }
@@ -2244,8 +2249,8 @@ function applyProvasRows(rows) {
     const cls = /\bA\)|Prova A\b/.test(prio) ? "A" : /\bC\)|compromisso/i.test(prio) ? "C" : /\bB\)|Prova B\b/.test(prio) ? "B" : null;
     const d = new Date(iso + "T00:00:00");
     out.push({dateISO: iso, date: String(d.getDate()).padStart(2, "0") + " " + MES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""),
-      name, prio: prio || "", cls, off, trofeu: /trof[ée]u sintra/i.test(name),
-      dist: [cellTxt(c[2]), perfil && perfil !== "-" ? perfil : "", cut(cellTxt(c[6]), 180)].filter(Boolean).join(" · "),
+      name: hx(name), prio: hx(prio || ""), cls, off, trofeu: /trof[ée]u sintra/i.test(name),
+      dist: hx([cellTxt(c[2]), perfil && perfil !== "-" ? perfil : "", cut(cellTxt(c[6]), 180)].filter(Boolean).join(" · ")),
       col: off ? "var(--dim)" : cls === "A" ? "#FF5422" : cls === "B" ? "#2FB67C" : cls === "C" ? "#F5A623" : "#9B59FF"});
   });
   if (out.length) D.races = out.sort((a, b) => a.dateISO < b.dateISO ? -1 : 1);
@@ -2283,12 +2288,12 @@ function loadSheet() {
   }).catch(err => { SHEET_FAILED = true; if (CACHED) { try { applyAll(CACHED); } catch (e) {} } console.warn("Folha:", err); });
 }
 function renderAll() {
-document.getElementById("statusBadge").textContent = D.trainingStatus;   // depois de ler a folha (antes ficava sempre o valor embutido)
+document.getElementById("statusBadge").textContent = unhx(D.trainingStatus);   // depois de ler a folha (antes ficava sempre o valor embutido)
 try { badgeColor(); } catch (e) {}
 (() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
   const hhmm = hhmmOf;
   const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
-  const stp = String(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota do treino só aparece ao tocar)
+  const stp = unhx(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota do treino só aparece ao tocar)
   el.textContent = "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)) + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
   if (cut >= 0) { const n = document.createElement("span"); n.className = "stamp-note"; n.textContent = stp.slice(cut); el.appendChild(n); }   // a nota do treino já está nos cartões: só aparece ao tocar
   el.style.color = age >= 1 || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
