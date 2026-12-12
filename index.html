@@ -1766,10 +1766,11 @@ ${al.length ? sec("Elevação", rlChart(e, "a", {col: "#66665f", fmt: v => Math.
   let pg = document.getElementById("rl-page"); if (!pg) { pg = document.createElement("div"); pg.id = "rl-page"; document.body.appendChild(pg); }
   pg.innerHTML = h; pg.scrollTop = 0; pg.classList.add("on"); document.body.classList.add("rl-open");
 }
+/* Leaflet 1.9.4 alojado no próprio site (vendor/leaflet, BSD-2): deixa de depender de um site externo para carregar código */
 function rlLeaflet() {
   if (window.L && window.L.map) return Promise.resolve();
-  return new Promise((ok, ko) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
-    const s = document.createElement("script"); s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  return new Promise((ok, ko) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "vendor/leaflet/leaflet.css"; document.head.appendChild(c);
+    const s = document.createElement("script"); s.src = "vendor/leaflet/leaflet.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
 }
 function rlMap(i) {
   const e = window.__rlCur || rlAll()[i], box = document.getElementById("rl-map"); if (!e || !box) return;
