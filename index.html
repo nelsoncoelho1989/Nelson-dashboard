@@ -2410,7 +2410,7 @@ function loadSheet() {
 function renderAll() {
 document.getElementById("statusBadge").textContent = unhx(D.trainingStatus);   // depois de ler a folha (antes ficava sempre o valor embutido)
 try { badgeColor(); } catch (e) {}
-(() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(D.stampISO + "T00:00:00")) / 86400000);
+(() => { const el = document.getElementById("stamp"); const age = Math.round((new Date(todayISO() + "T00:00:00") - new Date(String(D.stampISO).slice(0, 10) + "T00:00:00")) / 86400000);
   const hhmm = hhmmOf;
   const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
   const stp = unhx(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota do treino só aparece ao tocar)
