@@ -57,3 +57,15 @@ test("carimbo: avisa a partir de 1 dia de atraso, não avisa no próprio dia nem
   expect(await carimbo("2026-12-09")).toMatch(/dados de há 3 dias/);
   expect(await carimbo("2026-12-20")).not.toMatch(/dados de há/);
 });
+
+// A folha real escreve D.stampISO com hora ("2026-12-12T12:40"): o aviso tem de funcionar com esse formato.
+test("carimbo: D.stampISO com hora também avisa quando os dados são antigos", async ({ page }) => {
+  const carimbo = async stampISO => {
+    await openDashboard(page, { now: "2026-12-12T18:30:00", semSessoes: true, dash: { "D.stampISO": stampISO } });
+    return (await page.locator("#stamp").textContent()).replace(/\s+/g, " ");
+  };
+  expect(await carimbo("2026-12-12T12:40")).not.toMatch(/dados de há/);
+  expect(await carimbo("2026-12-11T12:40")).toMatch(/dados de há 1 dia\b/);
+  expect(await carimbo("2026-12-09T12:40")).toMatch(/dados de há 3 dias/);
+  expect(await carimbo("2026-12-20T12:40")).not.toMatch(/dados de há/);
+});
