@@ -954,6 +954,82 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 #pane-hoje .x-mrow small{display:block;margin-top:4px;font-size:11px;font-weight:600;opacity:.7}
 #pane-hoje details.x-sess[data-mode="DESCANSO"] .x-mrow{border-top-color:var(--line)}
 #pane-hoje details.x-sess[data-mode="DESCANSO"] .x-mrow>div+div{border-left-color:var(--line)}
+
+/* A2 · Semana — camada exclusivamente visual (12 Dez 2026) */
+#pane-semana .wh{
+  position:relative;overflow:hidden;
+  padding:22px 20px 18px;
+  background:radial-gradient(110% 100% at 100% 0%,#ff76281c,transparent 58%),var(--panel);
+  border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:0 12px 30px #00000020;
+}
+#pane-semana .wh .eb{color:var(--orange);font-size:11px;letter-spacing:1.35px}
+#pane-semana .wh .big{font-size:clamp(48px,12vw,64px);line-height:.98;margin:13px 0 5px}
+#pane-semana .wh .big small{font-size:clamp(18px,4.5vw,24px);font-weight:650;color:var(--sub)}
+#pane-semana .wh .lb{font-size:12px;line-height:1.5;margin:5px 0 13px}
+#pane-semana .wh .pbar{height:9px;border-radius:99px;background:#26383e;overflow:hidden}
+#pane-semana .wh .pbar i{border-radius:99px;background:linear-gradient(90deg,var(--orange),#ffb16e)}
+#pane-semana .wh .trio{gap:9px;margin-top:16px}
+#pane-semana .wh .trio div{min-width:0;padding:12px 10px;background:#0d191e;border:1px solid #2b3c43;border-radius:13px}
+#pane-semana .wh .trio small{font-size:10px;letter-spacing:.8px;line-height:1.3}
+#pane-semana .wh .trio b{font-size:clamp(20px,5vw,27px);margin-top:6px;white-space:nowrap}
+#pane-semana .wh .trio em{font-size:11px;line-height:1.35}
+#pane-semana .wh .dist{height:9px;margin-top:17px;border-radius:99px}
+#pane-semana .wh .dist-l{gap:12px;font-size:11px;line-height:1.4;margin-top:8px}
+#pane-semana .wh .dist-l span:last-child{text-align:right}
+#pane-semana .x-card,#pane-semana .pn{border-radius:var(--r);border-color:var(--border)}
+#pane-semana .x-card{padding:17px 16px;margin-bottom:14px}
+#pane-semana .x-title{align-items:center;margin-bottom:14px}
+#pane-semana .x-title h2{font-size:16px;letter-spacing:-.01em}
+#pane-semana .x-tag{letter-spacing:.9px}
+#pane-semana .x-calendar{gap:7px}
+#pane-semana .x-calday{min-width:0;padding:11px 3px 9px;border-radius:13px;background:#0d191e;border-color:#263941}
+#pane-semana .x-calday b{font-size:10px;line-height:1.45;color:var(--sub)}
+#pane-semana .x-calday small{font-size:10px;line-height:1.35;margin-top:5px}
+#pane-semana .x-calday strong{font-size:18px;line-height:1.1;margin:8px 0 5px}
+#pane-semana .x-calday.x-active{background:#ff762814;border-color:var(--orange);box-shadow:inset 0 0 0 1px #ff762822}
+#pane-semana .sh{margin:28px 2px 12px}
+#pane-semana .sh h2{font-size:18px}
+#pane-semana .pn.tl{padding:17px 15px}
+#pane-semana .tlr>summary{padding-bottom:16px}
+#pane-semana .tlr>summary .d b{font-size:23px}
+#pane-semana .tlr>summary .c .t{font-size:14.5px}
+#pane-semana .tlr>summary .c .s{font-size:12px;line-height:1.4}
+#pane-semana .tlr>summary .km{font-size:18px}
+#pane-semana .pn:not(.tl) .vol{height:148px;gap:8px;margin-top:14px}
+#pane-semana .pn:not(.tl) .vol .p{max-width:42px}
+#pane-semana .pn:not(.tl) .vol .p i{left:16%;right:16%;border-radius:6px 6px 2px 2px}
+#pane-semana .pn:not(.tl) .vol .v{font-size:12px}
+#pane-semana .pn:not(.tl) .vol .w{font-size:10.5px}
+#pane-semana details:not(.tlr){border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:12px 0}
+#pane-semana details:not(.tlr)>summary{padding:14px 16px;font-size:13px}
+#pane-semana details:not(.tlr)>.body{padding:14px 14px 4px}
+@media(max-width:420px){
+ #pane-semana .wh{padding:19px 15px 16px}
+ #pane-semana .wh .trio{gap:6px}
+ #pane-semana .wh .trio div{padding:10px 7px}
+ #pane-semana .wh .trio small{font-size:9px;letter-spacing:.5px}
+ #pane-semana .wh .trio em{font-size:10px}
+ #pane-semana .x-calendar{gap:4px}
+ #pane-semana .x-calday{padding:9px 1px 8px;border-radius:10px}
+ #pane-semana .x-calday b{font-size:9px}
+ #pane-semana .x-calday small{font-size:9px}
+ #pane-semana .x-calday strong{font-size:16px}
+ #pane-semana .pn.tl{padding:14px 11px}
+}
+@media(min-width:701px){
+ #pane-semana .wh{padding:26px 26px 22px}
+ #pane-semana .x-calendar{gap:10px}
+ #pane-semana .x-calday{padding:14px 6px 12px}
+ #pane-semana .pn:not(.tl) .vol{height:170px}
+}
+
+
+/* ===== Semana · sub-separadores (12 Dez 2026) — só apresentação ===== */
+#pane-semana .sem-tabs{display:flex;gap:6px;margin:14px 0 12px;padding:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px}
+#pane-semana .sem-tabs button{flex:1;min-width:0;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+#pane-semana .sem-tabs button.on{background:var(--orange);color:#111}
+#pane-semana .sem-pane[hidden]{display:none}
 </style>
 </head>
 
@@ -1436,6 +1512,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
 }
 
 /* ===== SEMANA · plano vs feito, volume, intensidade, desvios ===== */
+let semTab = "cal";
 function renderSemana() {
   const p = document.getElementById("pane-semana");
   const t = todayISO();
@@ -1458,20 +1535,21 @@ function renderSemana() {
 <div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Faltam</small><b>${f1c(remain)}</b><em>km planeados</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
+  const sec = {cal: "", coach: "", dia: "", vol: ""};
 
   /* notas do treinador: o que nas regras A/B não é da sessão (semana, contexto, outros dias) */
   { const by = new Map(); PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNow[6]).sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a) && String(a[1] || "").trim()).forEach(a => by.set(String(a[0]).trim().toLowerCase(), [a[0], a[1], x]))); const C = D.coach && D.coach.d && D.coach.d >= wkNow[0] ? D.coach : null; if (C && C.semana) by.delete("semana"); const notes = [...by.values()];
     if (C) { const esc = v => String(v == null ? "" : v); const vc = /acima|abaixo|falh/i.test(C.veredicto || "") ? "var(--qual)" : "var(--teal)";
-      html += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">DEPOIS DE ${dayLab(C.d).join(" ").toUpperCase()}</span></div>
+      sec.coach += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">DEPOIS DE ${dayLab(C.d).join(" ").toUpperCase()}</span></div>
 <div class="co-s"><b>${esc(C.sess)}</b>${C.veredicto ? `<span class="co-v" style="background:${vc}">${esc(C.veredicto)}</span>` : ""}</div>
 <div class="co-3">${[["Planeado", C.plan], ["Prescrito", C.presc], ["Feito", C.feito]].filter(r => r[1]).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join("")}</div>
 ${C.leitura ? `<div class="co-l">${esc(C.leitura)}</div>` : ""}
 ${(C.proximos || []).length ? `<h3 class="co-h">Próximos treinos</h3><div class="co-n">${C.proximos.map(r => `<div><span class="co-d">${esc(r[0])}</span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>` : ""}
 ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</div>` : ""}
 <div class="ru-src" style="margin-top:10px">Escrita a ${dayLab(C.asOf || C.d).join(" ")} depois do treino. Dá indicações; o plano só muda com decisão tua.</div></div>`; }
-    if (notes.length) html += `<div class="x-card x-coach"><div class="x-title"><h2>${C ? "Notas dos cartões A/B" : "Leitura do treinador"}</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
+    if (notes.length) sec.coach += `<div class="x-card x-coach"><div class="x-title"><h2>${C ? "Notas dos cartões A/B" : "Leitura do treinador"}</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
-  html += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
+  sec.cal += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
     const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), pk = planKm(iso), rk = realKm(iso);
     const lbl = m === "DESCANSO" ? "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
     return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
@@ -1490,18 +1568,28 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
         return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
     }).join("");
   };
-  html += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, false)}</div>`;
+  sec.dia += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, false)}</div>`;
   const kN = weekKm(wkNext[0]), nItems = PLAN.filter(x => wkNext.includes(x.iso));
-  if (nItems.length) html += `<details><summary>Próxima semana · ${f1c(kN.plan || nItems.reduce((a, x) => a + kmPlanOf(x), 0))} km planeados</summary><div class="body tl">${timeline(wkNext, false)}</div></details>`;
+  if (nItems.length) sec.dia += `<details><summary>Próxima semana · ${f1c(kN.plan || nItems.reduce((a, x) => a + kmPlanOf(x), 0))} km planeados</summary><div class="body tl">${timeline(wkNext, false)}</div></details>`;
 
   /* volume semanal: Km real da folha Plano (barra) e Km alvo (tracejado) */
   const wl = [];
   for (let i = 9; i >= 0; i--) { const d = new Date(wkNow[0] + "T00:00:00"); d.setDate(d.getDate() - 7 * i); const kk = weekKm(isoOf(d));
     if (kk.has || kk.plan) wl.push({w: d.getDate() + "/" + (d.getMonth() + 1), km: Math.round(kk.real * 10) / 10, target: kk.plan ? Math.round(kk.plan * 10) / 10 : null, cur: i === 0}); }
   const maxLoad = Math.max(1, ...wl.map(w => Math.max(w.km, w.target || 0)));
-  if (wl.length) html += `<div class="sh"><h2>Volume</h2><span>últimas ${wl.length} semanas · km</span></div><div class="pn"><div class="vol">${wl.map(w => `<div><div class="v" style="color:${w.cur ? "var(--orange)" : "var(--text)"}">${String(w.km).replace(".", ",")}</div><div class="p"><i style="height:${(w.km / maxLoad * 100).toFixed(1)}%;background:${w.cur ? "var(--orange)" : "#3A4352"}"></i>${w.target ? `<u style="bottom:${(w.target / maxLoad * 100).toFixed(1)}%"></u>` : ""}</div><div class="w">${w.w}</div></div>`).join("")}</div><div class="small" style="margin-top:10px"><span style="color:var(--gold)">- -</span> Km alvo da semana na folha Plano · barra = Km real (semanas de segunda a domingo)</div></div>`;
+  if (wl.length) sec.vol += `<div class="sh"><h2>Volume</h2><span>últimas ${wl.length} semanas · km</span></div><div class="pn"><div class="vol">${wl.map(w => `<div><div class="v" style="color:${w.cur ? "var(--orange)" : "var(--text)"}">${String(w.km).replace(".", ",")}</div><div class="p"><i style="height:${(w.km / maxLoad * 100).toFixed(1)}%;background:${w.cur ? "var(--orange)" : "#3A4352"}"></i>${w.target ? `<u style="bottom:${(w.target / maxLoad * 100).toFixed(1)}%"></u>` : ""}</div><div class="w">${w.w}</div></div>`).join("")}</div><div class="small" style="margin-top:10px"><span style="color:var(--gold)">- -</span> Km alvo da semana na folha Plano · barra = Km real (semanas de segunda a domingo)</div></div>`;
+  /* sub-separadores da Semana (12 Dez): só apresentação; o resumo fica sempre visível */
+  const stabs = [["cal", "Calendário"], ["coach", "Treinador"], ["dia", "Dia a dia"], ["vol", "Volume"]].filter(([k]) => sec[k]);
+  if (!sec[semTab]) semTab = stabs.length ? stabs[0][0] : "cal";
+  html += `<div class="sem-tabs">${stabs.map(([k, l]) => `<button type="button" class="${k === semTab ? "on" : ""}" data-semtab="${k}">${l}</button>`).join("")}</div>` + stabs.map(([k]) => `<div class="sem-pane" data-sempane="${k}"${k === semTab ? "" : " hidden"}>${sec[k]}</div>`).join("");
   p.innerHTML = html;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-semtab]"); if (!b) return;
+  semTab = b.dataset.semtab; const p = document.getElementById("pane-semana");
+  p.querySelectorAll("[data-semtab]").forEach(x => x.classList.toggle("on", x === b));
+  p.querySelectorAll("[data-sempane]").forEach(x => { x.hidden = x.dataset.sempane !== semTab; });
+});
 
 /* Troféu Sintra e Marcas: desenhados no separador Provas (antes o Progresso escrevia-os lá dentro) */
 function trofeuMarcasHTML() {
