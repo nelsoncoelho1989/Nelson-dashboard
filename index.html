@@ -1428,11 +1428,11 @@ function renderHoje() {
   const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
   const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
   const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
-  const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
+  const DY = D.daily || [], dailyLatest = DY.reduce((m, x) => x.d && x.d > m ? x.d : m, ""), dailyAge = dailyLatest ? Math.floor((new Date(t + "T00:00:00") - new Date(dailyLatest + "T00:00:00")) / 864e5) : Infinity, dailyFresh = dailyAge >= 0 && dailyAge <= 2, last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH ? balH[0] + "–" + balH[1] : "—"} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low ?? "—"}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
     rhr: `<b>FC de repouso: ${rv ?? rvM ?? "—"} bpm</b>${rv == null && rvM != null ? " (sem mediana válida de hoje: não avaliável)" : ""}. Mediana dos últimos 28 dias ${medS}. Sinal a partir de ${rLimS} (mediana +5). Mediana +3 (${med3S}) sozinha não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${!dailyFresh ? "<br>⚠ Dados diários desatualizados" + (dailyLatest ? " · último registo " + dailyLatest.slice(8) + "/" + dailyLatest.slice(5, 7) : " · sem registos") + "; os últimos 7 dias abaixo não representam a situação atual." : ""}${last7 ? "<br>Últimos 7 dias" + (!dailyFresh ? " (último registo disponível)" : "") + ": " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
 
   const wkN = (() => { const d = new Date(t + "T00:00:00"); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); })();
@@ -1486,7 +1486,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
-  const pK = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
+  const pK = iso => planOfDay(iso).reduce((sum, x) => sum + kmPlanOf(x), 0);
   const rK = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   const plan = kw.plan || D.weekTarget || 0, pct = plan ? Math.round(kw.real / plan * 100) : 0;
   const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
@@ -1520,11 +1520,11 @@ function renderSemana() {
   const k = weekKm(wkNow[0]);
   const itemsNow = PLAN.filter(x => wkNow.includes(x.iso));
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
-  const planKm = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
+  const planKm = iso => planOfDay(iso).reduce((sum, x) => sum + kmPlanOf(x), 0);
   const realKm = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   const plan = k.plan || wkNow.reduce((a, iso) => a + planKm(iso), 0), real = k.real;
   const pDays = wkNow.filter(iso => planOfDay(iso).length), doneDays = wkNow.filter(iso => PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0));
-  let easy = 0, hard = 0; wkNow.forEach(iso => { const ps = planOfDay(iso); if (!ps.length) return; const x = ps[0]; if (isHard(modeOf(x))) hard += planKm(iso); else easy += planKm(iso); });
+  let easy = 0, hard = 0; wkNow.forEach(iso => { planOfDay(iso).forEach(x => { const km = kmPlanOf(x); if (isHard(modeOf(x))) hard += km; else easy += km; }); });
   const remain = Math.max(0, plan - real);
   /* D.weekLabel só vale na semana a que se refere ("Semana NN" = semana ISO de hoje); senão, fica o rótulo genérico */
   const wkNo = (() => { const t = new Date(wkNow[3] + "T12:00:00"), y0 = new Date(t.getFullYear(), 0, 1); return Math.ceil((Math.floor((t - y0) / 864e5) + 1) / 7); })();
@@ -1921,6 +1921,8 @@ function renderProgresso() {
   const pane = document.getElementById("pane-progresso"), P = D.progress;
   if (!P || !P.weeks || !P.weeks.length) { pane.innerHTML = '<div class="card small">Sem dados de progresso.</div>'; return; }
   const W = P.weeks, last = W[W.length - 1], full = W.slice(0, -1);
+  const currentWeekStart = (() => { const d = new Date(todayISO() + "T00:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); })();
+  const lastWeekCurrent = last.w === currentWeekStart, lastWeekLabel = lastWeekCurrent ? "esta semana" : "última semana registada · " + last.w.split("-").reverse().join("/");
   /* semana corrente: o sono e a HRV só ficam na folha quando a revisão de domingo fecha a semana; até lá, calcula-se das noites do relatório da manhã */
   { const MN = (D.morning && D.morning.nights) || [], end = new Date(last.w + "T00:00:00"); end.setDate(end.getDate() + 7);
     const endISO = end.toISOString().slice(0, 10), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
@@ -1949,9 +1951,12 @@ function renderProgresso() {
 
   // ===== Esta semana: anéis + dias (toca num dia) =====
   const DY = D.daily || [], dOf = iso => DY.find(x => x.d === iso), today = todayISO();
+  const dailyLatest = DY.reduce((m, x) => x.d && x.d > m ? x.d : m, "");
+  const dailyAge = dailyLatest ? Math.floor((new Date(today + "T00:00:00") - new Date(dailyLatest + "T00:00:00")) / 864e5) : Infinity;
+  const dailyFresh = dailyAge >= 0 && dailyAge <= 2;
   const wk0 = wkOf(today), wDays = [...Array(7)].map((_, i) => { const d = new Date(wk0 + "T00:00:00"); d.setDate(d.getDate() + i); return isoOf(d); });
   const planOf = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code));
-  const pKm = wDays.reduce((a, iso) => { const p = planOf(iso); return a + (p.length ? Math.max(...p.map(x => parseFloat(x.km) || 0)) : 0); }, 0);
+  const pKm = wDays.reduce((a, iso) => a + planOf(iso).reduce((sum, x) => sum + (x.kmPlan != null ? x.kmPlan : (parseFloat(String(x.km || "").replace("~", "").replace(",", ".")) || 0)), 0), 0);
   const dKm = wDays.reduce((a, iso) => a + ((dOf(iso) || {}).km || 0), 0), dMin = wDays.reduce((a, iso) => a + ((dOf(iso) || {}).min || 0), 0);
   const pSes = wDays.filter(iso => planOf(iso).length).length, dSes = wDays.filter(iso => ((dOf(iso) || {}).km || 0) > 0).length;
   const ring = (v, max, big, small, col) => { const r = 40, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, max ? v / max : 0));
@@ -1969,7 +1974,7 @@ function renderProgresso() {
     <div class="pg-info" id="pgi-dia">${window.PGI.dia[tIdx]}</div></div>`);
 
   // ===== Carga de treino (aguda vs faixa ACWR 0,8–1,3 da crónica) — toca num ponto =====
-  if (DY.length > 1) { const n = DY.length, X = i => 4 + i * 92 / (n - 1), mx = Math.max(...DY.map(x => Math.max(x.atl, x.ctl * 1.3))) * 1.05, mn = Math.min(...DY.map(x => Math.min(x.atl, x.ctl * .8))) * .92, Y = v => 4 + (1 - (v - mn) / (mx - mn)) * 52;
+  if (DY.length > 1 && dailyFresh) { const n = DY.length, X = i => 4 + i * 92 / (n - 1), mx = Math.max(...DY.map(x => Math.max(x.atl, x.ctl * 1.3))) * 1.05, mn = Math.min(...DY.map(x => Math.min(x.atl, x.ctl * .8))) * .92, Y = v => 4 + (1 - (v - mn) / (mx - mn)) * 52;
     const band = DY.map((x, i) => `${X(i)},${Y(x.ctl * 1.3)}`).join(" ") + " " + DY.slice().reverse().map((x, j) => `${X(n - 1 - j)},${Y(x.ctl * .8)}`).join(" ");
     const last = DY[n - 1], ac = last.atl / last.ctl, acT = ac.toFixed(2).replace(".", ","), over = DY.slice(-10).filter(x => x.atl / x.ctl < .8).length;
     const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — assinalado.</b> Continua a ser contexto, não sinal: não entra no veredicto da manhã. Lê primeiro a carga real dos 7–14 dias (provas e pacers).` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> Sem alerta pela v5.1; vê se há provas ou pacers seguidos.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
@@ -1981,6 +1986,7 @@ function renderProgresso() {
       <div class="pg-note" style="margin-top:6px">${msg}</div>
       <div class="pg-info" id="pgi-carga">${window.PGI.carga[n - 1]}</div></div>`); }
 
+  if (!dailyFresh) out.push(`<div class="pg-note">Carga diária sem atualização recente${dailyLatest ? ` · último registo ${dlab(dailyLatest)}` : " · sem registos"}. O gráfico ACWR foi ocultado para não apresentar carga antiga como atual.</div>`);
   out.push(sec("Treino e recuperação"));
   // Estado fisiológico (vem do separador Análise, 3 Dez 2026): tudo das chaves da manhã e da semana, sem escrita nova
   const Mo = D.morning && D.morning.asOf === todayISO() ? D.morning : null, SH = D.short || {};
@@ -2020,13 +2026,13 @@ function renderProgresso() {
     "Garmin"));
 
   // Volume
-  out.push(card("Volume semanal", `${dec(last.km)} <small>km</small>`, `esta semana${tgt ? " · alvo " + tgt : ""} · ${hm(last.h)} · ${last.el} m D+`, spark(full.map(x => x.km), "var(--orange)"),
+  out.push(card("Volume semanal", `${dec(last.km)} <small>km</small>`, `${lastWeekLabel}${tgt && lastWeekCurrent ? " · alvo " + tgt : ""} · ${hm(last.h)} · ${last.el} m D+`, spark(full.map(x => x.km), "var(--orange)"),
     bars(W.map(x => x.km), "#FF5422", labels, v => Math.round(v), tgt, "vol", W.map(x => `<b>Semana de ${dlab(x.w)}</b> · ${dec(x.km)} km · ${hm(x.h)} · ${x.el} m D+ · ${x.nQ} qualidade/prova · eficiência ${mmss(x.eff)} a FC 140 · sono ${hm(x.sl)}`)) +
-    `<div class="pg-note">Últimas ${W.length} semanas (segunda a domingo; a última está em curso). Média das completas: ${dec(full.reduce((a, x) => a + x.km, 0) / full.length)} km · tracejado = alvo da semana. Sessões de qualidade/prova por semana: ${full.slice(-6).map(x => x.nQ).join(" · ")} (últimas 6). [medido]</div>`));
+    `<div class="pg-note">Últimas ${W.length} semanas (segunda a domingo; ${lastWeekCurrent ? "a última está em curso" : "a última semana registada já terminou"}). Média das completas: ${dec(full.reduce((a, x) => a + x.km, 0) / full.length)} km · tracejado = alvo da semana. Sessões de qualidade/prova por semana: ${full.slice(-6).map(x => x.nQ).join(" · ")} (últimas 6). [medido]</div>`));
 
   // Sono
   const slW = W.filter(x => x.sl != null), s4 = full.slice(-4).filter(x => x.sl != null), s4a = s4.reduce((a, x) => a + x.sl, 0) / (s4.length || 1);
-  out.push(card("Sono", `${hm(last.sl)} <small>média esta semana</small>`, `${last.slLive ? last.slLive + " noite(s) até hoje · " : ""}${last.lt6 ?? 0} abaixo de 6 h · média das 4 anteriores ${hm(s4a)}`, spark(W.map(x => x.sl), "var(--purple)"),
+  out.push(card("Sono", `${hm(last.sl)} <small>média ${lastWeekCurrent ? "esta semana" : "última semana registada"}</small>`, `${lastWeekCurrent && last.slLive ? last.slLive + " noite(s) até hoje · " : ""}${last.lt6 ?? 0} abaixo de 6 h · média das 4 anteriores ${hm(s4a)}`, spark(W.map(x => x.sl), "var(--purple)"),
     bars(W.map(x => x.sl), "#9B59FF", labels, v => v == null ? "" : dec(v), 6, "sono", W.map(x => `<b>Semana de ${dlab(x.w)}</b> · sono médio ${hm(x.sl)} · ${x.lt6 ?? 0} noite(s) &lt;6 h · HRV ${x.hrv || "—"} · ${Math.round(x.km)} km`)) +
     `<table class="pg-tab"><tr><th>Semana</th><th>Média</th><th>&lt;6 h</th><th>HRV</th><th>km</th></tr>${slW.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${hm(x.sl)}</td><td>${x.lt6}</td><td>${x.hrv || "—"}</td><td>${Math.round(x.km)}</td></tr>`).join("")}</table>
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
@@ -2209,19 +2215,19 @@ const SD_META = {
 const sdBand = s => SD_BANDS.find(b => s < b.hi + 1) || SD_BANDS[4];
 function sdChip() {
   const I = D.illness; if (!I || I.score == null) return "";
-  const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
+  const b = sdBand(I.score), old = !I.asOf || I.asOf !== todayISO();
   return `<div class="gz-ctx sd-go" data-go="saude">Sinais de doença: <b style="color:${b.c}">${Math.round(I.score)} · ${b.n}</b>${old ? " · leitura de " + I.nightLabel : ""} ›</div>`;
 }
 function renderSaude() {
   const pane = document.getElementById("pane-saude"), I = D.illness, top = `<div class="sh-h"><div class="eb">Recuperação e prontidão · Garmin</div><div class="t">Saúde</div></div>` + saudeTopHTML() + morningHTML();
   if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; saudeTabs(pane); return; }
   const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
-  const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
+  const b = sdBand(I.score), old = !I.asOf || I.asOf !== todayISO();
   const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
   const seg = [[0, 24.4, 0], [1, 19.4, -25], [2, 19.4, -45], [3, 19.4, -65], [4, 15.4, -85]]
     .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
   const M = I.m || {}, keys = Object.keys(SD_META), avail = keys.filter(k => M[k] && M[k].night != null && M[k].base != null);
-  let h = top + (old ? `<div class="alert">⚠ Leitura da noite de ${I.nightLabel}: o check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
+  let h = top + (old ? `<div class="alert">⚠ Leitura ${I.asOf ? `de ${I.nightLabel}` : "sem data de referência"}: não é uma leitura confirmada de hoje. O check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
   h += `<div class="st"><div class="bar" style="background:${b.c}"></div><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
 <div class="card sd-g"><svg viewBox="-12 -12 224 134">${seg}
 <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" fill="var(--card)" stroke="${b.c}" stroke-width="3"/>
