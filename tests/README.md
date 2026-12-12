@@ -19,5 +19,7 @@ O `index.html` abre por `file://`; a folha Google é simulada com `tests/e2e/fix
 | `escaping.spec.cjs` | texto da folha com `'`, `"`, `&`, `<` aparece tal como escrito, sem HTML injetado e sem entidades (`&#39;` …) em nenhum separador |
 | `acwr-validade.spec.cjs` | o gráfico de carga só aparece se o último registo de `D.daily` tiver 0–2 dias; mostra o rácio atl/ctl do último registo a 2 casas; com 3+ dias ou data futura fica oculto |
 | `soma-sessoes.spec.cjs` | o planeado semanal, a divisão fácil/forte e o total diário em Hoje (barras «Semana até agora») somam todas as sessões do dia |
+| `estados.spec.cjs` | Feito, Feito (reduzido), Alterado, Descanso, Não feito e Por fazer no calendário, no «Dia a dia», no Hábitos e no estado interno; não realizadas não somam km reais e continuam no planeado; `planKm` |
+| `atualidade.spec.cjs` | dados de hoje, antigos (4 dias), futuros e ausentes por separador; carimbo «dados de há N dias»; sem erros de JavaScript |
 
 Não se testam dimensões nem alinhamentos. O spec das somas lê os totais da Semana por texto («dias fáceis … km», «qualidade, prova e pacer … km»): se esses rótulos mudarem, atualiza as expressões em `soma-sessoes.spec.cjs`.
