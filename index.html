@@ -942,6 +942,18 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 .og-r .s{font-size:12px;color:var(--sub);line-height:1.45;margin-top:3px}
 .og-r .s b{color:var(--text);font-weight:700}
 .og-ft{font-size:11px;color:var(--sub);margin:-4px 2px 14px}
+
+/* ===== Hoje · reformulação visual (12 Dez): superfície azul-petróleo, métricas do treino à vista; só apresentação ===== */
+#pane-hoje .x-card:not(.x-status):not(.x-sess){background:linear-gradient(150deg,#17282f,#0f1a20)!important;border:1px solid #ffffff14!important;border-radius:20px!important;box-shadow:0 12px 30px #0004}
+#pane-hoje .x-status{border-radius:20px!important;box-shadow:0 12px 30px #0004}
+#pane-hoje .x-mrow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:14px;border-top:1px solid #00000022}
+#pane-hoje .x-mrow>div{text-align:center;padding:0 6px}
+#pane-hoje .x-mrow>div+div{border-left:1px solid #00000022}
+#pane-hoje .x-mrow b{display:block;font-size:22px;font-weight:850;line-height:1.1;letter-spacing:-.3px}
+#pane-hoje .x-mrow b i{font-style:normal;font-size:12px;font-weight:700;margin-left:2px;opacity:.7}
+#pane-hoje .x-mrow small{display:block;margin-top:4px;font-size:11px;font-weight:600;opacity:.7}
+#pane-hoje details.x-sess[data-mode="DESCANSO"] .x-mrow{border-top-color:var(--line)}
+#pane-hoje details.x-sess[data-mode="DESCANSO"] .x-mrow>div+div{border-left-color:var(--line)}
 </style>
 </head>
 
@@ -1364,7 +1376,11 @@ function renderHoje() {
     const kmB = done && x.kmReal != null ? f1c(x.kmReal) : km && km !== "0" ? km : "";
     /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
     if (done && x.kmReal > 0) return doneCardX(x, label);
-    let h = `<details class="x-card x-sess" data-mode="${m}"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div><div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    const rt0 = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fc0 = String(x.fc || (x.detail && x.detail.fc) || "");
+    const rm0 = rt0.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm0 = fc0.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+    const cell = (lab, val, u) => `<div><b>${val ? val + (u ? `<i>${u}</i>` : "") : "—"}</b><small>${lab}</small></div>`;
+    const mrow = !done && m !== "DESCANSO" && (kmB || rm0 || fm0) ? `<div class="x-mrow">${cell("Distância", kmB, "km")}${cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
+    let h = `<details class="x-card x-sess" data-mode="${m}"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
     else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
@@ -1392,7 +1408,6 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
 </div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
 <div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
-  html += Rt; Rt = "";
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
   const pK = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
