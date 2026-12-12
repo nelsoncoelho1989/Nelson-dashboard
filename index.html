@@ -1172,9 +1172,9 @@ const txRows = (sec, dflt) => (TX[sec] && TX[sec].length) ? TX[sec] : dflt;
 const txOne = (sec, dflt) => { const r = TX[sec]; return r && r.length ? r.map(x => x[1]).filter(Boolean).join(" ") : dflt; };
 /* Texto vindo da folha entra no painel já escapado (&, <, >), porque o desenho usa templates com innerHTML.
    hx escapa um texto; hxDeep percorre objetos e listas (as chaves ficam como estão); unhx desfaz, só para os poucos sítios com textContent. */
-const hx = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const hx = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const hxDeep = v => typeof v === "string" ? hx(v) : Array.isArray(v) ? v.map(hxDeep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, hxDeep(x)])) : v;
-const unhx = t => String(t == null ? "" : t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const unhx = t => String(t == null ? "" : t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 function applyTextosRows(rows) {
   const t = {};
   rows.forEach(r => { const c = r.c || [], sec = cellTxt(c[0]), lab = cellTxt(c[1]), txt = cellTxt(c[2]);
