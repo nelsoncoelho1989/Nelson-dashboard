@@ -2196,7 +2196,7 @@ function morningHTML() {
   /* treino de hoje */
   const cur = typeof PLAN !== "undefined" ? PLAN.find(x => x.iso === M.asOf) : null;
   if (false && cur) h += `<div class="today"><div class="k">Treino ${old ? "de " + d : "de hoje"}${cur.status === "done" ? " · feito ✓" : ""}</div><div class="code">${cur.icon || ""} ${cur.code}${modeTag(modeOf(cur))}</div><div class="meta">${cur.km} km${cur.ritmo ? " · " + cur.ritmo : ""}</div></div>`;
-  if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${String(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("")}</div></details>`;
+  if (M.text && M.text.length) h += `<details class="mr"><summary><div><div class="mk">Texto do check</div></div><span class="mt">ver</span></summary><div class="mb">${M.text.map(l => `<p>${l}</p>`).join("")}</div></details>`;
   return h;
 }
 
