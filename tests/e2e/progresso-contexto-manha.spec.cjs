@@ -13,7 +13,7 @@ async function estadoFisiologico(page) {
   })));
 }
 
-const hojeTxt = async page => (await (await openTab(page, "hoje")).textContent()).replace(/\\s+/g, " ");
+const hojeTxt = async page => (await (await openTab(page, "hoje")).textContent()).replace(/\s+/g, " ");
 
 test("pré-condição: fixture tem relatório da manhã de 12 Dez", () => {
   expect(MORN.asOf).toBe("2026-12-12");
