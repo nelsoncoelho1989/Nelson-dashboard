@@ -1920,12 +1920,13 @@ D.daily = D.daily || [{"d":"2026-10-21","atl":1110,"ctl":1116,"km":8.4,"min":51,
 function renderProgresso() {
   const pane = document.getElementById("pane-progresso"), P = D.progress;
   if (!P || !P.weeks || !P.weeks.length) { pane.innerHTML = '<div class="card small">Sem dados de progresso.</div>'; return; }
-  const W = P.weeks, last = W[W.length - 1], full = W.slice(0, -1);
+  const W = P.weeks, last = W[W.length - 1];
   const currentWeekStart = (() => { const d = new Date(todayISO() + "T00:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); })();
-  const lastWeekCurrent = last.w === currentWeekStart, lastWeekLabel = lastWeekCurrent ? "esta semana" : "última semana registada · " + last.w.split("-").reverse().join("/");
+  const lastWeekCurrent = last.w === currentWeekStart, full = lastWeekCurrent ? W.slice(0, -1) : W;
+  const lastWeekLabel = lastWeekCurrent ? "esta semana" : "última semana registada · " + last.w.split("-").reverse().join("/");
   /* semana corrente: o sono e a HRV só ficam na folha quando a revisão de domingo fecha a semana; até lá, calcula-se das noites do relatório da manhã */
   { const MN = (D.morning && D.morning.nights) || [], end = new Date(last.w + "T00:00:00"); end.setDate(end.getDate() + 7);
-    const endISO = end.toISOString().slice(0, 10), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
+    const endISO = isoOf(end), ns = MN.filter(n => n.d >= last.w && n.d < endISO);
     const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
     const hs = ns.map(n => n.h).filter(v => v != null), vs = ns.map(n => n.hrv).filter(v => v != null);
     if (last.sl == null && hs.length) { last.sl = Math.round(avg(hs) * 100) / 100; last.lt6 = hs.filter(h => h < 6).length; last.slLive = hs.length; }
