@@ -2168,7 +2168,7 @@ function applySheetRows(rows) {
       if (!hits.length && val.code) hits = PLAN.filter(x => x.iso === iso && unhx(x.code) === unhx(val.code));
       if (!hits.length) hits = PLAN.filter(x => x.iso === iso).slice(0, 1);
       if (hits.length) hits.forEach(x => Object.assign(x, val));
-      else PLAN.push(Object.assign({iso, code: code || val.code || ""}, val));
+      else PLAN.push(Object.assign({iso, code: code ? hx(code) : (val.code || "")}, val));   // code da chave é cru: escapa-se ao guardar; val.code já vem escapado (hxDeep)
       n++;
     }
   });
