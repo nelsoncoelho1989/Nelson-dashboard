@@ -1428,11 +1428,11 @@ function renderHoje() {
   const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
   const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
   const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
-  const DY = D.daily || [], last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
+  const DY = D.daily || [], dailyLatest = DY.reduce((m, x) => x.d && x.d > m ? x.d : m, ""), dailyAge = dailyLatest ? Math.floor((new Date(t + "T00:00:00") - new Date(dailyLatest + "T00:00:00")) / 864e5) : Infinity, dailyFresh = dailyAge >= 0 && dailyAge <= 2, last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH ? balH[0] + "–" + balH[1] : "—"} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low ?? "—"}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
     rhr: `<b>FC de repouso: ${rv ?? rvM ?? "—"} bpm</b>${rv == null && rvM != null ? " (sem mediana válida de hoje: não avaliável)" : ""}. Mediana dos últimos 28 dias ${medS}. Sinal a partir de ${rLimS} (mediana +5). Mediana +3 (${med3S}) sozinha não é sinal, mas com a HRV semanal abaixo da faixa dá vermelho.`,
-    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${last7 ? "<br>Últimos 7 dias: " + last7 : ""}`,
+    acwr: `<b>ACWR: ${av == null ? "—" : av.toFixed(2).replace(".", ",")}</b> (carga aguda ÷ crónica, 2 casas). Desde a v5.1 é só contexto, nunca gatilho: acima de 1,5 fica assinalado e olha-se primeiro para o calendário de provas e pacers; abaixo de 0,8 durante 10 dias fora de taper = sub-estímulo.${!dailyFresh ? "<br>⚠ Dados diários desatualizados" + (dailyLatest ? " · último registo " + dailyLatest.slice(8) + "/" + dailyLatest.slice(5, 7) : " · sem registos") + "; os últimos 7 dias abaixo não representam a situação atual." : ""}${last7 ? "<br>Últimos 7 dias" + (!dailyFresh ? " (último registo disponível)" : "") + ": " + last7 : ""}`,
     sono: `<b>Sono: ${sl == null ? "—" : hmS(sl)}</b>. 6–7 h é o teu normal; 5h30–6 h só contexto; abaixo de 5h30 = sinal; abaixo de 5 h = sem sessão intensa nesse dia.`};
 
   const wkN = (() => { const d = new Date(t + "T00:00:00"); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); })();
@@ -1486,7 +1486,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
-  const pK = iso => { const ps = planOfDay(iso); return ps.length ? Math.max(...ps.map(kmPlanOf)) : 0; };
+  const pK = iso => planOfDay(iso).reduce((sum, x) => sum + kmPlanOf(x), 0);
   const rK = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   const plan = kw.plan || D.weekTarget || 0, pct = plan ? Math.round(kw.real / plan * 100) : 0;
   const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
@@ -2028,7 +2028,7 @@ function renderProgresso() {
   // Volume
   out.push(card("Volume semanal", `${dec(last.km)} <small>km</small>`, `${lastWeekLabel}${tgt && lastWeekCurrent ? " · alvo " + tgt : ""} · ${hm(last.h)} · ${last.el} m D+`, spark(full.map(x => x.km), "var(--orange)"),
     bars(W.map(x => x.km), "#FF5422", labels, v => Math.round(v), tgt, "vol", W.map(x => `<b>Semana de ${dlab(x.w)}</b> · ${dec(x.km)} km · ${hm(x.h)} · ${x.el} m D+ · ${x.nQ} qualidade/prova · eficiência ${mmss(x.eff)} a FC 140 · sono ${hm(x.sl)}`)) +
-    `<div class="pg-note">Últimas ${W.length} semanas (segunda a domingo; a última está em curso). Média das completas: ${dec(full.reduce((a, x) => a + x.km, 0) / full.length)} km · tracejado = alvo da semana. Sessões de qualidade/prova por semana: ${full.slice(-6).map(x => x.nQ).join(" · ")} (últimas 6). [medido]</div>`));
+    `<div class="pg-note">Últimas ${W.length} semanas (segunda a domingo; ${lastWeekCurrent ? "a última está em curso" : "a última semana registada já terminou"}). Média das completas: ${dec(full.reduce((a, x) => a + x.km, 0) / full.length)} km · tracejado = alvo da semana. Sessões de qualidade/prova por semana: ${full.slice(-6).map(x => x.nQ).join(" · ")} (últimas 6). [medido]</div>`));
 
   // Sono
   const slW = W.filter(x => x.sl != null), s4 = full.slice(-4).filter(x => x.sl != null), s4a = s4.reduce((a, x) => a + x.sl, 0) / (s4.length || 1);
