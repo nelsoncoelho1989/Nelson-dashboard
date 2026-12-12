@@ -2164,8 +2164,8 @@ function applySheetRows(rows) {
       const [iso, ...rest] = key.slice(2).split("."), code = rest.join(".");
       // a chave guarda o código antigo do dia e o valor o código novo: procura pela chave, depois pelo código novo;
       // se o dia já existe com outro código (veio da folha Plano), funde nele em vez de duplicar o dia
-      let hits = PLAN.filter(x => x.iso === iso && (!code || x.code === code));
-      if (!hits.length && val.code) hits = PLAN.filter(x => x.iso === iso && x.code === val.code);
+      let hits = PLAN.filter(x => x.iso === iso && (!code || unhx(x.code) === code));
+      if (!hits.length && val.code) hits = PLAN.filter(x => x.iso === iso && unhx(x.code) === unhx(val.code));
       if (!hits.length) hits = PLAN.filter(x => x.iso === iso).slice(0, 1);
       if (hits.length) hits.forEach(x => Object.assign(x, val));
       else PLAN.push(Object.assign({iso, code: code || val.code || ""}, val));
@@ -2214,8 +2214,8 @@ function applyPlanoRows(rows) {
       ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · "));
     const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
     const kmPlan = num(cellTxt(c[5])), kmReal = status === "done" ? (num(cellTxt(c[8])) ?? 0) : null;
-    const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : hx(code);   // sessão planeada trocada por descanso: o dia passa a descanso
-    const same = PLAN.filter(x => x.iso === iso && x.code === restCode);
+    const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : code;   // código cru: é o que se compara; só o que se guarda para mostrar é escapado   // sessão planeada trocada por descanso: o dia passa a descanso
+    const same = PLAN.filter(x => x.iso === iso && unhx(x.code) === restCode);
     if (same.length) {
       same.forEach(x => {
         x.status = status; x.kmPlan = kmPlan; x.kmReal = kmReal;
@@ -2229,7 +2229,7 @@ function applyPlanoRows(rows) {
       const icon = svgIcon(mode === "DESCANSO" ? "rest" : mode === "PROVA" ? "race" : mode === "PACER" ? "pacer" : mode === "TESTE" ? "test"
         : mode === "FÁCIL" ? (/^REC/i.test(code) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "hill" : "qual");
       const d = new Date(iso + "T00:00:00"), dia = hx(cellTxt(c[1])) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
-      PLAN.push({day: dia + " " + d.getDate(), iso, code: restCode, km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, status, icon, mode, ritmo, fc, nota,
+      PLAN.push({day: dia + " " + d.getDate(), iso, code: hx(restCode), km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, status, icon, mode, ritmo, fc, nota,
         detail: Object.assign({ritmo, fc}, status === "done" && real ? {real} : {})});
     }
     n++;
