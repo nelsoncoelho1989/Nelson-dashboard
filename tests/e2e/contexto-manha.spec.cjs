@@ -42,3 +42,34 @@ test("sem D.morning: os quatro indicadores mostram «—»", async ({ page }) =>
   expect(await contextoHoje(page)).toEqual(["—", "—", "—", "—"]);
   expect(await contextoSaude(page)).toEqual(["—", "—"]);
 });
+
+// Saúde: Bateria (Body Battery) e Prontidão aparecem só no relatório da manhã (D.morning), nunca dos valores soltos D.bodyBattery / D.readiness.
+// Esses valores soltos recebem números que não existem no resto da fixture, para se notar se aparecerem.
+const SOLTOS = { "D.bodyBattery": 94, "D.readiness": 26 };
+const saudeTxt = async page => (await (await openTab(page, "saude")).textContent()).replace(/\s+/g, " ");
+const temNumero = (txt, n) => new RegExp(`(^|[^\\d,.])${n}([^\\d,.]|$)`).test(txt);
+
+test("Saúde, manhã de hoje: Bateria e Prontidão vêm do relatório da manhã", async ({ page }) => {
+  await openDashboard(page, { now: "2026-12-12T18:30:00", semSessoes: true, dash: SOLTOS });
+  const t = await saudeTxt(page);
+  expect(temNumero(t, MORN.bb.wake), "Body Battery ao acordar do D.morning").toBe(true);
+  expect(temNumero(t, MORN.ready.score), "Prontidão do D.morning").toBe(true);
+  expect(temNumero(t, 94) || temNumero(t, 26), "valores soltos não aparecem").toBe(false);
+});
+
+test("Saúde, manhã antiga ou futura: o relatório antigo vem datado e sem valores soltos", async ({ page }) => {
+  for (const now of ["2026-12-16T09:00:00", "2026-12-07T09:00:00"]) {
+    await openDashboard(page, { now, semSessoes: true, dash: SOLTOS });
+    const t = await saudeTxt(page);
+    expect(t, now).toMatch(/Relatório de 12\/12: o check matinal de hoje ainda não correu ou falhou/);
+    expect(temNumero(t, 94) || temNumero(t, 26), `${now}: valores soltos não aparecem`).toBe(false);
+  }
+});
+
+test("Saúde, sem D.morning: sem relatório e sem Bateria nem Prontidão", async ({ page }) => {
+  await openDashboard(page, { now: "2026-12-12T18:30:00", semSessoes: true, dash: { ...SOLTOS, "D.morning": null } });
+  const t = await saudeTxt(page);
+  expect(t).toMatch(/Sem relatório da manhã/);
+  expect(temNumero(t, 94) || temNumero(t, 26)).toBe(false);
+  expect(temNumero(t, MORN.bb.wake)).toBe(false);
+});
