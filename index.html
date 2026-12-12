@@ -1984,7 +1984,8 @@ function renderProgresso() {
       <div class="pg-note" style="margin-top:6px">${msg}</div>
       <div class="pg-info" id="pgi-carga">${window.PGI.carga[n - 1]}</div></div>`); }
 
-  if (!dailyFresh) out.push(`<div class="pg-note">Carga diária sem atualização recente${dailyLatest ? ` · último registo ${dlab(dailyLatest)}` : " · sem registos"}. O gráfico ACWR foi ocultado para não apresentar carga antiga como atual.</div>`);\n  out.push(sec("Treino e recuperação"));
+  if (!dailyFresh) out.push(`<div class="pg-note">Carga diária sem atualização recente${dailyLatest ? ` · último registo ${dlab(dailyLatest)}` : " · sem registos"}. O gráfico ACWR foi ocultado para não apresentar carga antiga como atual.</div>`);
+  out.push(sec("Treino e recuperação"));
   // Estado fisiológico (vem do separador Análise, 3 Dez 2026): tudo das chaves da manhã e da semana, sem escrita nova
   const Mo = D.morning && D.morning.asOf === todayISO() ? D.morning : null, SH = D.short || {};
   const fis = [["HRV · noite / 7 dias", `${D.hrv ?? "—"} / ${Mo && Mo.hrv && Mo.hrv.avg7 != null ? Mo.hrv.avg7 : "—"} ms`, `faixa ${(D.hrvBal || []).join("–") || "—"} · low ${D.hrvLow ?? "—"} · decide a média de 7 dias`],
