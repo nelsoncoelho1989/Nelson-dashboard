@@ -1954,7 +1954,7 @@ function renderProgresso() {
   const dailyFresh = dailyAge >= 0 && dailyAge <= 2;
   const wk0 = wkOf(today), wDays = [...Array(7)].map((_, i) => { const d = new Date(wk0 + "T00:00:00"); d.setDate(d.getDate() + i); return isoOf(d); });
   const planOf = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code));
-  const pKm = wDays.reduce((a, iso) => { const p = planOf(iso); return a + (p.length ? Math.max(...p.map(x => parseFloat(x.km) || 0)) : 0); }, 0);
+  const pKm = wDays.reduce((a, iso) => a + planOf(iso).reduce((sum, x) => sum + (x.kmPlan != null ? x.kmPlan : (parseFloat(String(x.km || "").replace("~", "").replace(",", ".")) || 0)), 0), 0);
   const dKm = wDays.reduce((a, iso) => a + ((dOf(iso) || {}).km || 0), 0), dMin = wDays.reduce((a, iso) => a + ((dOf(iso) || {}).min || 0), 0);
   const pSes = wDays.filter(iso => planOf(iso).length).length, dSes = wDays.filter(iso => ((dOf(iso) || {}).km || 0) > 0).length;
   const ring = (v, max, big, small, col) => { const r = 40, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, max ? v / max : 0));
@@ -2220,7 +2220,7 @@ function renderSaude() {
   const pane = document.getElementById("pane-saude"), I = D.illness, top = `<div class="sh-h"><div class="eb">Recuperação e prontidão · Garmin</div><div class="t">Saúde</div></div>` + saudeTopHTML() + morningHTML();
   if (!I || I.score == null) { pane.innerHTML = top + '<div class="card small">Sem leitura do indicador de sinais de doença. Escreve-a o check matinal (chave D.illness).</div>'; saudeTabs(pane); return; }
   const dec = (x, n = 1) => x == null ? "—" : Number(x).toFixed(n).replace(".", ",");
-  const b = sdBand(I.score), old = I.asOf && I.asOf !== todayISO();
+  const b = sdBand(I.score), old = !I.asOf || I.asOf !== todayISO();
   const th = Math.PI * Math.max(0, Math.min(100, I.score)) / 100, mx = 100 - 80 * Math.cos(th), my = 100 - 80 * Math.sin(th);
   const seg = [[0, 24.4, 0], [1, 19.4, -25], [2, 19.4, -45], [3, 19.4, -65], [4, 15.4, -85]]
     .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
