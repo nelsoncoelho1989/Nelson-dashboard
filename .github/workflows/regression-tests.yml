@@ -18,3 +18,24 @@ jobs:
           node-version: 20
       - name: Run regression tests
         run: TZ=Europe/Lisbon node --test tests/regression.test.cjs
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: tests
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: tests
+      - name: Run Playwright tests
+        run: npx playwright test --trace off
+        working-directory: tests
