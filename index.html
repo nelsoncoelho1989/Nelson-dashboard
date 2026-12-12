@@ -2292,12 +2292,19 @@ function applySheetRows(rows) {
    Corre antes das linhas S. da aba Dashboard, que continuam a ganhar. */
 function gviz(sheet) {
   const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(sheet) + "&t=" + Date.now();
-  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000));
-  return Promise.race([fetch(url, {cache: "no-store"}).then(r => r.text()), timeout]).then(txt => {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  return fetch(url, {cache: "no-store", signal: controller.signal}).then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  }).then(txt => {
     const j = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
     if (j.status !== "ok") throw new Error(j.status);
     return j.table.rows || [];
-  });
+  }).catch(err => {
+    if (err && err.name === "AbortError") throw new Error("timeout");
+    throw err;
+  }).finally(() => clearTimeout(timer));
 }
 const cellTxt = c => !c ? "" : c.f != null ? String(c.f).trim() : c.v == null ? "" : String(c.v).trim();
 function planoISO(c) {
