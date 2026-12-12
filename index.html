@@ -2208,7 +2208,7 @@ function applyPlanoRows(rows) {
     const STATUS_DONE = ["feito", "feito (reduzido)", "alterado", "descanso"];   // lista fechada, por igualdade: qualquer outro estado (ex. "Não feito") fica planeado
     const status = STATUS_DONE.includes(st.trim()) ? "done" : "planned";
     const ok = v => v && v !== "—" && v !== "-";
-    const km = cellTxt(c[5]).replace(",", "."), ritmo = hx(cellTxt(c[6])), fc = hx(cellTxt(c[7]));
+    const km = hx(cellTxt(c[5]).replace(",", ".")), ritmo = hx(cellTxt(c[6])), fc = hx(cellTxt(c[7]));
     const nFull = cellTxt(c[13]), nota = hx((nFull.match(/^.{1,160}?[.!?](?=\s|$)/) || [nFull.length > 160 ? nFull.slice(0, 157) + "…" : nFull])[0]);   // 1.ª frase (a nota da folha pode ser a análise inteira)
     const real = hx([cellTxt(c[8]) && cellTxt(c[8]) !== "0" ? cellTxt(c[8]) + " km" : "", cellTxt(c[9]), cellTxt(c[10]),
       ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · "));
