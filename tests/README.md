@@ -20,6 +20,7 @@ O `index.html` abre por `file://`; a folha Google é simulada com `tests/e2e/fix
 | `acwr-validade.spec.cjs` | o gráfico de carga só aparece se o último registo de `D.daily` tiver 0–2 dias; mostra o rácio atl/ctl do último registo a 2 casas; com 3+ dias ou data futura fica oculto |
 | `soma-sessoes.spec.cjs` | o planeado semanal, a divisão fácil/forte e o total diário em Hoje (barras «Semana até agora») somam todas as sessões do dia |
 | `estados.spec.cjs` | Feito, Feito (reduzido), Alterado, Descanso, Não feito e Por fazer no calendário, no «Dia a dia», no Hábitos e no estado interno; não realizadas não somam km reais e continuam no planeado; `planKm` |
+| `contexto-manha.spec.cjs` | ACWR, Bateria, Prontidão e Recuperar (Hoje e Saúde) só mostram valor com D.morning de hoje; senão «—» |
 | `atualidade.spec.cjs` | dados de hoje, antigos (4 dias), futuros e ausentes por separador; carimbo «dados de há N dias»; sem erros de JavaScript |
 
 Não se testam dimensões nem alinhamentos. O spec das somas lê os totais da Semana por texto («dias fáceis … km», «qualidade, prova e pacer … km»): se esses rótulos mudarem, atualiza as expressões em `soma-sessoes.spec.cjs`.
