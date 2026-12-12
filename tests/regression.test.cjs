@@ -103,7 +103,7 @@ test("weekKm soma quilómetros reais apenas dos treinos feitos e planeados de to
   api.applyPlanoRows([
     planoRow({ date: "Date(2026,10,7)", status: "Feito", code: "A", plan: "10", real: "9" }),
     planoRow({ date: "Date(2026,10,8)", status: "Não feito", code: "B", plan: "8", real: "0" }),
-    planoRow({ date: "Date(2026,10,9)", status: "Planeado", code: "C", plan: "6", real: "0" }),
+    planoRow({ date: "Date(2026,10,6)", status: "Planeado", code: "C", plan: "6", real: "0" }),
     planoRow({ date: "Date(2026,9,30)", status: "Feito", code: "D", plan: "5", real: "5" })
   ]);
   const result = api.weekKm("2026-11-02");
