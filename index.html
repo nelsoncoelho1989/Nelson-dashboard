@@ -1031,94 +1031,98 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 #pane-semana .sem-tabs button.on{background:var(--orange);color:#111}
 #pane-semana .sem-pane[hidden]{display:none}
 
-/* GPT VISUAL LAB · PROVAS · conceito alternativo independente
-   Direção: editorial de performance / painel de competição.
-   Escopo estrito: apenas apresentação do separador Provas. */
+
+/* GPT VISUAL LAB · PROVAS · direção Strava × Runna
+   Cartões claros, tipografia compacta, laranja funcional e leitura de calendário.
+   Escopo exclusivo: separador Provas. */
 #pane-provas{
-  --race-ink:#e9f0ed;--race-muted:#8fa19e;--race-panel:#111b20;
-  --race-line:#29383b;--race-lime:#c7f36b;--race-cyan:#70d9d0;
+  --pv-orange:#fc4c02;--pv-ink:#172126;--pv-muted:#758187;
+  --pv-line:#e6e9e9;--pv-paper:#f5f6f5;--pv-card:#fff;
 }
 #pane-provas .x-pills{
-  background:#0b1418;border:1px solid #29383b;border-radius:9px;
-  padding:4px;gap:3px;margin:4px 0 18px;
+  display:flex;gap:6px;padding:4px;background:#e9eceb;border:0;border-radius:22px;
+  margin:8px 0 16px;
 }
 #pane-provas .x-pills button{
-  border-radius:6px;color:#91a19e;font-size:12px;font-weight:700;
-  letter-spacing:.01em;padding:11px 5px;
+  flex:1;min-width:0;padding:9px 7px;border:0;border-radius:18px;
+  background:transparent;color:#657176;font-size:12px;font-weight:750;
 }
-#pane-provas .x-pills button.on{
-  background:var(--race-lime);color:#142016;box-shadow:none;
-}
+#pane-provas .x-pills button.on{background:#172126;color:#fff;box-shadow:none}
 #pane-provas .rh{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#182a2d 0%,#101b20 58%,#15251f 100%);
-  border:1px solid #354747;border-radius:12px;padding:21px 19px 18px;
-  box-shadow:0 16px 38px #0005;
+  background:#fff!important;color:#172126!important;border:1px solid #e6e9e9!important;
+  border-radius:14px!important;padding:18px 18px 15px!important;
+  box-shadow:0 3px 12px #1721260a!important;overflow:hidden;
 }
-#pane-provas .rh:after{
-  content:"";position:absolute;right:-46px;top:-74px;width:210px;height:210px;
-  border:1px solid #c7f36b28;border-radius:50%;
-  box-shadow:0 0 0 22px #c7f36b09,0 0 0 48px #c7f36b06;
-  pointer-events:none;
+#pane-provas .rh .eb{color:#e54808!important;font-size:10px;font-weight:850;letter-spacing:1.2px}
+#pane-provas .rh .nm{color:#172126!important;font-size:clamp(20px,5vw,25px);font-weight:800;line-height:1.2;letter-spacing:-.45px;margin:10px 0 14px}
+#pane-provas .rh .row{align-items:flex-end;border-top:1px solid #e6e9e9;padding-top:13px;margin-top:8px}
+#pane-provas .rh .cd{font-size:38px;line-height:.95;color:#fc4c02;font-weight:850;letter-spacing:-1.5px}
+#pane-provas .rh .cd small{font-size:10px;color:#758187;letter-spacing:.8px;text-transform:uppercase}
+#pane-provas .rh .ds{color:#758187;font-size:11px;font-weight:650;margin-top:9px}
+#pane-provas .rh .small{color:#758187!important}
+#pane-provas .rh .chip,#pane-provas .rh .cls-chip{background:#fff0e9!important;color:#d84200!important}
+#pane-provas .rc{
+  background:#fff!important;color:#172126!important;border:1px solid #e6e9e9!important;
+  border-radius:12px!important;padding:14px 16px!important;box-shadow:0 2px 8px #17212608;
 }
-#pane-provas .rh .eb{color:var(--race-lime);font-size:10px;letter-spacing:2px}
-#pane-provas .rh .nm{position:relative;z-index:1;font-size:clamp(25px,6.6vw,34px);line-height:1.08;max-width:90%;margin-top:13px;letter-spacing:-.035em}
-#pane-provas .rh .row{position:relative;z-index:1;align-items:flex-end;margin-top:22px;padding-top:14px;border-top:1px solid #ffffff18}
-#pane-provas .rh .cd{font-size:76px;color:var(--race-lime);letter-spacing:-.07em}
-#pane-provas .rh .cd small{color:#a7b6b0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
-#pane-provas .rh .ds{color:#b4c2bd;font-size:12px;letter-spacing:.04em}
-#pane-provas .rh .cls{border-radius:4px;background:#c7f36b18;color:var(--race-lime);letter-spacing:1.2px}
-#pane-provas .rh .goalLine,#pane-provas .rh .goal-line{color:#d8e2dc}
-#pane-provas .sh{margin:30px 2px 12px;align-items:center}
-#pane-provas .sh h2{font-size:17px;font-weight:800;letter-spacing:-.02em;text-transform:none}
-#pane-provas .sh span{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#829590}
+#pane-provas .rc .n{color:#172126!important;font-size:15px;font-weight:800}
+#pane-provas .rc .eb{color:#fc4c02!important;font-size:10px;font-weight:850;letter-spacing:1px}
+#pane-provas .rc .cd{color:#fc4c02!important;font-size:28px;font-weight:850}
+#pane-provas .rc .small{color:#758187!important}
+#pane-provas .sh{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}
+#pane-provas .sh h2{color:var(--text);font-size:16px;font-weight:800;letter-spacing:-.25px}
+#pane-provas .sh>span{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--sub)}
 #pane-provas .pn.season{
-  background:#101a1f;border:1px solid #29383b;border-radius:11px;padding:18px 15px;
+  background:#fff!important;color:#172126!important;border:1px solid #e6e9e9!important;
+  border-radius:12px!important;padding:12px 14px!important;box-shadow:0 2px 8px #17212608;
 }
-#pane-provas .season-r{grid-template-columns:58px 15px minmax(0,1fr) auto;gap:0 9px;padding-bottom:18px}
-#pane-provas .season-r .dt{font-size:15px;color:#dce7e1}
-#pane-provas .season-r .dt small{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#829590}
-#pane-provas .season-r .ax::before{left:6px;background:#344448}
-#pane-provas .season-r .ax i{left:1px;width:11px;height:11px;border:2px solid #101a1f}
-#pane-provas .season-r .n{font-size:13px;line-height:1.35;color:#e5eee9}
-#pane-provas .season-r .s{font-size:11px;line-height:1.45;color:#91a39e}
-#pane-provas .season-r .in{font-size:10px;color:#9aaba5;letter-spacing:.3px}
-#pane-provas .goal{
-  background:linear-gradient(145deg,#172421,#111b1d);
-  border:1px solid #34463d;border-radius:11px;padding:18px;
+#pane-provas .season-r{grid-template-columns:52px 13px minmax(0,1fr) auto;gap:0 9px;padding:11px 0 15px}
+#pane-provas .season-r .dt{font-size:14px;font-weight:800;color:#172126}
+#pane-provas .season-r .dt small{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#758187}
+#pane-provas .season-r .ax::before{background:#e6e9e9}
+#pane-provas .season-r .ax i{width:10px;height:10px;border:2px solid #fff}
+#pane-provas .season-r .n{font-size:12px;font-weight:750;line-height:1.35;color:#172126}
+#pane-provas .season-r .s{font-size:10px;line-height:1.45;color:#758187}
+#pane-provas .season-r .in{font-size:9px;color:#758187;white-space:nowrap}
+#pane-provas .og-hero,#pane-provas .og-l{
+  background:#fff!important;color:#172126!important;border:1px solid #e6e9e9!important;
+  border-radius:12px!important;box-shadow:0 2px 8px #17212608;
 }
-#pane-provas .goal .k{color:var(--race-lime);font-size:10px;letter-spacing:1.8px}
-#pane-provas .goal .big b{color:var(--race-lime);font-size:46px}
-#pane-provas .goal .crit{border-top:1px solid #ffffff18;padding-top:13px}
-#pane-provas .goal .crit span:nth-child(odd){color:#e4eee8}
-#pane-provas .goal .crit span:nth-child(even){color:#91a39e}
+#pane-provas .og-hero .k{color:#fc4c02!important}
+#pane-provas .og-hero .n,#pane-provas .og-hero .t{color:#172126!important}
+#pane-provas .og-g div{background:#f5f6f5!important}
+#pane-provas .og-r{border-color:#e6e9e9!important}
+#pane-provas .og-r .t{color:#172126!important}
+#pane-provas .og-r .s{color:#758187!important}
 #pane-provas details:not(.tlr){
-  background:#101a1f;border:1px solid #29383b;border-radius:10px;overflow:hidden;margin:12px 0;
+  background:#fff!important;border:1px solid #e6e9e9!important;border-radius:11px!important;
+  overflow:hidden;margin:10px 0;box-shadow:0 2px 8px #17212608;
 }
-#pane-provas details:not(.tlr)>summary{background:transparent;border:0;padding:15px 16px;color:#dce7e1;font-size:13px}
-#pane-provas details:not(.tlr)>.body{background:#0d161a;border:0;border-top:1px solid #29383b;padding:14px 16px}
-#pane-provas .race-row{border-bottom-color:#29383b;padding:14px 15px}
-#pane-provas .race-prio{font-size:9px;letter-spacing:1.4px;color:#9aaba5}
-#pane-provas .race-name{font-size:13px;color:#e6eee9}
-#pane-provas .race-date{font-size:16px;color:var(--race-lime)}
+#pane-provas details:not(.tlr)>summary{background:#fff!important;color:#172126!important;padding:14px 15px;font-size:12px;font-weight:750}
+#pane-provas details:not(.tlr)>.body{background:#fff!important;color:#172126!important;border-top:1px solid #e6e9e9!important;padding:13px 15px}
+#pane-provas .race-row{border-bottom-color:#e6e9e9!important;padding:13px 14px}
+#pane-provas .race-prio{font-size:9px;letter-spacing:1px;color:#fc4c02!important;font-weight:850}
+#pane-provas .race-name{font-size:13px;color:#172126!important;font-weight:750}
+#pane-provas .race-dist{font-size:10px;color:#758187!important}
+#pane-provas .race-date{font-size:14px;color:#172126!important;font-weight:800}
 #pane-provas .x-card.x-rl{
-  background:#111b20;border:1px solid #29383b;border-radius:11px;
-  text-align:left;transition:border-color .15s,transform .15s;
+  background:#fff!important;color:#172126!important;border:1px solid #e6e9e9!important;
+  border-radius:12px!important;box-shadow:0 2px 8px #17212608;text-align:left;
 }
-#pane-provas .x-card.x-rl:active{transform:scale(.99)}
-#pane-provas .x-rl-n{font-size:14px;font-weight:750;color:#e7efea}
-#pane-provas .x-rl-d{font-size:10px;letter-spacing:.35px;color:#91a39e}
-#pane-provas .x-rl-pts{background:#c7f36b18;color:var(--race-lime);border-radius:4px}
-#pane-provas .x-stats4>div{background:#0c1519;border:1px solid #26363a;border-radius:7px;padding:10px 8px}
-#pane-provas .x-stats4 small{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#829590}
-#pane-provas .x-stats4 b{font-size:18px;color:#e7efea}
-#pane-provas .x-stats4 em{font-size:10px;color:#91a39e}
+#pane-provas .x-rl-n{font-size:13px;font-weight:800;color:#172126!important}
+#pane-provas .x-rl-d{font-size:10px;color:#758187!important}
+#pane-provas .x-rl-pts{background:#fff0e9!important;color:#d84200!important;border-radius:4px}
+#pane-provas .x-stats4>div{background:#f5f6f5!important;border:1px solid #edf0ef!important;border-radius:7px;padding:9px 7px}
+#pane-provas .x-stats4 small{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#758187!important}
+#pane-provas .x-stats4 b{font-size:17px;color:#172126!important}
+#pane-provas .x-stats4 em{font-size:10px;color:#758187!important}
 @media(max-width:390px){
- #pane-provas .rh{padding:18px 15px 16px}
- #pane-provas .rh .cd{font-size:66px}
- #pane-provas .season-r{grid-template-columns:51px 13px minmax(0,1fr) auto;gap:0 7px}
- #pane-provas .season-r .in{font-size:9px}
- #pane-provas .x-pills button{font-size:11px}
+ #pane-provas .rh{padding:16px 14px 14px!important}
+ #pane-provas .rh .nm{font-size:20px}
+ #pane-provas .rh .cd{font-size:34px}
+ #pane-provas .season-r{grid-template-columns:47px 12px minmax(0,1fr) auto;gap:0 7px}
+ #pane-provas .season-r .in{font-size:8px}
+ #pane-provas .x-pills button{font-size:10px;padding:9px 3px}
 }
 
 </style>
