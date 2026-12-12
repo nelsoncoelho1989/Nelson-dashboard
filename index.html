@@ -1407,7 +1407,8 @@ function renderHoje() {
   const Mt = D.morning && D.morning.asOf === t ? D.morning : null;
   const miss = [!S.uH ? (S.avg7 != null ? "HRV de 7 dias (sem faixa válida)" : "HRV de 7 dias") : "", !S.uR ? (S.rhr != null ? "FC de repouso (medida, sem mediana válida)" : "FC de repouso") : "", !S.uS ? "sono" : ""].filter(Boolean);
   const numOf = x => { const n = parseFloat(String(x ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
-  const bbW = Mt && Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), rdy = Mt && Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), acw = numOf(D.acwr);
+  /* contexto da manhã (ACWR, Bateria, Prontidão, Recuperar): sem D.morning de hoje não se mostra como atual */
+  const bbW = !Mt ? null : Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), rdy = !Mt ? null : Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), acw = Mt ? numOf(D.acwr) : null;
   let streak = 0; { const d0 = new Date(t + "T00:00:00"); const doneOn = iso => PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0); if (!doneOn(t)) d0.setDate(d0.getDate() - 1); while (doneOn(isoOf(d0)) && streak < 60) { streak++; d0.setDate(d0.getDate() - 1); } }
   const races7 = D.races.filter(r => !r.off && daysUntil(r.dateISO) >= 0 && daysUntil(r.dateISO) <= 7);
   const contra = [];
@@ -1482,7 +1483,7 @@ ${xRing("hrv", pr(h7, 30, 70), hC, h7 ?? "—", "ms", "HRV · 7 dias<br><span st
 ${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br><span style=\"color:" + sC + "\">" + sS + "</span>")}
 ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? rvM ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
 </div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
-<div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
+<div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${Mt && D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
@@ -1708,7 +1709,7 @@ function saudeTopHTML() {
   const pr = (x, a, b) => x == null ? 0 : Math.max(0, Math.min(100, (x - a) / (b - a) * 100));
   const ring = (p, c, big, unit, lab) => `<div class="x-ringbox"><div class="x-ring" style="--p:${p.toFixed(0)};--c:${c}"><div class="x-ringin"><b>${big}</b><small>${unit}</small></div></div><div class="x-ringlabel">${lab}</div></div>`;
   const F = (D.feel || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), lf = F[F.length - 1];
-  const rdy = Mt && Mt.ready && Mt.ready.score != null ? Mt.ready.score : numOf(D.readiness), bb = Mt && Mt.bb && Mt.bb.wake != null ? Mt.bb.wake : numOf(D.bodyBattery), acw = numOf(D.acwr);
+  const acw = Mt ? numOf(D.acwr) : null;
   const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
   return `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM · v5.1</span></div><div class="x-ringrow">
 ${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}
@@ -1717,7 +1718,7 @@ ${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ?
 </div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal ? bal[0] + "–" + bal[1] : "—"} ms · mediana FC 28 dias ${med == null ? "—" : String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
 <div class="x-grid x-two"><div class="x-card"><div class="x-title"><h2>Carga e recuperação</h2><span class="x-muted">contexto · não decide</span></div>
 <div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
-<div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></div>
+<div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${Mt && D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></div>
 <p class="x-note" style="margin:8px 0 0">Sono, Body Battery e prontidão da Garmin estão no relatório da manhã, logo abaixo.</p></div>
 <div class="x-card"><div class="x-title"><h2>Diário de sensações</h2><span class="x-tag">RELÓGIO</span></div>${lf ? `<div class="x-listrow"><div><b>RPE · último treino</b><small>${dayLab(lf.d).join(" ")} · ${lf.s}</small></div><b>${lf.rpe ?? "—"} / 10</b></div>
 <div class="x-listrow"><div><b>Sensação</b><small>avaliação no fim da atividade</small></div><b>${feelTxt(lf.feel)}</b></div>
