@@ -1,13 +1,23 @@
-# Testes de regressão do RUNNING OS
+# Testes do painel
 
-Os testes usam o Node.js nativo (sem dependências externas) e executam as funções reais extraídas de `index.html`.
+O site é estático; esta pasta é só de desenvolvimento (a Vercel serve o `index.html` na raiz).
 
-## Executar localmente
-
+## Fase 1 — lógica pura (Node, sem dependências)
 ```bash
-TZ=Europe/Lisbon node --test tests/regression.test.cjs
+TZ=Europe/Lisbon node --test tests/regression.test.cjs     # a partir da raiz do repositório
 ```
+Extrai funções reais do `index.html` (escape, datas, semanas ISO, estados, km semanais).
 
-A GitHub Actions executa os mesmos testes em cada push e pull request.
+## Fase 2 — browser (Playwright, 3 specs)
+```bash
+cd tests && npm ci && npx playwright install chromium && npx playwright test
+```
+O `index.html` abre por `file://`; a folha Google é simulada com `tests/e2e/fixtures/dashboard.json` (**fixture sanitizada, valores fictícios**; nunca pôr aqui dados reais do Dashboard). A data é fixada com `page.clock`.
 
-Os testes cobrem escaping HTML, datas do Google Sheets, semanas ISO (incluindo a mudança de hora em Lisboa), estados de execução e agregação de quilómetros semanais.
+| Spec | Regra testada |
+|---|---|
+| `escaping.spec.cjs` | texto da folha com `'`, `"`, `&`, `<` aparece tal como escrito, sem HTML injetado e sem entidades (`&#39;` …) em nenhum separador |
+| `acwr-validade.spec.cjs` | o gráfico de carga só aparece se o último registo de `D.daily` tiver 0–2 dias; mostra o rácio atl/ctl do último registo a 2 casas; com 3+ dias ou data futura fica oculto |
+| `soma-sessoes.spec.cjs` | o planeado semanal, a divisão fácil/forte e o total diário em Hoje (barras «Semana até agora») somam todas as sessões do dia |
+
+Não se testam dimensões nem alinhamentos. O spec das somas lê os totais da Semana por texto («dias fáceis … km», «qualidade, prova e pacer … km»): se esses rótulos mudarem, atualiza as expressões em `soma-sessoes.spec.cjs`.

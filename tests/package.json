@@ -1,0 +1,12 @@
+{
+  "name": "nelson-dashboard-tests",
+  "private": true,
+  "description": "Testes do painel (só desenvolvimento; o site é estático e não usa este ficheiro).",
+  "scripts": {
+    "unit": "cd .. && TZ=Europe/Lisbon node --test tests/regression.test.cjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
