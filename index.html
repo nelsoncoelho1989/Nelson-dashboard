@@ -1395,8 +1395,13 @@ function doneCardX(x, label, right) {
   } else {
     st = rl ? [["Distância", rl.km, "km"], ["Ritmo", rl.r, "/km"], ["Tempo", rl.t, ""], ["FC média", rl.fc ? String(rl.fc) : fcV, "bpm"]].filter(r => r[1])
       : [["Distância", km, "km"], [/prova/i.test(pc || "") ? "Ritmo prova" : "Ritmo", pm ? pm[1] : "", "/km"], ["Tempo", tmS, ""], ["FC média", fcV, "bpm"]].filter(r => r[1]);
-    tot = rl && km ? `<div class="x-tot">Prova · sessão total ${km} km${tmS ? " em " + tmS : ""}</div>` : "";
+    const rp = rl && Array.isArray(rl.parts) ? rl.parts.filter(a => Array.isArray(a) && a[1] > 0) : [];   // aquecimento e arrefecimento gravados à parte: [rótulo, metros]
+    tot = rl && km ? `<div class="x-tot">Prova · sessão total ${km} km${tmS ? " em " + tmS : ""}${rp.length ? " · " + rp.map(a => a[0] + " " + f1c(a[1] / 1000)).join(" · ") + " km" : ""}</div>` : "";
   }
+  /* calçado e meteorologia (opcionais: só aparecem se o pós-treino/chat os escreveu em gear e w) */
+  const ent = rl || de, wx = ent && ent.w && typeof ent.w === "object" ? ent.w : null;
+  const ctx = [ent && ent.gear ? String(ent.gear) : "", wx && wx.t != null ? Math.round(wx.t) + " °C" : "", wx && wx.v != null ? "vento " + Math.round(wx.v) + " km/h" : "", wx && wx.r ? "chuva " + String(wx.r).replace(".", ",") + " mm" : "", wx && wx.c ? String(wx.c) : ""].filter(Boolean).join(" · ");
+  tot += ctx ? `<div class="x-tot">${ctx}</div>` : "";
   const map = routeSVG(x.iso, 340, 150);
   return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
