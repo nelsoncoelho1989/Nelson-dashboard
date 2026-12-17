@@ -1377,9 +1377,26 @@ function doneCardX(x, label, right) {
   const fcV = fc ? (fc.trim().replace(/^FC\s*/, "").match(/\d{2,3}/) || [""])[0] : "";
   /* dia de prova: os números são os da prova (página da prova), o total da sessão fica numa linha à parte */
   const rl = typeof rlAll === "function" ? rlAll().find(e => e && e.d === x.iso) : null;
-  const st = rl ? [["Distância", rl.km, "km"], ["Ritmo", rl.r, "/km"], ["Tempo", rl.t, ""], ["FC média", rl.fc ? String(rl.fc) : fcV, "bpm"]].filter(r => r[1])
-    : [["Distância", km, "km"], [/prova/i.test(pc || "") ? "Ritmo prova" : "Ritmo", pm ? pm[1] : "", "/km"], ["Tempo", tmS, ""], ["FC média", fcV, "bpm"]].filter(r => r[1]);
-  const tot = rl && km ? `<div class="x-tot">Prova · sessão total ${km} km${tmS ? " em " + tmS : ""}</div>` : "";
+  /* dia com várias atividades (aquecimento + bloco + arrefecimento gravados em separado): destaca o bloco principal e o total fica numa linha à parte.
+     Os passos vêm de D.act.NN (k com rótulos, já escritos pelo pós-treino/chat); sem eles o cartão fica como estava */
+  const de = rl ? null : actAll().find(e => e.d === x.iso);
+  const ks = de && Array.isArray(de.k) ? de.k.filter(a => Array.isArray(a) && a[0] > 0 && a[1] > 0) : [];
+  const isWU = a => /^(aquec|arref)/i.test(a[5] || ""), isRc = a => /^(rec|stride)/i.test(a[5] || "");
+  const mainK = ks.length > 1 && ks.some(isWU) ? ks.filter(a => !isWU(a) && !isRc(a)) : [];
+  const fT = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), q = String(sec % 60).padStart(2, "0"); return h ? h + ":" + String(m).padStart(2, "0") + ":" + q : m + ":" + q; };
+  let st, tot = "";
+  if (mainK.length) {
+    const dM = mainK.reduce((a, b) => a + b[0], 0), tM = mainK.reduce((a, b) => a + b[1], 0), fM = mainK.reduce((a, b) => a + b[1] * (b[2] || 0), 0) / tM;
+    const reps = mainK.every(a => /^rep/i.test(a[5] || ""));   // só reps dão ritmo médio honesto; um bloco único inclui as recuperações
+    st = [["Bloco", f1c(dM / 1000), "km"], reps ? ["Ritmo", rlPace(tM / (dM / 1000)), "/km"] : null, ["Tempo", fT(tM), ""], fM > 0 ? ["FC média", String(Math.round(fM)), "bpm"] : null].filter(r => r && r[1]);
+    const tK = ks.reduce((a, b) => a + b[1], 0), dK = ks.reduce((a, b) => a + b[0], 0);
+    const nm = a => /^aquec/i.test(a[5]) ? "aquec." : /^arref/i.test(a[5]) ? "arref." : "bloco";
+    tot = `<div class="x-tot">Dia ${f1c(x.kmReal != null ? x.kmReal : dK / 1000)} km em ${fT(tK)} · ${ks.filter(a => !isRc(a)).reduce((o, a) => { const n = nm(a), last = o[o.length - 1]; if (last && last[0] === n) last[1] += a[0]; else o.push([n, a[0]]); return o; }, []).map(([n, d]) => n + " " + f1c(d / 1000)).join(" · ")} km</div>`;
+  } else {
+    st = rl ? [["Distância", rl.km, "km"], ["Ritmo", rl.r, "/km"], ["Tempo", rl.t, ""], ["FC média", rl.fc ? String(rl.fc) : fcV, "bpm"]].filter(r => r[1])
+      : [["Distância", km, "km"], [/prova/i.test(pc || "") ? "Ritmo prova" : "Ritmo", pm ? pm[1] : "", "/km"], ["Tempo", tmS, ""], ["FC média", fcV, "bpm"]].filter(r => r[1]);
+    tot = rl && km ? `<div class="x-tot">Prova · sessão total ${km} km${tmS ? " em " + tmS : ""}</div>` : "";
+  }
   const map = routeSVG(x.iso, 340, 150);
   return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
