@@ -876,7 +876,7 @@ body.rl-open{overflow:hidden}
 
 .x-tot{margin:-4px 0 12px;font-size:12px;color:var(--sub)}
 .x-stats4 b{overflow-wrap:anywhere}
-.rl-sp.lab{grid-template-columns:72px 52px 1fr 64px 34px}.rl-sp.lab span{font-size:13px}.rl-sp.rest b{color:#8e8e93}.rl-sp.rest u{background:#3a3a40}
+.rl-sp.lab{grid-template-columns:72px 52px 1fr 50px 64px}.rl-sp.lab span{font-size:13px}.rl-sp.rest b{color:#8e8e93}.rl-sp.rest u{background:#3a3a40}
 .rl-go{display:flex;justify-content:space-between;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:12px;background:#2a2a2e;color:#fc5a1e;font:inherit;font-size:14px;font-weight:700}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule{background:#00000014!important;border:1px solid #00000022!important}
 details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .rule *{color:#111!important}
@@ -1856,12 +1856,14 @@ function rlSplits(e) {
   const pc = k.map(x => x[1] / (x[0] / 1000)), full = pc.filter((p, i) => isRep(k[i])), fmin = Math.min(...full), fmax = Math.max(...full);
   const sc = full.length ? full : pc, lo = Math.min(...sc) - 15, hi = Math.max(...sc) + 5;
   let cum = 0;
+  /* passos rotulados em piso plano (sem D+/D−): a coluna da elevação dá lugar à duração do passo; a FC mostra média/máx quando há máx (7.º elemento) */
+  const durCol = hasL && k.some(isRep) && k.filter(isRep).every(x => !x[3] && !x[4]), fDur = sec => { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); };
   const rows = k.map((x, i) => { cum += x[0]; const p = pc[i], w = Math.max(4, Math.min(100, Math.round(100 - (p - lo) / (hi - lo) * 70))), tag = isRep(x) && full.length > 2 ? (p === fmin ? " best" : p === fmax ? " worst" : "") : (hasL && !isRep(x) ? " rest" : "");
     const lab = hasL ? x[5] : x[0] >= 990 ? Math.round(cum / 1000) : (cum / 1000).toFixed(2).replace(".", ",");
-    return `<div class="rl-sp${tag}${hasL ? " lab" : ""}"><span>${lab}</span><b>${hasL && !isRep(x) && p > 600 ? `${Math.floor(x[1] / 60)}'${String(Math.round(x[1] % 60)).padStart(2, "0")}"` : rlPace(p)}</b><i><u style="width:${w}%"></u></i><em>${x[3] || x[4] ? `+${x[3]}/−${x[4]}` : "0"}</em><small>${x[2] || "–"}</small></div>`; }).join("");
+    return `<div class="rl-sp${tag}${hasL ? " lab" : ""}"><span>${lab}</span><b>${hasL && !isRep(x) && p > 600 ? `${Math.floor(x[1] / 60)}'${String(Math.round(x[1] % 60)).padStart(2, "0")}"` : rlPace(p)}</b><i><u style="width:${w}%"></u></i><em>${durCol ? fDur(x[1]) : x[3] || x[4] ? `+${x[3]}/−${x[4]}` : "0"}</em><small>${x[2] ? x[2] + (x[6] ? "/" + x[6] : "") : "–"}</small></div>`; }).join("");
   let t1 = "";
   if (e.t1) { const [m, s] = e.t1.split(":").map(Number), d = Math.round(pc[0] - (m * 60 + s)); t1 = `<div class="rl-t1${d < 0 ? " over" : ""}">1.º km em ${rlPace(pc[0])} · teto ${e.t1} · ${d < 0 ? `${-d} s mais rápido que o teto` : d === 0 ? "no teto" : `${d} s abaixo do teto`}${k[0][3] ? ` · subiu ${k[0][3]} m` : ""}</div>`; }
-  return `${t1}<div class="rl-sp head${hasL ? " lab" : ""}"><span>${hasL ? "Passo" : "Km"}</span><b>Ritmo</b><i></i><em>Elev.</em><small>FC</small></div>${rows}<div class="rl-src">${hasL ? "Passos do treino programado, não as voltas automáticas. A laranja o passo principal mais rápido, a cinzento o mais lento. Nas recuperações paradas aparece a duração (2'00\")." : "Voltas do relógio. A laranja o km mais rápido, a cinzento o mais lento (só voltas completas)."}</div>`;
+  return `${t1}<div class="rl-sp head${hasL ? " lab" : ""}"><span>${hasL ? "Passo" : "Km"}</span><b>Ritmo</b><i></i><em>${durCol ? "Tempo" : "Elev."}</em><small>FC</small></div>${rows}<div class="rl-src">${hasL ? "Passos do treino programado, não as voltas automáticas. A laranja o passo principal mais rápido, a cinzento o mais lento. Nas recuperações paradas aparece a duração (2'00\")." : "Voltas do relógio. A laranja o km mais rápido, a cinzento o mais lento (só voltas completas)."}</div>`;
 }
 const RL_Z = [["Z5", "≥165"], ["Z4", "156–164"], ["Z3", "148–155"], ["Z2", "133–147"], ["Z1", "≤132"]];
 function rlPage(i, e0) {
