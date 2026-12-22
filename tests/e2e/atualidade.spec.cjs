@@ -23,7 +23,7 @@ test("pré-condição: a fixture tem a manhã e a carga de 12 Dez", () => {
 test("manhã de hoje: o painel decide pelos sinais e mostra confiança", async ({ page }) => {
   await semErros(page, () => openDashboard(page, { now: "2026-12-12T18:30:00", semSessoes: true }));
   const t = await hojeTxt(page);
-  expect(t).not.toMatch(/SEM DADOS DE HOJE/);
+  expect(t).not.toMatch(/Sem dados de hoje/i);
   expect(t).toMatch(/3 de 3 sinais/);
 });
 
@@ -31,7 +31,7 @@ for (const [rotulo, now] of [["dados de há 4 dias", "2026-12-16T09:00:00"], ["d
   test(`${rotulo}: sem veredicto, 0 sinais, confiança baixa, e a Saúde não mostra valores antigos como de hoje`, async ({ page }) => {
     await semErros(page, () => openDashboard(page, { now, semSessoes: true }));
     const t = await hojeTxt(page);
-    expect(t).toMatch(/SEM DADOS DE HOJE/);
+    expect(t).toMatch(/Sem dados de hoje/i);
     expect(t).toMatch(/0 de 3 sinais/);
     expect(t).toMatch(/Baixa/);
     const s = (await (await openTab(page, "saude")).textContent()).replace(/\s+/g, " ");
@@ -42,7 +42,7 @@ for (const [rotulo, now] of [["dados de há 4 dias", "2026-12-16T09:00:00"], ["d
 
 test("dados ausentes (sem D.morning, D.daily nem D.progress): sem erros e com mensagens de vazio", async ({ page }) => {
   await semErros(page, () => openDashboard(page, { now: "2026-12-12T18:30:00", semSessoes: true, dash: { "D.daily": [], "D.morning": null, "D.progress": null } }));
-  expect(await hojeTxt(page)).toMatch(/SEM DADOS DE HOJE/);
+  expect(await hojeTxt(page)).toMatch(/Sem dados de hoje/i);
   const p = (await (await openTab(page, "progresso")).textContent()).replace(/\s+/g, " ");
   expect(p).toMatch(/Sem dados de progresso/);
 });

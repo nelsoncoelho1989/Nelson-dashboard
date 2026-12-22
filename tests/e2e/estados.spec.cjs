@@ -53,7 +53,7 @@ test("Semana: os km reais só somam sessões feitas; o não realizado fica no pl
   await abrir(page);
   const sem = await openTab(page, "semana");
   const txt = (await sem.textContent()).replace(/\s+/g, " ");
-  expect(txt).toContain(`${f1c(REAL)}/ ${f1c(PLANEADO)} km`);
+  expect(txt).toContain(`Feitos${f1c(REAL)}de ${f1c(PLANEADO)} km`);
   // sessões feitas / planeadas (descanso fora do denominador): Seg, Qua, Qui, Sáb de 6
   expect(txt).toMatch(/Sessões\s*4\/6\s*feitas/i);
 });

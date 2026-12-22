@@ -1033,6 +1033,129 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 #pane-semana .sem-tabs button{flex:1;min-width:0;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer}
 #pane-semana .sem-tabs button.on{background:var(--orange);color:#111}
 #pane-semana .sem-pane[hidden]{display:none}
+
+/* ===== Pergunta e resposta · cor só onde importa (22 Dez 2026, escolha do Nelson: mistura A) — só apresentação =====
+   Cartões escuros; a cor cheia fica para o que pede atenção (.q-am amarelo, .q-no laranja). Texto mínimo 11 px. */
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolagegrotesque-800.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--card:#1b1b1e;--card2:#29292d;--panel:#1b1b1e;--line:#ffffff1f;--border:#ffffff1f;--text:#f5f5f4;--sub:#b9b9bd;--muted:#b9b9bd;--orange:#ff6a3d;--gold:#ffd23f;--teal:#5fd38d;--qual:#ff6a3d;
+  --q-ok:#5fd38d;--q-am:#ffd23f;--q-no:#ff6a3d;--q-ink:#14110f}
+/* superfície única: escura, lisa, cantos de 18 px */
+.pane.pane :is(.x-card,.card,.pg-card,.pn,.rh,.rc,.ph,.cmp,.og-hero,.og-l,.mr,.mo-ring,.golink){background:var(--card)!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+#pane-hoje#pane-hoje#pane-hoje .x-card{background:var(--card)!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+.pane.pane :is(.x-card,.pn,.rh,.ph,.og-hero,.card.tf){padding:16px!important}
+.pane.pane .x-grid{gap:10px;margin-bottom:10px}
+.pane.pane :is(.pn,.rh,.rc,.ph,.cmp,.card,.pg-card,.mo-ring,.mr,.golink,.og-hero,.og-l){margin-bottom:10px}
+.pane.pane .mo-rings{margin-bottom:0}
+#pane-hoje .x-status{display:block!important;margin-bottom:10px}
+.q-sec{display:none!important}
+/* pergunta, resposta, frase */
+.q-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.pane.pane .q-q{font-size:15px!important;font-weight:700;line-height:1.3;letter-spacing:-.1px;margin:0;color:var(--text);text-transform:none}
+.q-tag{flex:0 1 auto;font-size:13px;font-weight:600;color:var(--sub);text-align:right;line-height:1.3}
+body .q-a.q-a,body .pane.pane .pg-big,body .pane.pane .pg-big>span:not(.pg-empty){font-family:"Bricolage Grotesque","PJS",system-ui,sans-serif!important;font-weight:800!important}
+.q-a{font-size:44px;line-height:1.02;letter-spacing:-1.6px;margin:4px 0 0;color:var(--text);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.q-a.q-long{font-size:34px;letter-spacing:-1.1px;line-height:1.05}
+.q-p{font-size:15px;font-weight:600;line-height:1.4;margin-top:8px;color:var(--text)}
+.q-p small{font-size:inherit;font-weight:inherit;margin-left:4px}
+.q-conf{margin-top:12px;font-size:14px;color:var(--sub)}.q-conf b{font-size:17px;color:var(--text)}
+.q-h+.q-a+:not(.q-p),.q-p+*{margin-top:14px}
+.q-w{width:100%;margin-bottom:12px}
+.q-cls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.q-leg{color:var(--sub);font-size:13px}
+/* cor cheia: tudo o que está dentro passa a tinta escura */
+#pane-hoje#pane-hoje#pane-hoje#pane-hoje .x-card.q-am{background:var(--q-am)!important}
+#pane-hoje#pane-hoje#pane-hoje#pane-hoje .x-card.q-no{background:var(--q-no)!important}
+.pane.pane .q-full,.pane.pane .q-full :not(path):not(svg){color:var(--q-ink)!important}
+.pane.pane .q-full .x-map{background:#00000018}
+.pane.pane .q-full .x-map .x-route path{stroke:var(--q-ink)!important}
+.pane.pane .q-full :is(.x-stats4>div,.x-sbody,.x-open){border-color:#00000030!important}
+.pane.pane .q-full .x-dn-ic{background:#00000018}
+.pane.pane .q-full .pv,.pane.pane .q-full .pv-chip{background:#00000014!important;border-color:#00000022}
+/* Hoje */
+#pane-hoje .x-head{margin-bottom:14px}
+.x-head h1,.sh-h .t{font-family:"Bricolage Grotesque","PJS",sans-serif!important;font-weight:800;letter-spacing:-1px}
+.pane.pane .x-stats4{margin:12px 0}
+.pane.pane .x-stats4 small,.pane.pane .x-ringlabel,.pane.pane .x-ctx,.pane.pane .x-tot{font-size:12px}
+.pane.pane .x-stats4 b{font-size:22px}
+.x-done .x-dn-n{margin:12px 0}
+.x-map{background:var(--card2);border-radius:12px}
+.x-open{font-size:14px!important;color:var(--text)!important;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.q-plan .x-ico{background:var(--card2)!important;color:var(--text)!important;border:0!important}
+.q-plan .x-workname{font-size:18px!important;margin-bottom:6px}
+.q-plan .x-sbody{border-top:1px solid var(--line)}
+.q-plan .x-gt{background:var(--card2)}
+#pane-hoje .q-plan .x-mrow{border-top-color:var(--line)}
+#pane-hoje .q-plan .x-mrow>div+div{border-left-color:var(--line)}
+#pane-hoje .x-racename{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.x-insight{border-left:0;padding-left:0;color:var(--text);font-size:14px;line-height:1.5}
+.x-daybar i{background:var(--teal)}.x-daybar.x-current i{background:var(--orange)}
+.x-daybar i.pl{background:none}
+.x-bar{background:var(--card2)!important}.x-bar i{background:var(--orange)!important}
+/* Semana */
+#pane-semana#pane-semana .wh{background:var(--card)!important}
+#pane-semana .wh .pbar{background:var(--card2);margin-top:14px}#pane-semana .wh .pbar i{background:var(--orange)}
+#pane-semana .wh .trio{gap:8px;margin-top:14px}
+#pane-semana .wh .trio div{background:none;border:0;padding:0}
+#pane-semana .wh .trio b{font-size:22px;margin-top:4px}
+#pane-semana .wh .trio small{font-size:12px;letter-spacing:0;text-transform:none}
+#pane-semana .wh .trio em{font-size:12px}
+#pane-semana .wh .dist{background:var(--card2)}
+#pane-semana .wh .dist-l{font-size:12px}
+#pane-semana .sem-tabs{margin:0 0 10px;background:transparent;border-radius:16px}
+#pane-semana .sem-tabs button{border-radius:12px;font-weight:700;padding:11px 4px;color:var(--sub)}
+#pane-semana .sem-tabs button.on{color:var(--q-ink)}
+#pane-semana .x-calendar{gap:5px}
+#pane-semana .x-calday{background:transparent!important;border:1px solid var(--line)!important;padding:9px 0 8px;border-radius:10px}
+#pane-semana .x-calday.x-active{background:#3a3a3f!important;border-color:#77777d!important;box-shadow:none}
+#pane-semana .x-calday b,#pane-semana .x-calday small{font-size:11px;letter-spacing:-.2px}
+#pane-semana .x-calday b{color:var(--text)}
+#pane-semana .exs{margin:0 0 14px;font-size:13px;color:var(--sub)}
+#pane-semana .pn:not(.tl) .vol .w{font-size:11px}
+.co-l{border-left:0;padding-left:0}
+/* Provas */
+.rc .cd{font-size:44px;font-family:"Bricolage Grotesque","PJS",sans-serif!important;font-weight:800;color:var(--text)}
+.rc{padding:14px 16px!important}
+.pane.pane .season .q-h+.q-a{margin-bottom:2px}.pane.pane .season .q-p{margin-bottom:8px}
+.pane.pane .tf .small{font-size:13px}
+.pane.pane .og-l{padding:2px 0}
+.og-g div{background:var(--card2)}
+/* Progresso */
+.pg-card summary{padding:16px!important}.pg-card.pg-open{padding:16px!important}
+.pg-card.pg-open .pg-t{margin-top:8px}
+.pane.pane .pg-big{font-size:38px;letter-spacing:-1.3px;line-height:1.05;color:var(--text)}
+.pane.pane .pg-big small{display:inline-block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--sub)}
+.pane.pane .pg-big>span:not(.pg-empty){font-size:26px!important;letter-spacing:-.7px}
+.pane.pane .pg-row{margin-top:4px;align-items:center}
+.pane.pane .pg-sub{font-size:14px;color:var(--text);margin-top:6px;line-height:1.4}
+.pane.pane .pg-t{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--sub);margin-top:10px}
+.pane.pane .pg-tag{font-size:11px;color:var(--text);background:var(--card2)}
+.pane.pane .pg-more{color:var(--sub);font-size:20px;line-height:1}
+.ph .big b.q-a{font-size:56px;line-height:.95}
+.pane.pane .cmp{padding:16px!important}
+/* Saúde */
+.sd-act{font-size:15px}
+/* separadores dentro das páginas: o ativo em cheio, como na Semana */
+.pane.pane .x-pills{border:1px solid var(--line)!important;border-radius:16px!important;padding:4px!important;gap:4px!important;margin:0 0 10px}
+.pane.pane .x-pills button{flex:1 0 auto;border:0!important;border-radius:12px!important;padding:11px 10px!important;font-weight:700!important}
+.pane.pane .x-pills button.on{background:var(--orange)!important;color:var(--q-ink)!important}
+.badge.st-g{background:var(--q-ok)!important;border-color:var(--q-ok)!important}
+.badge.st-y{background:var(--q-am)!important;border-color:var(--q-am)!important}
+.badge.st-r{background:var(--q-no)!important;border-color:var(--q-no)!important}
+/* afinações */
+:root{--z1:#5fd38d;--mint:#5fd38d}
+.x-racehero:after{display:none}
+.x-ring{background:conic-gradient(var(--c) calc(var(--p)*1%),#3a3a3f 0)!important}
+.x-ring:before{background:var(--card)!important}
+.pane.pane .x-stats4:has(>div:nth-child(4))>div:first-child{padding-left:0}
+.pane.pane .x-stats4:has(>div:nth-child(4)){gap:4px 7px}
+.pane.pane .x-stats4:has(>div:nth-child(4)) b{font-size:18px}
+.x-listrow .r b{white-space:nowrap}
+.pane.pane .pg-row>div:first-child{flex:1 1 auto;min-width:0}.pane.pane .pg-right:empty{display:none}
+.pane.pane .pg-big small{line-height:1.3}
+.pg-head{font-family:"Bricolage Grotesque","PJS",sans-serif!important;font-weight:800}
+.pane.pane .q-p+.mo-kv{margin-top:14px!important}
+.pane.pane .x-pills button{padding:11px 8px!important}
+.x-rl-list .x-card{margin:0!important}
+.q-a:first-letter{text-transform:uppercase}
 </style>
 </head>
 
@@ -1352,6 +1475,38 @@ function sessCard(x, kind, nx) {
   return h + `</section>`;
 }
 
+/* ===== Pergunta e resposta (22 Dez 2026, mistura A): cada cartão abre com a pergunta, a resposta em grande e uma frase curta.
+   Só apresentação: a resposta traduz o que as regras e as folhas já dizem (verdict, D.execLog, execEval, folha Plano); sem dado, diz que não há dado.
+   A cor cheia (Q_AM amarelo, Q_NO laranja) fica só para o que pede atenção. */
+const Q_AM = " q-full q-am", Q_NO = " q-full q-no";
+const qDot = a => /[.!?…]$/.test(a) ? a : a + ".";
+const qa = (q, tag, ans, phrase, col) => `<div class="q-h"><h2 class="q-q">${q}</h2>${tag ? `<span class="q-tag">${tag}</span>` : ""}</div>${ans ? `<div class="q-a${String(ans).length > 16 ? " q-long" : ""}"${col ? ` style="color:${col}"` : ""}>${qDot(String(ans))}</div>` : ""}${phrase ? `<div class="q-p">${phrase}</div>` : ""}`;
+const qNum = (n, fem) => (fem ? ["Nenhuma", "Uma", "Duas"] : ["Nenhum", "Um", "Dois"])[n] || ["", "", "", "Três", "Quatro", "Cinco", "Seis", "Sete", "Oito", "Nove", "Dez"][n] || String(n);
+const qCap = t => t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : "";
+const qFirst = t => cut((String(t || "").match(/^.+?[.!?](?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|\s*$)/) || [String(t || "")])[0], 130);
+const qDays = n => n === 0 ? "Hoje" : n === 1 ? "Amanhã" : n + " dias";
+/* cumpriu? 1.º o registo da execução (D.execLog, escrito depois do treino), 2.º plano vs real (execEval); sem nenhum dos dois, null */
+function qExec(x) {
+  const L = (D.execLog || []).filter(e => e && e.d === x.iso), bad = L.find(e => !e.ok);
+  if (L.length) return {ok: !bad, txt: x.nota ? qFirst(x.nota) : qFirst((bad || L[L.length - 1]).t)};
+  const ev = execEval(x); return ev ? {ok: ev.key === "ok", txt: x.nota ? qFirst(x.nota) : qCap(ev.label)} : null;
+}
+/* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
+function qSess(x) {
+  const m = modeOf(x), c = unhx(x.code || ""), r = (String(x.ritmo || (x.detail && x.detail.ritmo) || "").match(/\d:\d{2}/) || [""])[0], f = (String(x.fc || (x.detail && x.detail.fc) || "").match(/\d{3}\s*[–-]\s*\d{3}/) || [""])[0].replace(/\s*[–-]\s*/, "–");
+  if (m === "DESCANSO") return "Descanso";
+  if (m === "PROVA") return "Prova";
+  if (m === "PACER") return "Pacer" + (r ? " a " + r : "");
+  if (m === "TESTE") return "Teste" + (r ? " a " + r : f ? " a FC " + f : "");
+  if (/^REC/i.test(c)) return "Recuperação";
+  if (/^SHAKEOUT/i.test(c)) return "Shakeout";
+  if (/^LR/i.test(c)) return "Longo";
+  if (m === "FÁCIL") return "Fácil" + (r ? " a " + r : "");
+  if (/LIM/i.test(c)) return "Limiar";
+  if (/subida|HILL|CAVALAR/i.test(c)) return "Subidas";
+  return "Qualidade";
+}
+
 /* ===== HOJE · como estou, o que faço, o que merece atenção ===== */
 function xRing(key, p, col, big, unit, label) {
   const pc = Math.max(0, Math.min(100, p == null ? 0 : p)).toFixed(0);
@@ -1408,7 +1563,11 @@ function doneCardX(x, label, right) {
   const ctx = [ent && ent.gear ? String(ent.gear) : "", wx && wx.t != null ? Math.round(wx.t) + " °C" : "", wx && wx.v != null ? "vento " + Math.round(wx.v) + " km/h" : "", wx && wx.r ? "chuva " + String(wx.r).replace(".", ",") + " mm" : "", wx && wx.c ? String(wx.c) : ""].filter(Boolean).join(" · ");
   tot += ctx ? `<div class="x-tot">${ctx}</div>` : "";
   const map = routeSVG(x.iso, 340, 150);
-  return `<details class="x-card x-sess x-done" data-mode="${modeOf(x)}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}><div class="x-title"><h2>${label}</h2><span class="x-muted">${right || dayLab(x.iso).join(" ")}</span></div><div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+  const isT = x.iso === todayISO(), md = modeOf(x), ex = qExec(x), rT = md === "PROVA" ? (rl && rl.of) || (String(x.nota || "").match(/chip (\d+:\d{2}(?::\d{2})?)/i) || [])[1] || (rl && rl.t) || tmS : "";
+  const qh = rT ? qa(isT ? "Como correu a prova de hoje?" : "Como correu o último?", right || dayLab(x.iso).join(" "), rT, qFirst(x.nota))
+    : isT ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), ex ? (ex.ok ? "Sim" : "Não") : "Feito", ex ? ex.txt : "Ainda sem avaliação contra o prescrito.", ex && ex.ok ? "var(--q-ok)" : "")
+    : qa("Como correu o último?", right || dayLab(x.iso).join(" "), ex ? (ex.ok ? "Cumprido" : "Não cumprido") : km ? km + " km" : "Feito", ex ? ex.txt : qFirst(x.nota), ex && !ex.ok ? "var(--q-no)" : "");
+  return `<details class="x-card x-sess x-done${isT && !rT && ex && !ex.ok ? Q_NO : ""}" data-mode="${md}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}>${qh}<div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
 
 function renderHoje() {
@@ -1453,9 +1612,10 @@ function renderHoje() {
   const hv = D.hrv, rvM = freshRhr(), rv = med == null ? null : rvM, av = acw;
   const Mh = Mt && Mt.hrv ? Mt.hrv : null, balH = (Mh && Mh.bal) || bal, h7 = Mh && Mh.avg7 != null && balH ? Mh.avg7 : null;
   const medS = med == null ? "—" : String(med).replace(".", ","), rLimS = rLim == null ? "—" : String(rLim).replace(".", ","), med3S = med == null ? "—" : String(med + 3).replace(".", ",");
-  const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
-  const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
-  const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
+  const SG = v.lvl === "rd" ? "var(--q-no)" : "var(--q-am)", CX = "var(--text)";   // sinal: a cor do veredicto; perto do limiar ou contexto: branco (não é sinal)
+  const hC = h7 == null ? N : h7 < balH[0] ? SG : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
+  const rC = rv == null ? N : rv >= rLim ? SG : rv >= rLim - 2 ? CX : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
+  const sC = sl == null ? N : sl < 5.5 ? SG : sl < 6 ? CX : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], dailyLatest = DY.reduce((m, x) => x.d && x.d > m ? x.d : m, ""), dailyAge = dailyLatest ? Math.floor((new Date(t + "T00:00:00") - new Date(dailyLatest + "T00:00:00")) / 864e5) : Infinity, dailyFresh = dailyAge >= 0 && dailyAge <= 2, last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH ? balH[0] + "–" + balH[1] : "—"} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low ?? "—"}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
@@ -1469,9 +1629,8 @@ function renderHoje() {
   let html = `<div class="x-head"><div><div class="x-eyebrow">${WDL[dN.getDay()]} · ${dN.getDate()} ${MESL[dN.getMonth()]}</div><h1>Hoje</h1></div><div class="x-date"><b>Semana ${wkN}</b>Plano de treino</div></div>`;
 
   /* estado: a cor vem só de verdict() (3 sinais v5.1) */
-  const bg = v.lvl === "nd" ? "linear-gradient(110deg,#262a2c,#1f2526)" : v.lvl === "ok" ? "linear-gradient(110deg,#10352f,#10252a)" : v.lvl === "am" ? "linear-gradient(110deg,#3a3116,#1f2526)" : "linear-gradient(110deg,#3d1b1b,#22201f)";
-  html += `<div class="x-card x-status" style="background:${bg};border-color:${v.col}55"><div class="x-statusleft"><div class="x-check" style="border-color:${v.col};color:${v.col}">${v.lvl === "nd" ? "–" : v.lvl === "ok" ? "✓" : v.lvl === "am" ? "!" : "✕"}</div><div><div class="x-muted">${lightN} · regras v5.1</div><div class="x-verdict" style="color:${v.col}">${v.txt}</div><div class="x-detail">${head} ${act}</div></div></div><div class="x-confidence"><span class="x-muted">Confiança</span><b>${conf[0].toUpperCase() + conf.slice(1)}</b><span class="x-muted">${3 - miss.length} de 3 sinais</span></div></div>`;
-  const whyX = `<div class="x-sigwhy">${sub ? `<div class="x-detail">${sub}${sub.endsWith(".") ? "" : "."}</div>` : ""}${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
+  html += `<div class="x-card x-status${v.lvl === "am" ? Q_AM : v.lvl === "rd" ? Q_NO : ""}">${qa("Como estou hoje?", lightN + " · regras v5.1", qCap(v.txt), v.lvl === "nd" ? act : head + " " + act, v.lvl === "ok" ? "var(--q-ok)" : "")}<div class="q-conf">Confiança <b>${conf[0].toUpperCase() + conf.slice(1)}</b> · ${3 - miss.length} de 3 sinais</div></div>`;
+  const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
   const sessX = (x, label) => {
@@ -1486,7 +1645,11 @@ function renderHoje() {
     /* tempo programado: coluna "Tempo alvo (min)" da folha Plano (x.dur), ou dur na linha S.; senão só o número do código EASY40/REC35 (nunca se inventa para os outros) */
     const durMin = (() => { if (m === "PACER" || m === "PROVA") return null; const e = x.dur != null ? x.dur : x.detail && x.detail.dur; const n = parseFloat(String(e ?? "").replace(",", ".")); if (isFinite(n) && n > 0) return Math.round(n); const mm = String(unhx(x.code) || "").match(/^(?:EASY|REC)(\d{2,3})(?!\d)/i); return mm ? +mm[1] : null; })();
     const mrow = !done && m !== "DESCANSO" && (kmB || rm0 || fm0 || durMin) ? `<div class="x-mrow${durMin ? " x-m4" : ""}">${cell("Distância", kmB, "km")}${durMin ? cell("Tempo", String(durMin), "min") : ""}${cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
-    let h = `<details class="x-card x-sess" data-mode="${m}"><summary><div class="x-title"><h2>${label}</h2><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span></div><div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-kind">${dayLab(x.iso).join(" ")}</div><div class="x-workname">${x.code}</div>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    const isT = x.iso === t, dd = daysUntil(x.iso);
+    const qh = isT && x.status === "not_done" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Não realizado", "")
+      : isT && done && m !== "DESCANSO" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Feito", "Ainda sem km na folha Plano.")
+      : qa(isT ? "O que faço hoje?" : dd === 1 ? "O que faço amanhã?" : "Qual é a próxima sessão?", dayLab(x.iso).join(" "), qSess(x), "");
+    let h = `<details class="x-card x-sess q-plan" data-mo="${m}"><summary>${qh}<div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-workname">${x.code}</div><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
     else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
@@ -1502,12 +1665,13 @@ function renderHoje() {
   if (last) L += doneCardX(last, "Último treino");
   if (nextRace) {
     const dd = daysUntil(nextRace.dateISO);
-    L += `<div class="x-card x-racehero" data-go="provas"><div class="x-eyebrow">Próxima prova${nextRace.cls ? " · classe " + nextRace.cls : ""}</div><div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${nextRace.date}${nextRace.dist ? " · " + cut(nextRace.dist, 40) : ""}</div></div><div class="x-count"><b>${dd}</b><small>${dd === 1 ? "dia" : "dias"}</small></div></div></div>`;
+    L += `<div class="x-card x-racehero" data-go="provas">${qa("Quando é a próxima prova?", nextRace.cls ? "classe " + nextRace.cls : "sem classe", qDays(dd), "")}<div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${nextRace.date}${nextRace.dist ? " · " + cut(nextRace.dist, 40) : ""}</div></div></div></div>`;
   }
 
   /* coluna direita: os 3 sinais, semana, leitura do treinador, a seguir */
   const pr = (x, a, b) => x == null ? 0 : (x - a) / (b - a) * 100;
-  let Rt = `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM</span></div><div class="x-ringrow">
+  const sNm = [S.sHrv ? "HRV baixa" : "", S.sRhr ? "FC alta" : "", S.sSono ? "Sono curto" : ""].filter(Boolean);
+  let Rt = `<div class="x-card">${qa("O que diz o corpo?", "os 3 sinais · decidem", sNm.length > 1 ? qNum(sNm.length) + " sinais" : sNm[0] || (v.lvl === "nd" ? "Sem dados" : "Sem sinais"), sub ? sub + (sub.endsWith(".") ? "" : ".") : "", v.lvl === "ok" ? "var(--q-ok)" : sNm.length ? (v.lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}<div class="x-ringrow">
 ${xRing("hrv", pr(h7, 30, 70), hC, h7 ?? "—", "ms", "HRV · 7 dias<br><span style=\"color:" + hC + "\">" + hS + "</span>")}
 ${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br><span style=\"color:" + sC + "\">" + sS + "</span>")}
 ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? rvM ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
@@ -1520,11 +1684,11 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
   const rK = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   const plan = kw.plan || D.weekTarget || 0, pct = plan ? Math.round(kw.real / plan * 100) : 0;
   const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
-  Rt += `<div class="x-card" data-go="semana" style="cursor:pointer"><div class="x-title"><h2>Semana até agora</h2><span class="x-muted">${f1c(kw.real)} / ${f1c(plan)} km</span></div><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:22px">${pct}%</b><span class="x-muted">do planeado</span></div><div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t;
+  Rt += `<div class="x-card" data-go="semana" style="cursor:pointer">${qa("Como vai a semana?", `${f1c(kw.real)} / ${f1c(plan)} km`, pct + "%", "do planeado na folha Plano.")}<div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t;
     return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
   const AL = D.alerts || [];
   const morningMiss = !Mt ? `<div class="x-insight" style="border-color:var(--gold);margin-bottom:10px">Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>` : "";
-  if (AL.length || morningMiss) Rt += `<div class="x-card"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">AVISOS</span></div>${morningMiss}${AL.length ? `<div class="x-insight">${AL[0]}</div>` : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}</div>`;
+  if (AL.length || morningMiss) Rt += `<div class="x-card">${qa("Que avisos tenho?", "leitura do treinador", qNum(AL.length + (morningMiss ? 1 : 0)), "")}${morningMiss}${AL.length ? `<div class="x-insight">${AL[0]}</div>` : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}</div>`;
 
   /* próximos 3 dias e carga (contexto) */
   const dayPlus = n => { const d = new Date(t + "T00:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
@@ -1533,7 +1697,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
   let k7 = 0, k28 = 0; for (let i = 0; i < 7; i++) k7 += kmOn(dayPlus(-i)); for (let i = 7; i < 35; i++) k28 += kmOn(dayPlus(-i));
   const avg4 = k28 / 4, jump = avg4 > 0 && PLAN.some(x => x.kmReal != null) ? k7 / avg4 : null;
   const soon = D.races.filter(r => !r.off && daysUntil(r.dateISO) >= 0 && daysUntil(r.dateISO) <= 14);
-  Rt += `<div class="x-card"><div class="x-title"><h2>A seguir</h2><span class="x-muted">folha Plano</span></div>${n3.map(x => { const [wd, dn] = dayLab(x.iso), m = x.code ? modeOf(x) : null;
+  Rt += `<div class="x-card">${(() => { const a = n3.find(x => x.code); return qa(!a ? "E a seguir?" : daysUntil(a.iso) === 1 ? "E amanhã?" : daysUntil(a.iso) === 2 ? "E depois de amanhã?" : "E a seguir?", "folha Plano", a ? qSess(a) : "Sem sessões", ""); })()}${n3.map(x => { const [wd, dn] = dayLab(x.iso), m = x.code ? modeOf(x) : null;
     return `<div class="x-listrow"><div><b>${x.code ? (x.icon || "") + " " + x.code : '<span style="color:var(--sub)">sem sessão na folha</span>'}</b><small>${[m ? m.toLowerCase() : "", x.fc || (x.detail && x.detail.fc) || ""].filter(Boolean).join(" · ")}</small></div><div class="r"><b>${wd} ${dn}</b><small>${x.km && x.km !== "0" ? String(x.km).replace(".", ",") + " km" : ""}</small></div></div>`; }).join("")}
 <p class="x-note" style="margin:10px 0 0">Carga (contexto): 7 dias <b>${f1(k7)} km</b>${jump != null ? ` · média das 4 semanas anteriores ${f1(avg4)} km · <b style="color:${jump > 1.3 ? "var(--gold)" : "inherit"}">×${jump.toFixed(2).replace(".", ",")}</b>${jump > 1.3 ? " · salto de volume" : ""}` : ""}${soon.length ? `<br>Provas e pacers em 14 dias: ${soon.map(r => `${r.date} ${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}${r.cls ? " (" + r.cls + ")" : ""}`).join(" · ")}` : ""}</p></div>`;
 
@@ -1559,27 +1723,26 @@ function renderSemana() {
   /* D.weekLabel só vale na semana a que se refere ("Semana NN" = semana ISO de hoje); senão, fica o rótulo genérico */
   const wkNo = (() => { const t = new Date(wkNow[3] + "T12:00:00"), y0 = new Date(t.getFullYear(), 0, 1); return Math.ceil((Math.floor((t - y0) / 864e5) + 1) / 7); })();
   const lbl0 = D.weekLabel ? D.weekLabel.split(" · ") : [], lbl = lbl0[0] === "Semana " + wkNo ? lbl0 : [];
-  let html = `<div class="pn wh"><div class="eb">${lbl[0] || "Esta semana"} · ${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}</div>
-<div class="big">${f1c(real)}<small>/ ${f1c(plan)} km</small></div><div class="lb">${lbl.slice(2).join(" · ") || "feitos / planeados na folha Plano"}</div>
+  let html = `<div class="pn wh">${qa("Quanto falta esta semana?", `${lbl[0] ? lbl[0] + " · " : ""}${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}`, !plan ? "Sem plano" : remain > 0 ? f1c(remain) + " km" : "Nada", lbl.slice(2).join(" · ") || "Para cumprir a folha Plano.")}
 <div class="pbar"><i style="width:${plan ? Math.min(100, real / plan * 100).toFixed(1) : 0}%"></i></div>
-<div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Faltam</small><b>${f1c(remain)}</b><em>km planeados</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
+<div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Feitos</small><b>${f1c(real)}</b><em>de ${f1c(plan)} km</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
   const sec = {cal: "", coach: "", dia: "", vol: ""};
 
   /* notas do treinador: o que nas regras A/B não é da sessão (semana, contexto, outros dias) */
   { const by = new Map(); PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNow[6]).sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a) && String(a[1] || "").trim()).forEach(a => by.set(String(a[0]).trim().toLowerCase(), [a[0], a[1], x]))); const C = D.coach && D.coach.d && D.coach.d >= wkNow[0] ? D.coach : null; if (C && C.semana) by.delete("semana"); const notes = [...by.values()];
-    if (C) { const esc = v => String(v == null ? "" : v); const vc = /acima|abaixo|falh/i.test(C.veredicto || "") ? "var(--qual)" : "var(--teal)";
-      sec.coach += `<div class="x-card x-coach"><div class="x-title"><h2>Leitura do treinador</h2><span class="x-tag">DEPOIS DE ${dayLab(C.d).join(" ").toUpperCase()}</span></div>
-<div class="co-s"><b>${esc(C.sess)}</b>${C.veredicto ? `<span class="co-v" style="background:${vc}">${esc(C.veredicto)}</span>` : ""}</div>
+    if (C) { const esc = v => String(v == null ? "" : v);       const cBad = /acima|abaixo|falh/i.test(C.veredicto || "");
+      sec.coach += `<div class="x-card x-coach">${qa("O que diz o treinador?", "depois de " + dayLab(C.d).join(" "), C.veredicto ? esc(C.veredicto) : "Sem veredicto", esc(C.sess), C.veredicto ? (cBad ? "var(--q-no)" : "var(--q-ok)") : "")}
 <div class="co-3">${[["Planeado", C.plan], ["Prescrito", C.presc], ["Feito", C.feito]].filter(r => r[1]).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join("")}</div>
 ${C.leitura ? `<div class="co-l">${esc(C.leitura)}</div>` : ""}
 ${(C.proximos || []).length ? `<h3 class="co-h">Próximos treinos</h3><div class="co-n">${C.proximos.map(r => `<div><span class="co-d">${esc(r[0])}</span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>` : ""}
 ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</div>` : ""}
 <div class="ru-src" style="margin-top:10px">Escrita a ${dayLab(C.asOf || C.d).join(" ")} depois do treino. Dá indicações; o plano só muda com decisão tua.</div></div>`; }
-    if (notes.length) sec.coach += `<div class="x-card x-coach"><div class="x-title"><h2>${C ? "Notas dos cartões A/B" : "Leitura do treinador"}</h2><span class="x-tag">ESTA SEMANA</span></div><div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
+    if (notes.length) sec.coach += `<div class="x-card x-coach">${qa(C ? "Que notas há nos cartões A/B?" : "O que diz o treinador?", "esta semana", qNum(notes.length, true) + (C ? "" : notes.length === 1 ? " nota" : " notas"), "")}<div class="ru-l">${notes.map(([k, txt, x]) => `<div class="ru-i"><span class="ru-h">${k}</span><span class="ru-t">${txt}</span><span class="ru-src">escrita no cartão A/B de ${dayLab(x.iso).join(" ")}</span></div>`).join("")}</div></div>`; }
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
-  sec.cal += `<div class="x-card"><div class="x-title"><h2>Calendário de treino</h2><span class="x-tag">${pDays.length} sessões planeadas</span></div><div class="x-calendar">${wkNow.map(iso => {
+  const lDays = pDays.filter(iso => iso >= t && !doneDays.includes(iso) && !planOfDay(iso).every(x => x.status === "not_done")), nMiss = wkNow.filter(iso => PLAN.some(x => x.iso === iso && x.status === "not_done")).length;
+  sec.cal += `<div class="x-card">${qa("Que treinos tenho?", pDays.length + " sessões planeadas", !pDays.length ? "Sem plano" : !lDays.length ? "Nenhum por fazer" : (lDays.length === 1 ? "Falta " : "Faltam ") + qNum(lDays.length).toLowerCase(), [lDays.map((iso, i) => { const w = qSess(planOfDay(iso)[0]).replace(/ a .*$/, ""); return i ? w.toLowerCase() : w; }).join(", "), nMiss ? nMiss + (nMiss === 1 ? " não realizada" : " não realizadas") : ""].filter(Boolean).join(" · "))}<div class="x-calendar">${wkNow.map(iso => {
     const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), missed = PLAN.some(x => x.iso === iso && x.status === "not_done"), pk = planKm(iso), rk = realKm(iso);
     const lbl = m === "DESCANSO" ? "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
     return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : missed ? "!" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
@@ -1598,7 +1761,7 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
         return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
     }).join("");
   };
-  sec.dia += `<div class="sh"><h2>Dia a dia</h2><span>toca num dia para o detalhe</span></div>${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}<div class="pn tl">${timeline(wkNow, false)}</div>`;
+  sec.dia += `<div class="pn tl">${qa("O que faço em cada dia?", "toca num dia", doneDays.length + " de " + pDays.length + (pDays.length === 1 ? " feita" : " feitas"), "")}${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}${timeline(wkNow, false)}</div>`;
   const kN = weekKm(wkNext[0]), nItems = PLAN.filter(x => wkNext.includes(x.iso));
   if (nItems.length) sec.dia += `<details><summary>Próxima semana · ${f1c(kN.plan || nItems.reduce((a, x) => a + kmPlanOf(x), 0))} km planeados</summary><div class="body tl">${timeline(wkNext, false)}</div></details>`;
 
@@ -1607,7 +1770,9 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
   for (let i = 9; i >= 0; i--) { const d = new Date(wkNow[0] + "T00:00:00"); d.setDate(d.getDate() - 7 * i); const kk = weekKm(isoOf(d));
     if (kk.has || kk.plan) wl.push({w: d.getDate() + "/" + (d.getMonth() + 1), km: Math.round(kk.real * 10) / 10, target: kk.plan ? Math.round(kk.plan * 10) / 10 : null, cur: i === 0}); }
   const maxLoad = Math.max(1, ...wl.map(w => Math.max(w.km, w.target || 0)));
-  if (wl.length) sec.vol += `<div class="sh"><h2>Volume</h2><span>últimas ${wl.length} semanas · km</span></div><div class="pn"><div class="vol">${wl.map(w => `<div><div class="v" style="color:${w.cur ? "var(--orange)" : "var(--text)"}">${String(w.km).replace(".", ",")}</div><div class="p"><i style="height:${(w.km / maxLoad * 100).toFixed(1)}%;background:${w.cur ? "var(--orange)" : "#3A4352"}"></i>${w.target ? `<u style="bottom:${(w.target / maxLoad * 100).toFixed(1)}%"></u>` : ""}</div><div class="w">${w.w}</div></div>`).join("")}</div><div class="small" style="margin-top:10px"><span style="color:var(--gold)">- -</span> Km alvo da semana na folha Plano · barra = Km real (semanas de segunda a domingo)</div></div>`;
+  /* sobe ou não: as duas últimas semanas completas; menos de 2 km de diferença é ruído (o mesmo limiar das 4 vs 4 semanas do Progresso) */
+  const wc = wl.filter(w => !w.cur).slice(-2), wd2 = wc.length === 2 ? wc[1].km - wc[0].km : null, kS = v => String(v).replace(".", ",");
+  if (wl.length) sec.vol += `<div class="pn">${qa("O volume está a subir?", `últimas ${wl.length} semanas · km`, wd2 == null ? "Sem dados" : Math.abs(wd2) < 2 ? "Está igual" : wd2 > 0 ? "Sim" : "Não", wd2 == null ? "" : `${kS(wc[1].km)} km na semana de ${wc[1].w}, ${kS(wc[0].km)} na anterior.`)}<div class="vol">${wl.map(w => `<div><div class="v" style="color:${w.cur ? "var(--orange)" : "var(--text)"}">${String(w.km).replace(".", ",")}</div><div class="p"><i style="height:${(w.km / maxLoad * 100).toFixed(1)}%;background:${w.cur ? "var(--orange)" : "#3A4352"}"></i>${w.target ? `<u style="bottom:${(w.target / maxLoad * 100).toFixed(1)}%"></u>` : ""}</div><div class="w">${w.w}</div></div>`).join("")}</div><div class="small" style="margin-top:10px"><span style="color:var(--gold)">- -</span> Km alvo da semana na folha Plano · barra = Km real (semanas de segunda a domingo)</div></div>`;
   /* sub-separadores da Semana (12 Dez): só apresentação; o resumo fica sempre visível */
   const stabs = [["cal", "Calendário"], ["coach", "Treinador"], ["dia", "Dia a dia"], ["vol", "Volume"]].filter(([k]) => sec[k]);
   if (!sec[semTab]) semTab = stabs.length ? stabs[0][0] : "cal";
@@ -1642,7 +1807,7 @@ function trofeuMarcasHTML() {
     const geral = !rows.length ? `<div class="small" style="padding:10px 0">Geral ainda sem leitura do site.</div>` : `<table class="tf-tab"><tr><th>#</th><th>Nome</th><th>Provas</th><th>Pontos</th></tr>${rows.map(r => `<tr class="${r[1] === meName ? "me" : r[0] > 5 ? "tf-more" : ""}"><td><span class="tf-pos" style="${medal(r[0]) ? `background:${medal(r[0])}33;color:${medal(r[0])}` : ""}">${r[0]}</span></td><td>${short(r[1])}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join("")}</table>${rows.length > 6 ? `<button class="tf-all" data-tfall>Ver a classificação toda (${rows.length})</button>` : ""}`;
     const porProva = `<table class="tf-tab"><tr><th>Prova</th><th>Data</th><th>Pos. M35</th><th>Pts</th><th>Tempo</th></tr>${(T.races || []).map(r => { const x = ST.find(y => y.d === r[0]);
       return `<tr class="${x ? "" : "tf-dim"}"><td>${r[1]}</td><td>${dlab(r[0])}</td><td>${x ? x.pos + ".º" : r[0] < t0 ? "—" : ""}</td><td>${x ? "<b>" + ptsOf(x.pos) + "</b>" : ""}</td><td style="font-family:monospace">${x && x.time ? x.time : ""}</td></tr>`; }).join("")}<tr class="tf-tot"><td colspan="3">Total · ${done} de ${T.total} provas</td><td><b>${myPts}</b></td><td></td></tr></table>`;
-    prov.push(`<div class="card tf"><div class="tf-h"><div><div class="race-prio">Troféu "Sintra a Correr" ${T.season} · M35</div><div class="tf-big">${pos ? pos + ".º" : "—"} <small>${pts ?? 0} pts · ${done}/${T.total} provas</small></div>
+    prov.push(`<div class="card tf"><div class="tf-h"><div>${qa("Em que lugar estou no Troféu?", "M35 · " + T.season, pos ? pos + ".º lugar" : "Sem lugar", `${pts ?? 0} pts · ${done}/${T.total} provas · Troféu "Sintra a Correr"`)}
       <div class="small">${ahead ? `a ${ahead[3] - pts} pt${ahead[3] - pts === 1 ? "" : "s"} do ${ahead[0]}.º` : pos === 1 ? "na frente" : ""}${behind ? ` · ${pts - behind[3]} pt${pts - behind[3] === 1 ? "" : "s"} de vantagem sobre o ${behind[0]}.º` : ""}${nx ? ` · próxima: ${nx[1]}, ${dlab(nx[0])}` : ""}</div></div></div>
       <div class="tf-tabs"><button class="on" data-tf="g">Troféu</button><button data-tf="p">Por prova</button></div>
       <div class="tf-note">Classificação provisória — válida a partir de ${T.min} provas.${SD && SD.asOf ? ` Site da Câmara, lido a ${dlab(SD.asOf)}.` : ""}</div>
@@ -1684,8 +1849,7 @@ function provaAHTML(r) {
   const cells = meia ? [["PB (2016)", "1:27:04"], ["Meia 2026", "1:32:55"]] : dez ? [["PB (2007)", "36:24"], ["10 km 2026", GOAL.bestTxt]] : [];
   const foot = r.prep ? `Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cpTxt ? " · próximo ponto de controlo " + cpTxt : ""}${(pr.mustDo || []).length ? " · obrigatórias: " + pr.mustDo.join(", ") : ""}`
     : dez ? `Chip ≤${vd.nextTime || "39:19"} sobe o VDOT oficial para ${vd.next || 53}` : "";
-  return `<div class="og-hero"><div class="k">Prova A · ${meia ? "meia maratona" : r.km || "distância por definir"}</div><div class="n">${r.name} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}</div>
-<div class="row"><div class="t">${meta || "sem meta"}${pace ? `<small>${pace}/km</small>` : ""}</div><div class="cd">${dd}<small>${dd === 1 ? "dia" : "dias"}</small></div></div>
+  return `<div class="og-hero">${qa("Qual é a meta?", `prova A · ${meia ? "meia maratona" : r.km || "distância por definir"}`, meta || "Sem meta", `${pace ? pace + "/km · " : ""}${dd === 0 ? "hoje" : dd === 1 ? "1 dia" : dd + " dias"}<br>${r.name} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}`)}
 ${cells.length ? `<div class="og-g">${cells.concat([["VDOT", f1(vOff) + "→" + f1(vGoal)]]).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>` : ""}
 ${foot ? `<div class="small" style="margin-top:10px">${foot}</div>` : ""}</div>`;
 }
@@ -1709,24 +1873,24 @@ function renderProvas() {
   const inDays = n => n === 0 ? "hoje" : n === 1 ? "amanhã" : "em " + n + " dias";
   let html = "";
   if (hero) { const dd = daysUntil(hero.dateISO);
-    html += `<div class="rh"><div class="eb">Próxima prova · ${hero.date}</div><div class="nm">${hero.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div>
-<div class="row"><div>${clsChip(hero)}<div class="small" style="margin-top:6px">${clsTxt(hero)}</div></div><div class="cd">${dd}<small>${dd === 0 ? "hoje" : dd === 1 ? "dia" : "dias"}</small></div></div>
+    html += `<div class="rh">${qa("Quando é a próxima prova?", hero.date, qDays(dd), hero.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · "))}
+<div class="q-cls">${clsChip(hero)}<span class="small">${clsTxt(hero)}</span></div>
 <div class="ds">${hero.dist}</div>${goalLine(hero)}</div>`; }
   if (aRace && aRace !== hero) { const dd = daysUntil(aRace.dateISO);
     html += `<div class="rc" style="margin-top:0"><div><div class="eb" style="margin-bottom:4px;color:var(--orange)">Prova A · ${aRace.date}</div><div class="n">${aRace.name}</div><div class="small">${cut(aRace.dist, 120)}</div></div><div class="cd">${dd}<small>dias</small></div></div>`; }
 
   /* Troféu Sintra e marcas logo a seguir à próxima prova (pedido dele, 7 Dez) */
-  html += `<div class="sh"><h2>Troféu Sintra</h2><span>resultados</span></div>${trofeuMarcasHTML()}`;
+  html += `<div class="sh q-sec" data-k="tf"><h2>Troféu Sintra</h2><span>resultados</span></div>${trofeuMarcasHTML()}`;
 
   /* época: linha do tempo das provas dos próximos 60 dias, cor = classe */
   const near = up.filter(r => daysUntil(r.dateISO) <= 60), later = up.filter(r => daysUntil(r.dateISO) > 60);
   const srow = r => { const d = new Date(r.dateISO + "T00:00:00"), dd = daysUntil(r.dateISO);
     return `<div class="season-r"><div class="dt">${d.getDate()} ${MESC[d.getMonth()]}<small>${WDN[d.getDay()]}${d.getFullYear() !== new Date().getFullYear() ? " · " + d.getFullYear() : ""}</small></div><div class="ax"><i style="background:${clsCol(r)}"></i></div><div><div class="n" style="${r.cls === "A" ? "color:var(--orange)" : ""}">${r.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div><div class="s">${clsTxt(r)}</div><div class="s">${cut(r.dist, 140)}</div></div><div class="in">${inDays(dd)}</div></div>`; };
-  html += `<div class="sh"><h2>Época</h2><span>próximos 60 dias · <span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C</span></div><div class="pn season">${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
+  html += `<div class="sh q-sec" data-k="pr"><h2>Época</h2></div><div class="pn season">${qa("Que provas tenho?", "próximos 60 dias", qNum(near.length, true), `<span class="q-leg"><span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C</span>`)}${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
   if (later.length) html += `<details><summary>Mais à frente · ${later.length} provas</summary><div class="body season">${later.map(srow).join("")}</div></details>`;
 
   /* objetivos por distância (8 Dez, pedido dele): só o que foi decidido no projeto; a meia lê D.prep */
-  html += `<div class="sh"><h2>Objetivo</h2><span>por distância</span></div>` + objetivosHTML();
+  html += `<div class="sh q-sec" data-k="ob"><h2>Objetivo</h2><span>por distância</span></div>` + objetivosHTML();
 
   /* Troféu Sintra e marcas (antes eram desenhados pelo Progresso dentro deste separador) */
 
@@ -1759,16 +1923,18 @@ function saudeTopHTML() {
   const F = (D.feel || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), lf = F[F.length - 1];
   const acw = Mt ? numOf(D.acwr) : null;
   const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
-  return `<div class="x-card"><div class="x-title"><h2>Os 3 sinais</h2><span class="x-tag">DECIDEM · v5.1</span></div><div class="x-ringrow">
-${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}
-${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
-${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rv ?? rvM ?? "—", "bpm", "FC repouso")}
+  const vS = verdict(), gS = vS.sig, sN = [gS.sHrv ? "HRV baixa" : "", gS.sRhr ? "FC alta" : "", gS.sSono ? "Sono curto" : ""].filter(Boolean), recH = Mt && D.recoveryH != null ? D.recoveryH + " h" : null;
+  const SG = vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)", CX = "var(--text)";
+  return `<div class="x-card">${qa("O que diz o corpo?", "os 3 sinais · decidem · v5.1", sN.length > 1 ? qNum(sN.length) + " sinais" : sN[0] || (vS.lvl === "nd" ? "Sem dados" : "Sem sinais"), "", vS.lvl === "ok" ? "var(--q-ok)" : sN.length ? (vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}<div class="x-ringrow">
+${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? SG : G, h7 ?? "—", "ms", "HRV · 7 dias")}
+${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? SG : sl < 6 ? CX : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
+${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? SG : rv >= rLim - 2 ? CX : G, rv ?? rvM ?? "—", "bpm", "FC repouso")}
 </div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal ? bal[0] + "–" + bal[1] : "—"} ms · mediana FC 28 dias ${med == null ? "—" : String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
-<div class="x-grid x-two"><div class="x-card"><div class="x-title"><h2>Carga e recuperação</h2><span class="x-muted">contexto · não decide</span></div>
+<div class="x-grid x-two"><div class="x-card">${qa("Quanto falta recuperar?", "contexto · não decide", recH ? recH.replace(".", ",") : "Sem dados", "Carga e recuperação, pela Garmin.")}
 <div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
 <div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${Mt && D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></div>
 <p class="x-note" style="margin:8px 0 0">Sono, Body Battery e prontidão da Garmin estão no relatório da manhã, logo abaixo.</p></div>
-<div class="x-card"><div class="x-title"><h2>Diário de sensações</h2><span class="x-tag">RELÓGIO</span></div>${lf ? `<div class="x-listrow"><div><b>RPE · último treino</b><small>${dayLab(lf.d).join(" ")} · ${lf.s}</small></div><b>${lf.rpe ?? "—"} / 10</b></div>
+<div class="x-card">${qa("Como me senti no último?", "relógio", lf ? feelTxt(lf.feel) === "—" ? (lf.rpe != null ? "RPE " + lf.rpe : "Sem dados") : feelTxt(lf.feel) : "Sem registos", "Diário de sensações.")}${lf ? `<div class="x-listrow"><div><b>RPE · último treino</b><small>${dayLab(lf.d).join(" ")} · ${lf.s}</small></div><b>${lf.rpe ?? "—"} / 10</b></div>
 <div class="x-listrow"><div><b>Sensação</b><small>avaliação no fim da atividade</small></div><b>${feelTxt(lf.feel)}</b></div>
 <div class="x-listrow"><div><b>Pernas</b><small>palavra no "treino feito"</small></div><b>${lf.pernas || "—"}</b></div>
 <p class="x-note" style="margin:8px 0 0">Últimos 7 registos · RPE: ${F.slice(-7).map(f => f.rpe ?? "—").join(" · ")}. Contexto, nunca gatilho.</p>` : `<p class="x-note">Ainda sem registos (chave D.feel).</p>`}</div></div>`;
@@ -1808,6 +1974,10 @@ const SVG_IC = {
 };
 function svgIcon(k) { return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_IC[k] || SVG_IC.run}</svg>`; }
 
+/* ícone da sessão pelo tipo: os emojis escritos nas linhas S. da folha dão lugar ao ícone de linha */
+function icoOf(x) { const m = modeOf(x), c = unhx(x.code || "");
+  return svgIcon(m === "DESCANSO" ? "rest" : m === "PROVA" ? "race" : m === "PACER" ? "pacer" : m === "TESTE" ? "test" : m === "FÁCIL" ? (/^REC/i.test(c) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(c) ? "hill" : "qual"); }
+
 /* Provas em separadores: Próximas (próxima prova, prova A e época) · Troféu (resultados e regras) · Objetivo · Feitas */
 function provasTabs(pane) {
   if (!pane || pane.querySelector(":scope > .x-pills")) return;
@@ -1816,7 +1986,8 @@ function provasTabs(pane) {
   let cur = "pr";
   kids.forEach(el => {
     const t = (el.innerText || "").trim();
-    if (el.classList.contains("sh")) cur = /^Trof/i.test(t) ? "tf" : /^Objetivo/i.test(t) ? "ob" : /^(Época|Epoca)/i.test(t) ? "pr" : cur;
+    if (el.dataset.k) cur = el.dataset.k;   // cabeçalho escondido: a pergunta do cartão faz de título
+    else if (el.classList.contains("sh")) cur = /^Trof/i.test(t) ? "tf" : /^Objetivo/i.test(t) ? "ob" : /^(Época|Epoca)/i.test(t) ? "pr" : cur;
     let g = cur;
     if (el.tagName === "DETAILS" && /Regras do Trof/i.test(t)) g = "tf";
     if (el.tagName === "DETAILS" && /já feitas/i.test(t)) g = "fe";
@@ -1995,8 +2166,9 @@ function renderProgresso() {
   const bars = (vals, col, labels, fmt, target, key, info) => { const mx = Math.max(...vals.map(v => v || 0), target || 0) || 1, n = vals.length, bw = 100 / n;
     if (key) window.PGI[key] = info;
     return `<svg viewBox="0 0 100 62" class="pg-bars" preserveAspectRatio="none">${target ? `<line x1="0" x2="100" y1="${50 - target / mx * 44}" y2="${50 - target / mx * 44}" stroke="var(--gold)" stroke-dasharray="2 2" stroke-width=".5"/>` : ""}${vals.map((v, i) => `<rect x="${i * bw}" width="${bw}" y="0" height="62" fill="transparent"${key ? ` data-pgk="${key}" data-pgi="${i}"` : ""}/>` + (v == null ? "" : `<rect class="pg-b" x="${i * bw + bw * .15}" width="${bw * .7}" y="${50 - v / mx * 44}" height="${v / mx * 44}" rx="1" fill="${i === n - 1 ? col : col + "88"}" pointer-events="none"/>`)).join("")}</svg>${axis(labels)}${fmt ? axis(vals.map(fmt)) : ""}${key ? `<div class="pg-info" id="pgi-${key}">${info[n - 1] || ""}</div>` : ""}`; };
-  const card = (title, big, sub, right, detail, tag) => `<details class="pg-card"><summary><div class="pg-top"><span class="pg-t">${title}${tag ? ` <span class="pg-tag">${tag}</span>` : ""}</span><span class="pg-more">›</span></div>
-    <div class="pg-row"><div><div class="pg-big">${big}</div><div class="pg-sub">${sub || ""}</div></div><div class="pg-right">${right || ""}</div></div></summary><div class="pg-detail">${detail}</div></details>`;
+  const QT = {"Estado fisiológico": "Como está o corpo?", "Eficiência nos fáceis": "A que ritmo corro a FC 140?", "Execução contra o prescrito": "Quantos treinos passei do teto?", "Distribuição de carga": "A carga está equilibrada?", "Volume semanal": "Quanto corri?", "Sono": "Quanto durmo?", "Teste A (FC 135–139)": "Que ritmo dá a FC 135–139?", "Limiar e zonas": "Onde está o limiar?", "VO2max e previsões": "Quanto vale o VO2max?", "VDOT": "Como evoluiu o VDOT?", "Calibrações": "Quando é a próxima calibração?", "Semana": "Quantas sessões fiz?", "Sequência": "Há quantas semanas não paro?", "Peso": "Quanto peso?"};
+  const card = (title, big, sub, right, detail, tag) => `<details class="pg-card"><summary><div class="q-h"><h2 class="q-q">${QT[title] || title}</h2><span class="pg-more">›</span></div>
+    <div class="pg-row"><div><div class="pg-big">${big}</div><div class="pg-sub">${sub || ""}</div></div><div class="pg-right">${right || ""}</div></div>${QT[title] ? `<div class="pg-t">${title}${tag ? ` <span class="pg-tag">${tag}</span>` : ""}</div>` : ""}</summary><div class="pg-detail">${detail}</div></details>`;
   const sec = t => `<div class="pg-sec">${t}</div>`;
   const labels = W.map(x => dlab(x.w)), tgt = parseFloat(D.weekTarget) || null, out = [], prov = [];
   const PT = window.PGT || "ev", tabOpen = k => `<div class="pg-tab" data-pgt="${k}"${PT === k ? "" : ' style="display:none"'}>`;
@@ -2020,7 +2192,7 @@ function renderProgresso() {
     return `<b>${wd} ${dlab(iso)}</b>${st}<div class="pg-pr"><span>Planeado</span><span>${pTxt}</span></div><div class="pg-pr"><span>Realizado</span><span>${rTxt}</span></div>${r && r.ctl ? `<div class="pg-pr"><span>Carga</span><span>aguda ${r.atl} · ACWR ${(r.atl / r.ctl).toFixed(2).replace(".", ",")}</span></div>` : ""}`; };
   window.PGI.dia = wDays.map(dayInfo);
   const tIdx = Math.max(0, wDays.indexOf(today));
-  out.push(`<div class="pg-card pg-open"><div class="pg-top"><span class="pg-t">Esta semana</span><span class="pg-sub">${dlab(wDays[0])}–${dlab(wDays[6])}</span></div>
+  out.push(`<div class="pg-card pg-open">${qa("Como vai a semana?", `${dlab(wDays[0])}–${dlab(wDays[6])}`, (parseFloat(D.weekTarget) || pKm) ? Math.round(dKm / (parseFloat(D.weekTarget) || pKm) * 100) + "%" : dec(dKm) + " km", "")}
     <div class="pg-rings">${ring(dKm, parseFloat(D.weekTarget) || pKm, dec(dKm), "/ " + (parseFloat(D.weekTarget) ? D.weekTarget : dec(pKm)) + " km", "var(--orange)")}${ring(dSes, pSes, dSes + "/" + pSes, "sessões · " + hm(dMin / 60), "var(--teal)")}</div>
     <div class="pg-days">${wDays.map((iso, i) => { const r = dOf(iso), p = planOf(iso); return `<button class="pg-day${i === tIdx ? " sel" : ""}" data-pgk="dia" data-pgi="${i}"><span>${"STQQSSD"[i]}</span><i style="background:${r && r.km ? "var(--teal)" : iso < today && p.length ? "var(--orange)" : p.length ? "var(--dim)" : "transparent"};border-color:${p.length ? "var(--dim)" : "var(--border)"}"></i></button>`; }).join("")}</div>
     <div class="pg-info" id="pgi-dia">${window.PGI.dia[tIdx]}</div></div>`);
@@ -2031,7 +2203,7 @@ function renderProgresso() {
     const last = DY[n - 1], ac = last.atl / last.ctl, acT = ac.toFixed(2).replace(".", ","), over = DY.slice(-10).filter(x => x.atl / x.ctl < .8).length;
     const msg = ac > 1.5 ? `<b style="color:var(--orange)">Acima de 1,5 — assinalado.</b> Continua a ser contexto, não sinal: não entra no veredicto da manhã. Lê primeiro a carga real dos 7–14 dias (provas e pacers).` : ac > 1.3 ? `<b style="color:var(--gold)">Entre 1,3 e 1,5 — contexto.</b> Sem alerta pela v5.1; vê se há provas ou pacers seguidos.` : ac >= .8 ? `<b style="color:var(--teal)">Dentro da faixa.</b> ACWR ${acT}: a carga dos últimos 7 dias está alinhada com o que tens treinado.` : `<b style="color:var(--gold)">Abaixo de 0,8.</b> Só conta se durar 10 dias fora de taper ou pós-prova (${over}/10 até agora) e aí significa sub-estímulo, não aliviar.`;
     window.PGI.carga = DY.map(x => dayInfo(x.d));
-    out.push(`<div class="pg-card pg-open"><div class="pg-top"><span class="pg-t">Carga de treino <span class="pg-tag">ACWR ${acT}</span></span><span class="pg-sub">${n} dias</span></div>
+    out.push(`<div class="pg-card pg-open">${qa("Como está a carga?", n + " dias · contexto", ac > 1.5 ? "Acima de 1,5" : ac > 1.3 ? "Entre 1,3 e 1,5" : ac >= .8 ? "Dentro da faixa" : "Abaixo de 0,8", "")}<div class="pg-t">Carga de treino <span class="pg-tag">ACWR ${acT}</span></div>
       <svg viewBox="0 0 100 62" class="pg-load" preserveAspectRatio="none"><polygon points="${band}" fill="#5A6B8A33"/><polyline fill="none" stroke="var(--text)" stroke-width=".8" points="${DY.map((x, i) => `${X(i)},${Y(x.atl)}`).join(" ")}"/>${DY.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.atl)}" r="${i === n - 1 ? 1.8 : 1.1}" fill="${x.atl / x.ctl > 1.5 ? "var(--orange)" : i === n - 1 ? "var(--text)" : "var(--card)"}" stroke="var(--text)" stroke-width=".5" pointer-events="none"/><rect x="${X(i) - 46 / (n - 1)}" width="${92 / (n - 1)}" y="0" height="62" fill="transparent" data-pgk="carga" data-pgi="${i}"/>`).join("")}</svg>
       ${axis(DY.map(x => dlab(x.d)).map((l, i) => i % 7 === (n - 1) % 7 ? l : ""))}
       <div class="pg-legend"><span><i style="background:#5A6B8A55"></i>faixa segura (0,8–1,3 × crónica)</span><span><i style="background:var(--text)"></i>carga aguda (7 dias)</span></div>
@@ -2090,7 +2262,7 @@ function renderProgresso() {
     <div class="pg-note">6–7 h é o teu normal; abaixo de 5h30 é sinal; abaixo de 5 h não há sessão intensa. Tracejado = 6 h. A noite de sexta é curta por norma (ensaio). [medido]</div>`));
 
   { const prs = P.prs || [];
-    out.push("</div>" + tabOpen("mk") + `<div class="x-card"><div class="x-title"><h2>Marcas</h2><span class="x-tag">REGISTO</span></div>${prs.length ? prs.map(p => `<div class="x-listrow"><div><b>${p[0]}</b><small>${p[2]}</small></div><b style="font-size:20px;font-variant-numeric:tabular-nums">${p[1]}</b></div>`).join("") : '<p class="x-note">Sem marcas registadas (D.progress.prs).</p>'}<p class="x-note" style="margin:10px 0 0">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</p></div>`); }
+    out.push("</div>" + tabOpen("mk") + `<div class="x-card">${qa("Quais são as minhas marcas?", "registo", prs.length ? prs[0][1] : "Sem marcas", prs.length ? prs[0][0] : "")}${prs.length ? prs.map(p => `<div class="x-listrow"><div><b>${p[0]}</b><small>${p[2]}</small></div><b style="font-size:20px;font-variant-numeric:tabular-nums">${p[1]}</b></div>`).join("") : '<p class="x-note">Sem marcas registadas (D.progress.prs).</p>'}<p class="x-note" style="margin:10px 0 0">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</p></div>`); }
   out.push("</div>" + tabOpen("te")); out.push(sec("Testes e calibrações"));
   // Teste A
   const tA = P.testeA || [], tl = tA[tA.length - 1];
@@ -2151,15 +2323,18 @@ function renderProgresso() {
   const VDh = P.vdot || {}, vOff = VDh.official != null ? VDh.official : D.vdot, vNext = VDh.next || 53;
   const avgOf = (a, k) => { const v = a.map(x => x[k]).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
   const L4 = full.slice(-4), P4 = full.slice(-8, -4);
+  let nUp = 0, nDn = 0;   // quantas linhas da comparação melhoraram ou pioraram (a mesma cor de cada linha)
   const cmpRow = (lab, k, fmt, dfmt, better, noise) => { const a = avgOf(L4, k), b = avgOf(P4, k);
     if (a == null || b == null) return `<div class="cmp-r"><span>${lab}</span><b>${a == null ? "—" : fmt(a)}</b><span class="pw">${b == null ? "—" : fmt(b)}</span><span class="dl" style="color:var(--sub)">—</span></div>`;
     const d = a - b, col = Math.abs(d) < noise || !better ? "var(--sub)" : (better > 0 ? d > 0 : d < 0) ? "var(--teal)" : "var(--gold)";
+    if (col === "var(--teal)") nUp++; else if (col === "var(--gold)") nDn++;
     return `<div class="cmp-r"><span>${lab}</span><b>${fmt(a)}</b><span class="pw">${fmt(b)}</span><span class="dl" style="color:${col}">${Math.abs(d) < noise ? "≈ igual" : (d > 0 ? "+" : "−") + dfmt(Math.abs(d))}</span></div>`; };
-  const heroP = `<div class="ph"><div class="eb">VDOT oficial · fórmula Daniels sobre o chip</div><div class="big"><b>${dec(vOff)}</b><span>estimado <strong style="color:var(--text)">${VDh.est || D.vdotEst || "—"}</strong>${vNext > vOff ? `<br>a <em>${dec(vNext - vOff)}</em> do ${String(vNext).replace(".", ",")}${VDh.nextTime ? ": chip ≤" + VDh.nextTime + " num 10 km plano" : ""}` : ""}</span></div>${raceTrendData().length > 1 ? renderRaceTrendChart(raceTrendData(), vOff) : ""}<div class="small">Linha = VDOT pela fórmula nas provas de referência (chip); tracejado = oficial em vigor. Relevo, calor e ritmo irregular vão para o estimado.</div></div>
-<div class="sh"><h2>4 semanas vs 4 anteriores</h2><span>semanas completas</span></div><div class="cmp"><div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
+  const heroP = `<div class="ph"><div class="q-h"><h2 class="q-q">Qual é o meu VDOT?</h2><span class="q-tag">oficial</span></div><div class="big"><b class="q-a">${dec(vOff)}</b><span>estimado <strong style="color:var(--text)">${VDh.est || D.vdotEst || "—"}</strong>${vNext > vOff ? `<br>a <em>${dec(vNext - vOff)}</em> do ${String(vNext).replace(".", ",")}${VDh.nextTime ? ": chip ≤" + VDh.nextTime + " num 10 km plano" : ""}` : ""}</span></div>${raceTrendData().length > 1 ? renderRaceTrendChart(raceTrendData(), vOff) : ""}<div class="small">VDOT oficial pela fórmula Daniels sobre o chip. Linha = VDOT pela fórmula nas provas de referência (chip); tracejado = oficial em vigor. Relevo, calor e ritmo irregular vão para o estimado.</div></div>
+<div class="sh q-sec"><h2>4 semanas vs 4 anteriores</h2></div><div class="cmp">@@CMP@@<div class="cmp-r h"><span></span><span style="text-align:right">últimas</span><span style="text-align:right">antes</span><span style="text-align:right">dif.</span></div>
 ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${cmpRow("Eficiência · ritmo a FC 140", "eff", mmss, v => Math.round(v) + " s", -1, 5)}${cmpRow("HRV · média semanal", "hrv", v => Math.round(v) + " ms", v => Math.round(v) + " ms", 1, 2)}${cmpRow("Sono · média por noite", "sl", hm, v => Math.round(v * 60) + " min", 1, .25)}
 <div class="small" style="padding:8px 0 10px">Verde = melhor, amarelo = pior, cinzento = dentro do ruído (volume não tem sentido certo). [calculado]</div></div>`;
-  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["mk", "Marcas"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
+  const cmpQ = qa("Estou melhor que há 4 semanas?", "vs 4 anteriores", !nUp && !nDn ? "Igual" : [nUp ? qNum(nUp).toLowerCase() + (nUp === 1 ? " melhor" : " melhores") : "", nDn ? qNum(nDn).toLowerCase() + (nDn === 1 ? " pior" : " piores") : ""].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase()), "Semanas completas, métrica a métrica.");
+  pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["mk", "Marcas"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh q-sec"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4).replace("@@CMP@@", () => cmpQ) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-pgtab]"); if (!b) return; window.PGT = b.dataset.pgtab;
   document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
@@ -2227,11 +2402,11 @@ function morningHTML() {
   h += `<div class="golink" data-go="hoje"><span class="gl-k">Relatório da manhã${M.time ? " · " + M.time : ""}</span><span class="gl-v"><b style="color:${old ? "var(--sub)" : vc}">${M.verdict || "—"}</b>${M.signals != null ? " · " + M.signals + " sina" + (M.signals === 1 ? "l" : "is") : ""} · decide no Hoje</span><i>›</i></div>`;
   /* prontidão: fatores */
   const F = Q.f || {}, FN = [["sleep", "Sono da noite"], ["recovery", "Recuperação"], ["hrv", "HRV"], ["load", "Carga aguda"], ["sleepHist", "Histórico de sono"], ["stress", "Histórico de stress"]];
-  if (Object.keys(F).length) h += `<div class="st"><div class="bar" style="background:${moCol(Q.score, [25, 50, 75])}"></div><span class="label">Prontidão · o que pesa</span></div><div class="card">${Q.fb ? `<div class="small" style="margin-bottom:4px">${Q.fb}</div>` : ""}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
+  if (Object.keys(F).length) h += `<div class="st q-sec"><span class="label">Prontidão · o que pesa</span></div><div class="card">${qa("O que pesa na prontidão?", "contexto · Garmin", Q.score != null ? Q.score + " em 100" : "Sem dados", Q.fb || "")}<div class="mo-fg">${FN.filter(([k]) => F[k] != null).map(([k, n]) => `<div>${moRing(F[k], moCol(F[k], [20, 40, 70]))}<span>${n}</span></div>`).join("")}</div>
 <div class="mo-kv"><div><small>Recuperação</small><b>${M.recoveryH == null ? "—" : Math.round(M.recoveryH)}</b><em>h</em></div><div><small>ACWR (Garmin)</small><b>${ACWR_G == null ? "—" : Number(ACWR_G).toFixed(2).replace(".", ",")}</b></div><div><small>Carga aguda</small><b>${ACUTE_G ?? "—"}</b></div></div><div class="small" style="margin-top:8px">Prontidão, body battery e recuperação são da Garmin: contexto, não decidem o treino.</div></div>`;
   /* sono */
   const st = [["deep", "Profundo", "#3B5BDB"], ["light", "Leve", "#5C8DF6"], ["rem", "REM", "#B36BFF"], ["awake", "Acordado", "#F5A6A6"]], tot = st.reduce((a, [k]) => a + (S[k] || 0), 0);
-  h += `<div class="st"><div class="bar" style="background:${moCol(S.score, [40, 60, 80])}"></div><span class="label">Sono · ${moHM(S.h)}${S.start ? " · " + S.start + "–" + S.end : ""}</span></div><div class="card">`;
+  h += `<div class="st q-sec"><span class="label">Sono</span></div><div class="card">${qa("Dormi bem?", S.start ? S.start + "–" + S.end : "", S.q ? moTr(S.q) : "Sem dados", `Sono · ${moHM(S.h)}${old ? " · noite de " + d : ""}`)}`;
   if (tot) h += `<div class="mo-stg">${st.map(([k, , c]) => `<i style="width:${(S[k] || 0) / tot * 100}%;background:${c}"></i>`).join("")}</div><div class="mo-lg">${st.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${moMin(S[k])}</span>`).join("")}</div>`;
   h += `<div class="mo-kv"><div><small>Stress a dormir</small><b>${S.stress ?? "—"}</b></div><div><small>Agitação</small><b>${S.restless ?? "—"}</b><em>vezes</em></div><div><small>SpO2</small><b>${S.spo2 ?? "—"}</b><em>%</em></div></div>`;
   const N = (M.nights || []).slice(-7);
@@ -2239,7 +2414,7 @@ function morningHTML() {
   h += `</div>`;
   /* HRV + FC repouso */
   const hv = N.map(n => n.hrv).filter(x => x != null), lo = Math.min(H.low ?? 99, ...(hv.length ? hv : [99]), (H.bal || [99])[0]) - 4, hi = Math.max((H.bal || [0])[1], ...(hv.length ? hv : [0])) + 4, y = v => (1 - (v - lo) / (hi - lo)) * 100;
-  h += `<div class="st"><div class="bar" style="background:var(--teal)"></div><span class="label">HRV e FC de repouso</span></div><div class="card">
+  h += `<div class="st q-sec"><span class="label">HRV e FC de repouso</span></div><div class="card">${qa("A HRV está na faixa?", "média de 7 noites" + (old ? " · " + d : ""), H.avg7 == null || !H.bal ? "Sem dados" : H.avg7 < H.bal[0] ? "Abaixo" : H.avg7 > H.bal[1] ? "Acima" : "Sim", H.avg7 == null || !H.bal ? "" : `${H.avg7} ms, faixa ${H.bal[0]}–${H.bal[1]}.`, H.avg7 == null || !H.bal || old ? "" : H.avg7 < H.bal[0] ? (verdict().lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}
 <div class="mo-kv" style="margin-top:0"><div><small>HRV da noite</small><b>${H.night ?? "—"}</b><em>ms</em></div><div><small>Média 7 noites</small><b>${H.avg7 ?? "—"}</b><em>ms</em></div><div><small>Estado</small><b style="font-size:12px">${moTr(H.status) || "—"}</b></div></div>`;
   if (hv.length && H.bal) h += `<div class="mo-hrv"><div class="band" style="top:${y(H.bal[1])}%;bottom:${100 - y(H.bal[0])}%"></div>${H.low != null ? `<div class="low" style="top:${y(H.low)}%"></div>` : ""}${N.map((n, i) => n.hrv == null ? "" : `<span class="pt" style="left:${(i + .5) / N.length * 100}%;top:${y(n.hrv)}%;background:${H.low != null && n.hrv < H.low ? "var(--z5)" : n.hrv < H.bal[0] ? "var(--z3)" : "var(--z1)"}"></span>`).join("")}</div>
 <div class="small">Faixa verde = equilibrado ${H.bal[0]}–${H.bal[1]} ms · tracejado vermelho = limite low ${H.low ?? "—"} ms</div>`;
@@ -2280,8 +2455,8 @@ function renderSaude() {
     .map(([i, l, o]) => `<path d="M20,100 A80,80 0 0 1 180,100" pathLength="100" fill="none" stroke-width="14" stroke="${SD_BANDS[i].c}" stroke-opacity="${SD_BANDS[i] === b ? 1 : .35}" stroke-dasharray="${l} 100" stroke-dashoffset="${o}"/>`).join("");
   const M = I.m || {}, keys = Object.keys(SD_META), avail = keys.filter(k => M[k] && M[k].night != null && M[k].base != null);
   let h = top + (old ? `<div class="alert">⚠ Leitura ${I.asOf ? `de ${I.nightLabel}` : "sem data de referência"}: não é uma leitura confirmada de hoje. O check matinal de hoje ainda não escreveu (ou não havia dados da noite).</div>` : "");
-  h += `<div class="st"><div class="bar" style="background:${b.c}"></div><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
-<div class="card sd-g"><svg viewBox="-12 -12 224 134">${seg}
+  h += `<div class="st q-sec"><span class="label">Sinais de doença · noite de ${I.nightLabel}</span></div>
+<div class="card sd-g"><div class="q-w">${qa("Estou a ficar doente?", "noite de " + I.nightLabel, b.n, "", old ? "" : b.c)}</div><svg viewBox="-12 -12 224 134">${seg}
 <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="8" fill="var(--card)" stroke="${b.c}" stroke-width="3"/>
 <text x="100" y="86" text-anchor="middle" font-size="58" font-weight="900" fill="var(--text)">${Math.round(I.score)}</text>
 <text x="100" y="110" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="1.5" fill="${b.c}">${b.n.toUpperCase()}</text></svg>
@@ -2334,6 +2509,7 @@ function applySheetRows(rows) {
       n++;
     }
   });
+  PLAN.forEach(x => { if (!/^<svg/.test(x.icon || "")) x.icon = icoOf(x); });
   PLAN.sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
   return n;
 }
@@ -2373,7 +2549,7 @@ function applyPlanoRows(rows) {
     const st = cellTxt(c[2]).toLowerCase(), tipo = cellTxt(c[4]);
     const rest = /descanso/i.test(st) || /descanso/i.test(tipo) || /^DESCANSO/i.test(code);
     const mode = rest ? "DESCANSO" : /prova/i.test(tipo) ? "PROVA" : /pacer/i.test(tipo) || /^PACER/i.test(code) ? "PACER" : /teste/i.test(tipo) ? "TESTE"
-      : /f[áa]cil|recupera/i.test(tipo) ? "FÁCIL" : "QUALIDADE";
+      : /f[áa]cil|recupera/i.test(tipo) || (/longo/i.test(tipo) && /F[ÁA]CIL|EASY/i.test(code)) ? "FÁCIL" : "QUALIDADE";   // longo fácil (LR16-FACIL) é volume fácil; progressivo e específico continuam qualidade (Nelson, 22 Dez)
     const STATUS_DONE = ["feito", "feito (reduzido)", "feito (não como prescrito)", "feito (nao como prescrito)", "alterado", "descanso"];
     const STATUS_NOT_DONE = ["não feito", "nao feito", "não realizado", "nao realizado"];
     const status = STATUS_DONE.includes(st.trim()) ? "done" : STATUS_NOT_DONE.includes(st.trim()) ? "not_done" : "planned";

@@ -94,3 +94,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ---
 Plus Jakarta Sans (fonts/plusjakartasans-var.woff2): Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans). SIL Open Font License 1.1 (texto acima).
+Bricolage Grotesque (fonts/bricolagegrotesque-800.woff2): Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage). SIL Open Font License 1.1 (texto acima).
