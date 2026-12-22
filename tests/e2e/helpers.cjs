@@ -21,14 +21,15 @@ function fixtureValue(key) {
  *  - dash: substitui/acrescenta chaves da aba Dashboard { "D.alerts": [...] } (valores já como objeto JS)
  *  - semSessoes: ignora as linhas S.* da fixture
  *  - plano: linhas da folha Plano (arrays de 14 células: Data, Dia, Status, Sessao, Tipo, Km alvo, Ritmo alvo, FC alvo, Km real, ...)
+ *  - provas, textos: linhas das folhas Provas (7 células) e Textos (3 células)
  */
-async function openDashboard(page, { now, dash = {}, plano = [], semSessoes = false } = {}) {
+async function openDashboard(page, { now, dash = {}, plano = [], provas = [], textos = [], semSessoes = false } = {}) {
   // semSessoes: remove as linhas S.<data>.<código> da fixture, para o estado de cada dia vir só do Plano simulado
   const rows = FIXTURE.filter(r => !(r[0] in dash) && !(semSessoes && /^S\./.test(r[0]))).map(r => sheetRow(r[0], r[1]));
   for (const [k, v] of Object.entries(dash)) rows.push(sheetRow(k, JSON.stringify(v)));
   await page.route("**/gviz/tq*", route => {
     const sheet = decodeURIComponent((route.request().url().match(/sheet=([^&]+)/) || [])[1] || "");
-    const body = sheet === "Dashboard" ? rows : sheet === "Plano" ? plano.map(r => sheetRow(...r)) : [];
+    const body = sheet === "Dashboard" ? rows : ({ Plano: plano, Provas: provas, Textos: textos }[sheet] || []).map(r => sheetRow(...r));
     route.fulfill({ status: 200, contentType: "text/plain", body: gviz(body) });
   });
   if (now) await page.clock.setFixedTime(new Date(now));
