@@ -18,7 +18,7 @@ const num = s => parseFloat(s.replace(",", "."));
 async function totais(page) {
   const semana = await openTab(page, "semana");
   const txt = (await semana.textContent()).replace(/\s+/g, " ");
-  const total = txt.match(/(\d+(?:,\d+)?)\s*\/\s*(\d+(?:,\d+)?)\s*km/);
+  const total = txt.match(/Feitos\s*(\d+(?:,\d+)?)\s*de\s*(\d+(?:,\d+)?)\s*km/);
   const fac = txt.match(/dias fáceis\s*(\d+(?:,\d+)?)\s*km/);
   const forte = txt.match(/qualidade, prova e pacer\s*(\d+(?:,\d+)?)\s*km/);
   expect(total && fac && forte, "a Semana deve mostrar o total planeado e a divisão fácil/forte").toBeTruthy();

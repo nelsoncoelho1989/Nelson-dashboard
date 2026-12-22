@@ -111,3 +111,13 @@ test("weekKm soma quilómetros reais apenas dos treinos feitos e planeados de to
   assert.equal(result.plan, 24);
   assert.equal(result.has, true);
 });
+
+test("longo fácil conta como fácil; longo progressivo ou específico continua qualidade", () => {
+  sandbox.PLAN.length = 0;
+  api.applyPlanoRows([
+    planoRow({ date: "Date(2026,11,26)", status: "Planeado", code: "LR16-FACIL", type: "Longo" }),
+    planoRow({ date: "Date(2027,0,24)", status: "Planeado", code: "LR18-PROG-FC", type: "Longo" }),
+    planoRow({ date: "Date(2027,1,28)", status: "Planeado", code: "LR20-MEIA-3x3K", type: "Longo específico" }),
+  ]);
+  assert.deepEqual(Array.from(sandbox.PLAN, x => x.mode), ["FÁCIL", "QUALIDADE", "QUALIDADE"]);
+});

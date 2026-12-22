@@ -1612,9 +1612,10 @@ function renderHoje() {
   const hv = D.hrv, rvM = freshRhr(), rv = med == null ? null : rvM, av = acw;
   const Mh = Mt && Mt.hrv ? Mt.hrv : null, balH = (Mh && Mh.bal) || bal, h7 = Mh && Mh.avg7 != null && balH ? Mh.avg7 : null;
   const medS = med == null ? "—" : String(med).replace(".", ","), rLimS = rLim == null ? "—" : String(rLim).replace(".", ","), med3S = med == null ? "—" : String(med + 3).replace(".", ",");
-  const hC = h7 == null ? N : h7 < balH[0] ? R : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
-  const rC = rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
-  const sC = sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
+  const SG = v.lvl === "rd" ? "var(--q-no)" : "var(--q-am)", CX = "var(--text)";   // sinal: a cor do veredicto; perto do limiar ou contexto: branco (não é sinal)
+  const hC = h7 == null ? N : h7 < balH[0] ? SG : G, hS = h7 == null ? "sem média" : h7 < balH[0] ? "sinal" : "na faixa";
+  const rC = rv == null ? N : rv >= rLim ? SG : rv >= rLim - 2 ? CX : G, rS = rv == null ? (rvM != null ? "sem mediana" : "sem dado") : rv >= rLim ? "sinal" : rv >= rLim - 2 ? "perto (≥ +3)" : "normal";
+  const sC = sl == null ? N : sl < 5.5 ? SG : sl < 6 ? CX : G, sS = sl == null ? "sem dado" : sl < 5 ? "sem intensidade" : sl < 5.5 ? "sinal" : sl < 6 ? "contexto" : "normal";
   const DY = D.daily || [], dailyLatest = DY.reduce((m, x) => x.d && x.d > m ? x.d : m, ""), dailyAge = dailyLatest ? Math.floor((new Date(t + "T00:00:00") - new Date(dailyLatest + "T00:00:00")) / 864e5) : Infinity, dailyFresh = dailyAge >= 0 && dailyAge <= 2, last7 = DY.slice(-7).map(x => `${x.d.slice(8)}/${x.d.slice(5, 7)} ${(x.atl / x.ctl).toFixed(2).replace(".", ",")}`).join(" · ");
   window.GZI = {
     hrv: `<b>HRV média de 7 dias: ${h7 ?? "—"} ms</b> · faixa "equilibrado" da Garmin ${balH ? balH[0] + "–" + balH[1] : "—"} ms. Abaixo da faixa = sinal; com a FC de repouso ≥ mediana +3 = vermelho.<br>Noite: ${hv ?? "—"} ms (anterior ${D.hrvPrev ?? "—"}, limite "low" ${low ?? "—"}): só contexto.${h7 == null ? "<br>⚠ Sem a média de hoje: o check matinal ainda não escreveu, por isso a HRV não entra no veredicto." : ""}`,
@@ -1722,9 +1723,9 @@ function renderSemana() {
   /* D.weekLabel só vale na semana a que se refere ("Semana NN" = semana ISO de hoje); senão, fica o rótulo genérico */
   const wkNo = (() => { const t = new Date(wkNow[3] + "T12:00:00"), y0 = new Date(t.getFullYear(), 0, 1); return Math.ceil((Math.floor((t - y0) / 864e5) + 1) / 7); })();
   const lbl0 = D.weekLabel ? D.weekLabel.split(" · ") : [], lbl = lbl0[0] === "Semana " + wkNo ? lbl0 : [];
-  let html = `<div class="pn wh">${qa("Quanto falta esta semana?", `${lbl[0] ? lbl[0] + " · " : ""}${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}`, !plan ? "Sem plano" : remain > 0 ? f1c(remain) + " km" : "Nada", `<b>${f1c(real)}</b><small>/ ${f1c(plan)} km</small> feitos, pela folha Plano.${lbl.slice(2).length ? "<br>" + lbl.slice(2).join(" · ") : ""}`)}
+  let html = `<div class="pn wh">${qa("Quanto falta esta semana?", `${lbl[0] ? lbl[0] + " · " : ""}${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}`, !plan ? "Sem plano" : remain > 0 ? f1c(remain) + " km" : "Nada", lbl.slice(2).join(" · ") || "Para cumprir a folha Plano.")}
 <div class="pbar"><i style="width:${plan ? Math.min(100, real / plan * 100).toFixed(1) : 0}%"></i></div>
-<div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Faltam</small><b>${f1c(remain)}</b><em>km planeados</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
+<div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Feitos</small><b>${f1c(real)}</b><em>de ${f1c(plan)} km</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
 <div class="dist-l"><span>dias fáceis ${f1c(easy)} km</span><span>dias de qualidade, prova e pacer ${f1c(hard)} km</span></div></div>`;
   const sec = {cal: "", coach: "", dia: "", vol: ""};
@@ -1923,10 +1924,11 @@ function saudeTopHTML() {
   const acw = Mt ? numOf(D.acwr) : null;
   const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
   const vS = verdict(), gS = vS.sig, sN = [gS.sHrv ? "HRV baixa" : "", gS.sRhr ? "FC alta" : "", gS.sSono ? "Sono curto" : ""].filter(Boolean), recH = Mt && D.recoveryH != null ? D.recoveryH + " h" : null;
+  const SG = vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)", CX = "var(--text)";
   return `<div class="x-card">${qa("O que diz o corpo?", "os 3 sinais · decidem · v5.1", sN.length > 1 ? qNum(sN.length) + " sinais" : sN[0] || (vS.lvl === "nd" ? "Sem dados" : "Sem sinais"), "", vS.lvl === "ok" ? "var(--q-ok)" : sN.length ? (vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}<div class="x-ringrow">
-${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? R : G, h7 ?? "—", "ms", "HRV · 7 dias")}
-${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? R : sl < 6 ? A : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
-${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? R : rv >= rLim - 2 ? A : G, rv ?? rvM ?? "—", "bpm", "FC repouso")}
+${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? SG : G, h7 ?? "—", "ms", "HRV · 7 dias")}
+${ring(pr(sl, 4, 9), sl == null ? N : sl < 5.5 ? SG : sl < 6 ? CX : G, sl == null ? "—" : hmS(sl), "sono", "Sono")}
+${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ? N : rv >= rLim ? SG : rv >= rLim - 2 ? CX : G, rv ?? rvM ?? "—", "bpm", "FC repouso")}
 </div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal ? bal[0] + "–" + bal[1] : "—"} ms · mediana FC 28 dias ${med == null ? "—" : String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
 <div class="x-grid x-two"><div class="x-card">${qa("Quanto falta recuperar?", "contexto · não decide", recH ? recH.replace(".", ",") : "Sem dados", "Carga e recuperação, pela Garmin.")}
 <div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
@@ -1971,6 +1973,10 @@ const SVG_IC = {
   qual: '<path d="M13.2 2.5L4.5 13.6h6.6l-1 7.9 8.9-11.3h-6.7z"/>'
 };
 function svgIcon(k) { return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_IC[k] || SVG_IC.run}</svg>`; }
+
+/* ícone da sessão pelo tipo: os emojis escritos nas linhas S. da folha dão lugar ao ícone de linha */
+function icoOf(x) { const m = modeOf(x), c = unhx(x.code || "");
+  return svgIcon(m === "DESCANSO" ? "rest" : m === "PROVA" ? "race" : m === "PACER" ? "pacer" : m === "TESTE" ? "test" : m === "FÁCIL" ? (/^REC/i.test(c) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(c) ? "hill" : "qual"); }
 
 /* Provas em separadores: Próximas (próxima prova, prova A e época) · Troféu (resultados e regras) · Objetivo · Feitas */
 function provasTabs(pane) {
@@ -2408,7 +2414,7 @@ function morningHTML() {
   h += `</div>`;
   /* HRV + FC repouso */
   const hv = N.map(n => n.hrv).filter(x => x != null), lo = Math.min(H.low ?? 99, ...(hv.length ? hv : [99]), (H.bal || [99])[0]) - 4, hi = Math.max((H.bal || [0])[1], ...(hv.length ? hv : [0])) + 4, y = v => (1 - (v - lo) / (hi - lo)) * 100;
-  h += `<div class="st q-sec"><span class="label">HRV e FC de repouso</span></div><div class="card">${qa("A HRV está na faixa?", "média de 7 noites" + (old ? " · " + d : ""), H.avg7 == null || !H.bal ? "Sem dados" : H.avg7 < H.bal[0] ? "Abaixo" : H.avg7 > H.bal[1] ? "Acima" : "Sim", H.avg7 == null || !H.bal ? "" : `${H.avg7} ms, faixa ${H.bal[0]}–${H.bal[1]}.`, H.avg7 == null || !H.bal || old ? "" : H.avg7 < H.bal[0] ? "var(--q-am)" : "")}
+  h += `<div class="st q-sec"><span class="label">HRV e FC de repouso</span></div><div class="card">${qa("A HRV está na faixa?", "média de 7 noites" + (old ? " · " + d : ""), H.avg7 == null || !H.bal ? "Sem dados" : H.avg7 < H.bal[0] ? "Abaixo" : H.avg7 > H.bal[1] ? "Acima" : "Sim", H.avg7 == null || !H.bal ? "" : `${H.avg7} ms, faixa ${H.bal[0]}–${H.bal[1]}.`, H.avg7 == null || !H.bal || old ? "" : H.avg7 < H.bal[0] ? (verdict().lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}
 <div class="mo-kv" style="margin-top:0"><div><small>HRV da noite</small><b>${H.night ?? "—"}</b><em>ms</em></div><div><small>Média 7 noites</small><b>${H.avg7 ?? "—"}</b><em>ms</em></div><div><small>Estado</small><b style="font-size:12px">${moTr(H.status) || "—"}</b></div></div>`;
   if (hv.length && H.bal) h += `<div class="mo-hrv"><div class="band" style="top:${y(H.bal[1])}%;bottom:${100 - y(H.bal[0])}%"></div>${H.low != null ? `<div class="low" style="top:${y(H.low)}%"></div>` : ""}${N.map((n, i) => n.hrv == null ? "" : `<span class="pt" style="left:${(i + .5) / N.length * 100}%;top:${y(n.hrv)}%;background:${H.low != null && n.hrv < H.low ? "var(--z5)" : n.hrv < H.bal[0] ? "var(--z3)" : "var(--z1)"}"></span>`).join("")}</div>
 <div class="small">Faixa verde = equilibrado ${H.bal[0]}–${H.bal[1]} ms · tracejado vermelho = limite low ${H.low ?? "—"} ms</div>`;
@@ -2503,6 +2509,7 @@ function applySheetRows(rows) {
       n++;
     }
   });
+  PLAN.forEach(x => { if (!/^<svg/.test(x.icon || "")) x.icon = icoOf(x); });
   PLAN.sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
   return n;
 }
@@ -2542,7 +2549,7 @@ function applyPlanoRows(rows) {
     const st = cellTxt(c[2]).toLowerCase(), tipo = cellTxt(c[4]);
     const rest = /descanso/i.test(st) || /descanso/i.test(tipo) || /^DESCANSO/i.test(code);
     const mode = rest ? "DESCANSO" : /prova/i.test(tipo) ? "PROVA" : /pacer/i.test(tipo) || /^PACER/i.test(code) ? "PACER" : /teste/i.test(tipo) ? "TESTE"
-      : /f[áa]cil|recupera/i.test(tipo) ? "FÁCIL" : "QUALIDADE";
+      : /f[áa]cil|recupera/i.test(tipo) || (/longo/i.test(tipo) && /F[ÁA]CIL|EASY/i.test(code)) ? "FÁCIL" : "QUALIDADE";   // longo fácil (LR16-FACIL) é volume fácil; progressivo e específico continuam qualidade (Nelson, 22 Dez)
     const STATUS_DONE = ["feito", "feito (reduzido)", "feito (não como prescrito)", "feito (nao como prescrito)", "alterado", "descanso"];
     const STATUS_NOT_DONE = ["não feito", "nao feito", "não realizado", "nao realizado"];
     const status = STATUS_DONE.includes(st.trim()) ? "done" : STATUS_NOT_DONE.includes(st.trim()) ? "not_done" : "planned";
