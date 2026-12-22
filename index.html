@@ -1125,11 +1125,13 @@ ${ticks}
 /* tendência do VDOT: pontos embutidos + provas novas de D.progress.vdot.hist (a fonte que a calibração atualiza) */
 function raceTrendData(){
   const base = (D.raceTrend || []).slice(), hist = ((D.progress || {}).vdot || {}).hist || [];
-  hist.forEach(h => { if (h && h[1] && h[2] != null && !base.some(d => d.time === h[1])) base.push({ x: String(h[0]).split(" ").slice(-2).join(" "), vdot: +h[2], time: h[1], name: h[0] }); });
+  // a mesma prova = mesmo dia e mesmo tempo (dois 10 km podem ter o mesmo chip: 40:05 a 7 Jun e a 20 Dez)
+  hist.forEach(h => { if (!h || !h[1] || h[2] == null) return; const x = String(h[0]).split(" ").slice(-2).join(" ");
+    if (!base.some(d => d.time === h[1] && d.x === x)) base.push({ x, vdot: +h[2], time: h[1], name: h[0] }); });
   return base;
 }
 function renderRaceTrendChart(data, vdotCur){
-const W=300,H=140,padL=26,padR=10,padT=10,padB=18;
+const W=300,H=140,padL=26,padR=16,padT=10,padB=18;
 const vmin=49, vmax=57;
 const xAt = i => padL + (W-padL-padR) * (i/(data.length-1));
 const yAt = v => padT + (H-padT-padB) * (1 - (v-vmin)/(vmax-vmin));
@@ -1655,27 +1657,46 @@ function trofeuMarcasHTML() {
   return prov.join("");
 }
 /* Objetivos decididos no projeto (fonte: memória do projeto Corrida, 8 Dez 2026). Sem objetivo definido = diz-se, não se inventa. */
+/* Por distância: a aba Textos manda (secção "Objetivo · por distância": Rótulo = distância, Texto = "objetivo | explicação").
+   Estas linhas são só a reserva para quando a aba não responde. */
 const GOALS_DIST = [
-  ["10 km", "≤39:19 chip", "", "Próximo marco: <b>VDOT oficial 53</b> num 10 km plano e limpo. Atual <b>39:46</b> (Volkswagen, 25 Out, VDOT 52,3). <b>Sub-40 cumprido.</b> Sem prova A de 10 km antes de Badajoz; volta-se a procurar em Abr/Mai 2027."],
-  ["17 km", "melhor que 2019", "", "<b>Corrida Fim da Europa</b> · 31 Jan · classe ainda por fechar (uma semana antes de Cascais). Em 2019: <b>1:18:10</b> (16,49 km no relógio, +409 m)."],
-  ["Milha", "sem tempo-alvo", "none", "URCA (21 Fev) e São Marcos (6 Mar) contam para o Troféu. Corre-se sem preparação específica: o bloco é para Badajoz."],
-  ["5 km", "sem objetivo definido", "none", "Ainda não falámos de um tempo-alvo para os 5 km."],
-  ["Troféu", "melhor posição possível", "", "Fazer as 12 etapas (mínimo 7 para classificar). Etapas = classe B com prioridade Troféu."],
-  ["Carreira", "abaixo de 36:24", "", "10 km, sem data (PB júnior, 2007). 37:22 em 2016 é a referência do caminho, não critério deste ciclo."]];
+  ["10 km", "≤39:19 chip | Próximo marco: VDOT oficial 53 num 10 km plano e limpo. Atual 39:46 (Volkswagen, 25 Out, VDOT 52,3). Só uma prova A ou um teste formal mexe no oficial."],
+  ["17 km", "melhor que 2019 | Corrida Fim da Europa · 31 Jan · classe B, ensaio da meia com relevo. Em 2019: 1:18:10 (16,49 km no relógio, +409 m)."],
+  ["Milha", "sem tempo-alvo | URCA (21 Fev) e São Marcos (6 Mar) contam para o Troféu. Corre-se sem preparação específica: o bloco é para Badajoz."],
+  ["5 km", "sem objetivo definido | Ainda não falámos de um tempo-alvo para os 5 km."],
+  ["Troféu", "melhor posição possível | Fazer as 12 etapas (mínimo 7 para classificar). Etapas = classe B com prioridade Troféu."],
+  ["Carreira", "abaixo de 36:24 | 10 km, sem data (PB júnior, 2007). 37:22 em 2016 é a referência do caminho, não critério deste ciclo."]];
+/* Provas A por correr, por data: vêm da folha Provas (classe na coluna E, "meta mm:ss (ritmo/km)" na Observação).
+   A prova de D.prep (Badajoz) junta os critérios da meia; sem a folha Provas, é a única que se mostra. */
+function provasA() {
+  const pr = D.prep || {}, prepISO = pr.date || "2027-03-14";
+  const list = (D.races || []).filter(r => r.cls === "A" && !r.off && !/conclu/i.test(r.prio || "") && daysUntil(r.dateISO) >= 0)
+    .map(r => ({name: r.name, iso: r.dateISO, km: r.km || "", meta: r.meta || "", pace: r.pace || "", prep: r.dateISO === prepISO}));
+  if (!(D.races || []).length) list.push({name: pr.race || "Meia Maratona de Badajoz", iso: prepISO, km: "21,1 km", meta: "", pace: "", prep: true});
+  return list;
+}
+function provaAHTML(r) {
+  const pr = D.prep || {}, vd = (D.progress || {}).vdot || {}, f1 = v => String((+v).toFixed(1)).replace(".", ",");
+  const vOff = vd.official || 52.3, vGoal = r.prep ? pr.vdotGoal || 53.0 : vd.next || 53, dd = daysUntil(r.iso), dt = new Date(r.iso + "T00:00:00");
+  const meia = r.prep || /^21/.test(r.km), dez = /^10\s?km/i.test(r.km);
+  const meta = r.meta || (r.prep ? pr.goal || "sub-1:27" : ""), pace = r.pace || (r.prep ? pr.pace || "4:07" : "");
+  const cps = (pr.checkpoints || []).filter(c => daysUntil(c) >= 0), cpTxt = cps.length ? (d => d.getDate() + " " + MESC[d.getMonth()])(new Date(cps[0] + "T00:00:00")) : "";
+  const cells = meia ? [["PB (2016)", "1:27:04"], ["Meia 2026", "1:32:55"]] : dez ? [["PB (2007)", "36:24"], ["10 km 2026", GOAL.bestTxt]] : [];
+  const foot = r.prep ? `Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cpTxt ? " · próximo ponto de controlo " + cpTxt : ""}${(pr.mustDo || []).length ? " · obrigatórias: " + pr.mustDo.join(", ") : ""}`
+    : dez ? `Chip ≤${vd.nextTime || "39:19"} sobe o VDOT oficial para ${vd.next || 53}` : "";
+  return `<div class="og-hero"><div class="k">Prova A · ${meia ? "meia maratona" : r.km || "distância por definir"}</div><div class="n">${r.name} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}</div>
+<div class="row"><div class="t">${meta || "sem meta"}${pace ? `<small>${pace}/km</small>` : ""}</div><div class="cd">${dd}<small>${dd === 1 ? "dia" : "dias"}</small></div></div>
+${cells.length ? `<div class="og-g">${cells.concat([["VDOT", f1(vOff) + "→" + f1(vGoal)]]).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>` : ""}
+${foot ? `<div class="small" style="margin-top:10px">${foot}</div>` : ""}</div>`;
+}
 function objetivosHTML() {
-  const pr = D.prep || {}, race = pr.race || "Meia Maratona de Badajoz", dISO = pr.date || "2027-03-14", dd = daysUntil(dISO);
-  const vd = (D.progress || {}).vdot || {}, vOff = vd.official || 52.3, vGoal = pr.vdotGoal || 53.0;
-  const dt = new Date(dISO + "T00:00:00"), cps = (pr.checkpoints || []).filter(c => daysUntil(c) >= 0);
-  const cpTxt = cps.length ? (d => d.getDate() + " " + MESC[d.getMonth()])(new Date(cps[0] + "T00:00:00")) : "—";
-  let h = `<div class="og-hero"><div class="k">Prova A · meia maratona</div><div class="n">${race} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}</div>
-<div class="row"><div class="t">${pr.goal || "sub-1:27"}<small>${pr.pace || "4:07"}/km</small></div><div class="cd">${dd}<small>dias</small></div></div>
-<div class="og-g"><div><small>PB (2016)</small><b>1:27:04</b></div><div><small>Meia 2026</small><b>1:32:55</b></div><div><small>VDOT</small><b>${String((+vOff).toFixed(1)).replace(".", ",")}→${String((+vGoal).toFixed(1)).replace(".", ",")}</b></div></div>
-<div class="small" style="margin-top:10px">Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cps.length ? " · próximo ponto de controlo " + cpTxt : ""}${(pr.mustDo || []).length ? " · obrigatórias: " + pr.mustDo.join(", ") : ""}</div></div>`;
-  const tf = D.trofeu || {};
-  h += `<div class="og-l">${GOALS_DIST.map(g => { let s = g[3];
-    if (g[0] === "Troféu" && tf.pos) s = `Agora <b>${tf.pos} M35 · ${tf.pts} pts</b>. ` + s;
-    return `<div class="og-r"><div class="d">${g[0]}</div><div><div class="t ${g[2]}">${g[1]}</div><div class="s">${s}</div></div></div>`; }).join("")}</div>
-<div class="og-ft">Objetivos decididos no projeto. Mudam só por decisão tua; os critérios da meia vêm da folha (D.prep).</div>`;
+  const as = provasA(), tf = D.trofeu || {};
+  let h = as.length ? as.map(provaAHTML).join("") : `<div class="pn small">Sem prova A marcada na folha Provas.</div>`;
+  h += `<div class="og-l">${txRows("Objetivo · por distância", GOALS_DIST).map(([d, txt]) => {
+    const k = txt.indexOf("|"), t = (k < 0 ? txt : txt.slice(0, k)).trim(); let s = k < 0 ? "" : txt.slice(k + 1).trim();
+    if (d === "Troféu" && tf.pos) s = `Agora <b>${tf.pos} M35 · ${tf.pts} pts</b>. ` + s;
+    return `<div class="og-r"><div class="d">${d}</div><div><div class="t${/^sem /i.test(t) ? " none" : ""}">${t}</div><div class="s">${s}</div></div></div>`; }).join("")}</div>
+<div class="og-ft">As provas A vêm da folha Provas e os textos da aba Textos. Os objetivos mudam só por decisão tua.</div>`;
   return h;
 }
 /* ===== PROVAS · próxima prova, época, objetivo, Troféu, resultados ===== */
@@ -2396,11 +2417,13 @@ function applyProvasRows(rows) {
     const c = r.c || [], iso = planoISO(c[0]), name = cellTxt(c[1]);
     if (!iso || !name) return;
     const prio = cellTxt(c[4]), perfil = cellTxt(c[3]);
+    const obs = cellTxt(c[6]), mt = obs.match(/\bmeta\s+((?:sub-|[≤<]\s?)?\d{1,2}:\d{2}(?::\d{2})?)(?:\s*\(([^)]*)\))?/i);   // "meta 39:35 (3:57,5/km, …)"
+    const pace = mt && (mt[2] || "").match(/(\d:\d{2}(?:[.,]\d)?)\s*\/km/);
     const off = /^(fora|n[ãa]o corrida|cancel|desist)/i.test(prio);
     const cls = /\bA\)|Prova A\b/.test(prio) ? "A" : /\bC\)|compromisso/i.test(prio) ? "C" : /\bB\)|Prova B\b/.test(prio) ? "B" : null;
     const d = new Date(iso + "T00:00:00");
     out.push({dateISO: iso, date: String(d.getDate()).padStart(2, "0") + " " + MES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""),
-      name: hx(name), prio: hx(prio || ""), cls, off, trofeu: /trof[ée]u sintra/i.test(name),
+      name: hx(name), prio: hx(prio || ""), cls, off, km: hx(cellTxt(c[2])), meta: mt ? hx(mt[1]) : "", pace: pace ? pace[1] : "", trofeu: /trof[ée]u sintra/i.test(name),
       dist: hx([cellTxt(c[2]), perfil && perfil !== "-" ? perfil : "", cut(cellTxt(c[6]), 180)].filter(Boolean).join(" · ")),
       col: off ? "var(--dim)" : cls === "A" ? "#FF5422" : cls === "B" ? "#2FB67C" : cls === "C" ? "#F5A623" : "#9B59FF"});
   });
