@@ -418,7 +418,6 @@ details.tlr[open] .c .t{color:var(--orange);}
 .pg-day{font-size:11.5px;min-height:44px;}
 .pg-info{border-radius:var(--r-s);font-size:12.5px;padding:10px 12px;}
 .pg-legend{font-size:11px;}
-.gauge-wrap{background:var(--card2);border:0;border-radius:var(--r-s);}
 .mr{border:0;border-radius:var(--r);}
 .mr .mk{font-size:10.5px;}
 .mr .mb{font-size:13px;}
@@ -726,7 +725,7 @@ details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0
 html,body{background:var(--bg)!important}
 body{background-image:none!important}
 .hd{background:#0e0e10f2!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
-.x-card,.card,.mr,.pg-card,.goal,.today,.gauge-wrap{background:var(--card)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.x-card,.card,.mr,.pg-card,.goal,.today{background:var(--card)!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
 .x-card{padding:16px!important}
 .x-title h2{font-size:17px;font-weight:800;letter-spacing:-.2px}
 .x-muted,.x-detail.x-muted{color:var(--sub)}
@@ -775,7 +774,7 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody{bord
 .x-racehero{background-image:none!important}
 /* afinação pelas capturas do Strava (8 Dez 12h45): preto, cartões cinza-escuros mais redondos, títulos brancos fortes */
 :root{--bg:#000;--card:#1a1a1a;--card2:#242424;--line:#2c2c2c;--border:#2c2c2c}
-.x-card,.card,.mr,.pg-card,.goal,.today,.gauge-wrap{border-radius:22px!important}
+.x-card,.card,.mr,.pg-card,.goal,.today{border-radius:22px!important}
 .x-card{padding:18px!important}
 .x-title h2{font-size:18px}
 .hd,.nav{background:#000000f2!important}
@@ -1156,6 +1155,36 @@ body .q-a.q-a,body .pane.pane .pg-big,body .pane.pane .pg-big>span:not(.pg-empty
 .pane.pane .x-pills button{padding:11px 8px!important}
 .x-rl-list .x-card{margin:0!important}
 .q-a:first-letter{text-transform:uppercase}
+/* ===== páginas e cartões que abrem (22 Dez 2026) ===== */
+.rl-ans{margin:14px 0 4px}.rl-ans .q-q{font-size:15px;font-weight:700;margin:0}.rl-ans .q-p b{color:var(--orange)}
+.rl-sec .q-a{font-size:32px;letter-spacing:-1px;margin-bottom:12px}.rl-sec .q-q{font-size:15px;font-weight:700;margin:0}
+.rl-sec>.q-h h3{margin:0 0 12px}
+.rl-grid{text-align:left}
+.rl-sp small{color:#bdbdc2}.rl-sp small.hi{color:var(--q-no);font-weight:700}
+.rl-more{margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:transparent}
+.rl-more>summary{padding:12px 14px;font-size:14px;font-weight:700;background:transparent;border:0}
+.rl-more>div{padding:0 14px 12px;font-size:14px;line-height:1.5;color:var(--sub)}
+.rl-zs{font-size:14px;color:var(--sub);margin:0 0 10px}.rl-zs b{color:var(--q-no);font-size:20px}.rl-zs b.ok{color:var(--q-ok)}
+.rl-tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}
+.rl-tabs button{flex:1 1 auto;border:0;border-radius:12px;background:none;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:11px 4px}
+.rl-tabs button.on{background:var(--orange);color:var(--q-ink)}
+[data-rlpane][hidden]{display:none}
+.x-chart text{font-size:11px}
+/* corpo dos cartões abertos na cor dos cartões (era azul-escuro) */
+.pane.pane details>.body{background:var(--card)}
+.pane.pane details.tlr>.body{background:var(--card2)}
+.pane.pane .why>.body{background:transparent}
+#pane-semana details:not(.tlr)>.body.tl{padding:14px 16px 4px}
+details.tlr[open] .c .t{color:var(--text)}
+.tlr .kv-l{display:block}.tlr .kv-l>span{display:block;text-align:left!important;max-width:none}
+.tlr .kv>span:first-child{color:var(--sub);font-size:12px}.tlr .kv>span:last-child{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.tlr .kv-l{padding:3px 0}.tlr .kv-n>span:last-child{font-weight:400}
+.dd-r{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}.dd-r>b{font-size:17px}.dd-n{color:var(--sub);margin-top:4px}
+.why>.body+*,.x-sigwhy+.gz-ctx{margin-top:12px!important}
+.ex-l{margin-top:12px}.pane.pane .ex-l details{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:none}
+.pane.pane .ex-l summary{display:grid!important;grid-template-columns:44px 1fr auto;gap:8px;padding:11px 0!important;font-size:13px;background:none;border:0}
+.ex-l summary::after{display:none!important}.ex-l summary span{color:var(--sub);font-weight:500}.ex-l summary b{font-weight:600;overflow-wrap:anywhere}.ex-l em{font-style:normal;font-weight:700}
+.ex-l details>div{padding:0 0 12px 52px;font-size:13px;line-height:1.5;color:var(--sub)}
 </style>
 </head>
 
@@ -1216,35 +1245,6 @@ hrZones: [
 const dotColor = s => ({done:"var(--teal)",today:"var(--orange)",planned:"var(--dim)",race:"var(--gold)"}[s]||"var(--dim)");
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; };
 const daysUntil = iso => Math.ceil((new Date(iso+"T00:00:00") - new Date(new Date().toDateString())) / 86400000);
-function renderVDOTGauge(vdot, vdotEst){
-const W=320,H=200,cx=160,cy=175,Ro=126,Ri=96,VMIN=48,VMAX=63;
-const vToAngle = v => Math.PI*(1-(v-VMIN)/(VMAX-VMIN));
-const ptAt=(v,r)=>{ const a=vToAngle(v); return [ (cx+r*Math.cos(a)).toFixed(2), (cy-r*Math.sin(a)).toFixed(2) ]; };
-const arc=(v1,v2,R)=>{ const [x1,y1]=ptAt(v1,R),[x2,y2]=ptAt(v2,R); const large=Math.abs(vToAngle(v2)-vToAngle(v1))>Math.PI?1:0; return `M ${x1} ${y1} A ${R} ${R} 0 ${large} 1 ${x2} ${y2}`; };
-const estEnd = parseFloat((vdotEst||"").split("–")[1] || (vdot+1.5));
-const [nx,ny]=ptAt(vdot,Ri+6), [nx2,ny2]=ptAt(vdot,Ro+5);
-const ticks=[48,51,53,55,57,60,63].map(v=>{
-const [tx,ty]=ptAt(v,Ri-14),[t1x,t1y]=ptAt(v,Ri),[t2x,t2y]=ptAt(v,Ri-6);
-return `<line x1="${t1x}" y1="${t1y}" x2="${t2x}" y2="${t2y}" stroke="var(--sub)" stroke-width="1.5"/><text x="${tx}" y="${parseFloat(ty)+3}" text-anchor="middle" fill="var(--sub)" font-size="8" font-family="monospace">${v}</text>`;
-}).join("");
-return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible">
-<path d="${arc(VMIN,VMAX,Ro)}" fill="none" stroke="var(--dim)" stroke-width="20" stroke-linecap="round"/>
-<path d="${arc(48,51.3,Ro)}" fill="none" stroke="var(--sub)" stroke-width="20" opacity="0.15"/>
-<path d="${arc(51.3,53,Ro)}" fill="none" stroke="var(--z3)" stroke-width="20" opacity="0.2"/>
-<path d="${arc(53,55,Ro)}" fill="none" stroke="var(--orange)" stroke-width="20" opacity="0.18"/>
-<path d="${arc(55,57,Ro)}" fill="none" stroke="var(--purple)" stroke-width="20" opacity="0.18"/>
-<path d="${arc(57,63,Ro)}" fill="none" stroke="var(--teal)" stroke-width="20" opacity="0.18"/>
-<path d="${arc(VMIN,vdot,Ro)}" fill="none" stroke="var(--orange)" stroke-width="20" stroke-linecap="round"/>
-<path d="${arc(vdot,estEnd,Ro)}" fill="none" stroke="var(--orange)" stroke-width="20" stroke-dasharray="6 5" opacity="0.55"/>
-<path d="${arc(VMIN,VMAX,Ri)}" fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round"/>
-${ticks}
-<line x1="${nx}" y1="${ny}" x2="${nx2}" y2="${ny2}" stroke="var(--orange)" stroke-width="3" stroke-linecap="round"/>
-<circle cx="${nx}" cy="${ny}" r="4" fill="var(--orange)"/>
-<text x="${cx}" y="${cy-52}" text-anchor="middle" fill="var(--text)" font-size="54" font-weight="900" font-family="'Courier New',monospace" letter-spacing="-2">${vdot}</text>
-<text x="${cx}" y="${cy-32}" text-anchor="middle" fill="var(--sub)" font-size="9" letter-spacing="3">VDOT OFICIAL</text>
-<text x="${cx}" y="${cy-12}" text-anchor="middle" fill="var(--orange)" font-size="13" font-weight="600">~${vdotEst} estimado</text>
-</svg>`;
-}
 /* tendência do VDOT: pontos embutidos + provas novas de D.progress.vdot.hist (a fonte que a calibração atualiza) */
 function raceTrendData(){
   const base = (D.raceTrend || []).slice(), hist = ((D.progress || {}).vdot || {}).hist || [];
@@ -1361,7 +1361,7 @@ function verdict() {
   }
   const txt = {ok:"CUMPRIR", am:"MICROAJUSTAR", rd:"BAIXAR", nd:"SEM DADOS DE HOJE"}[lvl];
   const col = {ok:"var(--z1)", am:"var(--z3)", rd:"var(--z5)", nd:"var(--sub)"}[lvl];
-  const cav = morningFresh() && D.recoveryH >= 48 ? `Garmin pede ${D.recoveryH} h de recuperação (readiness ${D.readiness}): cumprir = fácil de verdade, sem acelerar.` : "";
+  const cav = morningFresh() && D.recoveryH >= 48 ? `Garmin pede ${String(D.recoveryH).replace(".", ",")} h de recuperação (readiness ${D.readiness}): cumprir = fácil de verdade, sem acelerar.` : "";
   return {lvl, txt, col, cav, reason: why.join(" · ") + ". " + criterio, sig: sigInfo};
 }
 const tone = (v, good, warn, higherBetter) => higherBetter ? (v >= good ? "var(--z1)" : v >= warn ? "var(--z3)" : "var(--z5)") : (v <= good ? "var(--z1)" : v <= warn ? "var(--z3)" : "var(--z5)");
@@ -1427,14 +1427,14 @@ function execSummary(items) {
 }
 const goalLine = r => /^10\s?km/i.test(r.dist || "") ? `<div class="small" style="color:var(--gold);margin-top:3px">próximo marco: chip ≤39:19 num 10 km plano (VDOT 53) · atual ${GOAL.bestTxt}</div>` : "";
 function sessionDetailHTML(x) {
-  const det = x.detail || {};
-  const ritmo = x.ritmo || det.ritmo, fc = x.fc || det.fc, est = det.estrutura || x.nota, real = det.real;
-  return `<div class="kv"><span>Ritmo</span><span style="font-family:monospace;color:var(--orange)">${ritmo || "—"}</span></div>
-<div class="kv"><span>FC</span><span style="font-family:monospace">${fc || "—"}</span></div>
-${stepsHTML(x)}${execHTML(x)}${est ? `<div style="margin-top:5px"><span style="color:var(--sub)">Estrutura</span><div>${est}</div></div>` : ""}
-${real ? `<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);color:var(--teal)">${real}</div>` : ""}`;
+  const det = x.detail || {}, m = modeOf(x), done = x.status === "done" && m !== "DESCANSO", off = m === "DESCANSO" || x.status === "not_done";
+  const ritmo = x.ritmo || det.ritmo, fc = x.fc || det.fc, est = det.estrutura, real = det.real, ex = done ? qExec(x) : null, pre = done ? " prescrit" : off ? " previst" : "";
+  const kv = (k, v) => `<div class="kv kv-l"><span>${k}</span><span>${v || "—"}</span></div>`;
+  const nota = x.nota && x.nota !== est ? x.nota : "";
+  return `${done && (ex || real) ? `<div class="dd-r">${ex ? `<b style="color:${ex.ok ? "var(--q-ok)" : "var(--q-no)"}">${ex.ok ? "Cumprido" : "Não cumprido"}</b>` : ""}${nota ? `<div>${nota}</div>` : ""}${real ? `<div class="dd-n">${real}</div>` : ""}</div>` : ""}${off && (!ritmo || ritmo === "—") && (!fc || fc === "—") ? "" : kv("Ritmo" + (pre ? pre + "o" : ""), ritmo) + kv("FC" + (pre ? pre + "a" : ""), fc)}
+${stepsHTML(x)}${execHTML(x)}${est ? `<div class="kv kv-l kv-n"><span>Estrutura</span><span>${est}</span></div>` : ""}${nota && !(done && (ex || real)) ? `<div class="kv kv-l kv-n"><span>Nota</span><span>${nota}</span></div>` : ""}`;
 }
-const ruleSess = a => { const k = String(a[0] || "").trim(); return /^[AB]$/i.test(k) || /^(sess|hoje|treino|aquec|estrutura|se )/i.test(k); };
+const ruleSess = a => { const k = String(a[0] || "").trim(); return /^[AB]$/i.test(k) || /^(sess|hoje|treino|aquec|estrutura|se |crit|até \d|\d{3}|acima d|abaixo d|não conta)/i.test(k); };
 function ruleHTML(r, only) {
   const rows = only === "sess" ? r.rows.filter(ruleSess) : r.rows; if (!rows.length && !r.now && !r.note) return "";
   return `<div class="rule"><b>${r.title}</b>
@@ -1567,7 +1567,7 @@ function doneCardX(x, label, right) {
   const qh = rT ? qa(isT ? "Como correu a prova de hoje?" : "Como correu o último?", right || dayLab(x.iso).join(" "), rT, qFirst(x.nota))
     : isT ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), ex ? (ex.ok ? "Sim" : "Não") : "Feito", ex ? ex.txt : "Ainda sem avaliação contra o prescrito.", ex && ex.ok ? "var(--q-ok)" : "")
     : qa("Como correu o último?", right || dayLab(x.iso).join(" "), ex ? (ex.ok ? "Cumprido" : "Não cumprido") : km ? km + " km" : "Feito", ex ? ex.txt : qFirst(x.nota), ex && !ex.ok ? "var(--q-no)" : "");
-  return `<details class="x-card x-sess x-done${isT && !rT && ex && !ex.ok ? Q_NO : ""}" data-mode="${md}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}>${qh}<div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">ver o detalhe <i>›</i></div></summary><div class="x-sbody">${x.nota ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
+  return `<details class="x-card x-sess x-done${isT && !rT && ex && !ex.ok ? Q_NO : ""}" data-mode="${md}"><summary${dayEntry(x.iso) ? ` data-rlday="${x.iso}"` : ""}>${qh}<div class="x-dn-n"><span class="x-dn-ic">${x.icon || svgIcon("run")}</span>${x.code}</div><div class="x-stats4">${st.map(([l, v, u]) => `<div><small>${l}</small><b>${v}${u ? `<em> ${u}</em>` : ""}</b></div>`).join("")}</div>${tot}${map ? `<div class="x-map">${map}</div>` : ""}<div class="x-open">${dayEntry(x.iso) ? "abrir a página " + (rl ? "da prova" : "do treino") : "ver o detalhe"} <i>›</i></div></summary><div class="x-sbody">${x.nota && x.nota !== qFirst(x.nota) ? `<div class="x-detail">${x.nota}</div>` : ""}${x.detail && x.detail.real ? `<div class="x-detail x-muted">${x.detail.real}</div>` : ""}${execHTML(x)}</div></details>`;
 }
 
 function renderHoje() {
@@ -1630,7 +1630,7 @@ function renderHoje() {
 
   /* estado: a cor vem só de verdict() (3 sinais v5.1) */
   html += `<div class="x-card x-status${v.lvl === "am" ? Q_AM : v.lvl === "rd" ? Q_NO : ""}">${qa("Como estou hoje?", lightN + " · regras v5.1", qCap(v.txt), v.lvl === "nd" ? act : head + " " + act, v.lvl === "ok" ? "var(--q-ok)" : "")}<div class="q-conf">Confiança <b>${conf[0].toUpperCase() + conf.slice(1)}</b> · ${3 - miss.length} de 3 sinais</div></div>`;
-  const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason}</div></details></div>`;
+  const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason.replace(/(ACWR \d)\.(\d)/g, "$1,$2")}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
   const sessX = (x, label) => {
@@ -1654,6 +1654,7 @@ function renderHoje() {
     else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
       h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
+    if (!done && x.nota && x.nota.length > 90) h += `<div class="x-detail">${x.nota}</div>`;   // no resumo aparece cortada
     if (!done) h += `${x.rule ? ruleHTML(x.rule, "sess") : ""}${x.rule && x.rule.rows.some(a => !ruleSess(a)) ? `<button class="rl-go" data-go="semana">Notas do treinador para a semana <i>›</i></button>` : ""}`;
     return h + `</div></details>`;
   };
@@ -1676,7 +1677,7 @@ ${xRing("hrv", pr(h7, 30, 70), hC, h7 ?? "—", "ms", "HRV · 7 dias<br><span st
 ${xRing("sono", pr(sl, 4, 9), sC, sl == null ? "—" : hmS(sl), "sono", "Sono<br><span style=\"color:" + sC + "\">" + sS + "</span>")}
 ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, rv ?? rvM ?? "—", "bpm", "FC repouso<br><span style=\"color:" + rC + "\">" + rS + "</span>")}
 </div><div class="gz-info" id="gz-info" style="display:none;margin-top:10px"></div>
-<div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${Mt && D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
+<div class="x-ctx"><span>ACWR <b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></span><span>Bateria <b>${bbW ?? "—"}</b></span><span>Prontidão <b>${rdy ?? "—"}</b></span><span>Recuperar <b>${Mt && D.recoveryH != null ? String(D.recoveryH).replace(".", ",") + " h" : "—"}</b></span><span>Seguidos <b>${streak}</b></span><span>Provas 7 d <b>${races7.length}</b></span></div>
 <p class="x-note" style="margin:8px 0 0">Só os 3 sinais decidem (v5.1). A linha de baixo é contexto. Toca num anel para o detalhe.</p>${whyX}${mChip()}</div>`;
   const wk = weekOf(t), kw = weekKm(wk[0]);
   const planOfDay = iso => PLAN.filter(x => x.iso === iso && !/DESCANSO/i.test(x.code) && modeOf(x) !== "DESCANSO");
@@ -1758,7 +1759,7 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
       return xs.map(x => { const m = modeOf(x), c = isT && x.status !== "done" ? "var(--orange)" : x.status === "done" ? modeColor(m) : "var(--card2)";
         const brd = x.status === "done" || isT ? "var(--bg)" : modeColor(m);
         const kmTxt = x.status === "done" && x.kmReal != null ? f1c(x.kmReal) : String(x.km || "").replace("~", "").replace(".", ",");
-        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? "feito" : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
+        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? (m !== "DESCANSO" && (qExec(x) || {}).ok === false ? '<span style="color:var(--q-no)">feito, não cumprido</span>' : "feito") : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" && (m === "DESCANSO" || (qExec(x) || {}).ok !== false) ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
     }).join("");
   };
   sec.dia += `<div class="pn tl">${qa("O que faço em cada dia?", "toca num dia", doneDays.length + " de " + pDays.length + (pDays.length === 1 ? " feita" : " feitas"), "")}${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}${timeline(wkNow, false)}</div>`;
@@ -1887,7 +1888,7 @@ function renderProvas() {
   const srow = r => { const d = new Date(r.dateISO + "T00:00:00"), dd = daysUntil(r.dateISO);
     return `<div class="season-r"><div class="dt">${d.getDate()} ${MESC[d.getMonth()]}<small>${WDN[d.getDay()]}${d.getFullYear() !== new Date().getFullYear() ? " · " + d.getFullYear() : ""}</small></div><div class="ax"><i style="background:${clsCol(r)}"></i></div><div><div class="n" style="${r.cls === "A" ? "color:var(--orange)" : ""}">${r.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div><div class="s">${clsTxt(r)}</div><div class="s">${cut(r.dist, 140)}</div></div><div class="in">${inDays(dd)}</div></div>`; };
   html += `<div class="sh q-sec" data-k="pr"><h2>Época</h2></div><div class="pn season">${qa("Que provas tenho?", "próximos 60 dias", qNum(near.length, true), `<span class="q-leg"><span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C</span>`)}${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
-  if (later.length) html += `<details><summary>Mais à frente · ${later.length} provas</summary><div class="body season">${later.map(srow).join("")}</div></details>`;
+  if (later.length) html += `<details><summary>Mais à frente · ${later.length} prova${later.length === 1 ? "" : "s"}</summary><div class="body season">${later.map(srow).join("")}</div></details>`;
 
   /* objetivos por distância (8 Dez, pedido dele): só o que foi decidido no projeto; a meia lê D.prep */
   html += `<div class="sh q-sec" data-k="ob"><h2>Objetivo</h2><span>por distância</span></div>` + objetivosHTML();
@@ -1923,7 +1924,7 @@ function saudeTopHTML() {
   const F = (D.feel || []).slice().sort((a, b) => a.d < b.d ? -1 : 1), lf = F[F.length - 1];
   const acw = Mt ? numOf(D.acwr) : null;
   const feelTxt = f => f == null ? "—" : f >= 100 ? "Muito boa" : f >= 75 ? "Boa" : f >= 50 ? "Normal" : f >= 25 ? "Fraca" : "Muito fraca";
-  const vS = verdict(), gS = vS.sig, sN = [gS.sHrv ? "HRV baixa" : "", gS.sRhr ? "FC alta" : "", gS.sSono ? "Sono curto" : ""].filter(Boolean), recH = Mt && D.recoveryH != null ? D.recoveryH + " h" : null;
+  const vS = verdict(), gS = vS.sig, sN = [gS.sHrv ? "HRV baixa" : "", gS.sRhr ? "FC alta" : "", gS.sSono ? "Sono curto" : ""].filter(Boolean), recH = Mt && D.recoveryH != null ? String(D.recoveryH).replace(".", ",") + " h" : null;
   const SG = vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)", CX = "var(--text)";
   return `<div class="x-card">${qa("O que diz o corpo?", "os 3 sinais · decidem · v5.1", sN.length > 1 ? qNum(sN.length) + " sinais" : sN[0] || (vS.lvl === "nd" ? "Sem dados" : "Sem sinais"), "", vS.lvl === "ok" ? "var(--q-ok)" : sN.length ? (vS.lvl === "rd" ? "var(--q-no)" : "var(--q-am)") : "")}<div class="x-ringrow">
 ${ring(pr(h7, 30, 70), h7 == null ? N : h7 < bal[0] ? SG : G, h7 ?? "—", "ms", "HRV · 7 dias")}
@@ -1932,7 +1933,7 @@ ${ring(pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rv == null ?
 </div><p class="x-note" style="margin:8px 0 0">Faixa HRV ${bal ? bal[0] + "–" + bal[1] : "—"} ms · mediana FC 28 dias ${med == null ? "—" : String(med).replace(".", ",")}. O detalhe e o veredicto estão no Hoje.</p></div>
 <div class="x-grid x-two"><div class="x-card">${qa("Quanto falta recuperar?", "contexto · não decide", recH ? recH.replace(".", ",") : "Sem dados", "Carga e recuperação, pela Garmin.")}
 <div class="x-listrow"><div><b>ACWR</b><small>carga aguda ÷ crónica</small></div><b>${acw == null ? "—" : acw.toFixed(2).replace(".", ",")}</b></div>
-<div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${Mt && D.recoveryH != null ? D.recoveryH + " h" : "—"}</b></div>
+<div class="x-listrow"><div><b>Recuperação Garmin</b><small>tempo estimado</small></div><b>${Mt && D.recoveryH != null ? String(D.recoveryH).replace(".", ",") + " h" : "—"}</b></div>
 <p class="x-note" style="margin:8px 0 0">Sono, Body Battery e prontidão da Garmin estão no relatório da manhã, logo abaixo.</p></div>
 <div class="x-card">${qa("Como me senti no último?", "relógio", lf ? feelTxt(lf.feel) === "—" ? (lf.rpe != null ? "RPE " + lf.rpe : "Sem dados") : feelTxt(lf.feel) : "Sem registos", "Diário de sensações.")}${lf ? `<div class="x-listrow"><div><b>RPE · último treino</b><small>${dayLab(lf.d).join(" ")} · ${lf.s}</small></div><b>${lf.rpe ?? "—"} / 10</b></div>
 <div class="x-listrow"><div><b>Sensação</b><small>avaliação no fim da atividade</small></div><b>${feelTxt(lf.feel)}</b></div>
@@ -2027,70 +2028,106 @@ function raceLogCards() {
 ${e.pos ? `<div class="x-rl-pos">${e.pos}</div>` : ""}
 ${e.poly ? `<div class="x-map">${polySVG(e.poly, 340, 150)}</div>` : ""}</button>`).join("");
 }
-/* gráfico de área ao estilo do Strava: perfil de elevação a cinzento por trás, linha da média tracejada */
+/* tetos da sessão, lidos da folha Plano ("teto 4:46", "teto 147", "travão 147"). O teto de ritmo só se aplica à sessão toda nos fáceis e no teste dos fáceis;
+   no limiar vale só para os 3' iniciais, e nas provas só para o 1.º km (e.t1), por isso aí não se marca */
+function rlPlan(e) { return e.kind === "treino" ? PLAN.find(x => x.iso === e.d && x.status === "done" && x.kmReal > 0) || null : null; }
+function rlCaps(e) {
+  const x = rlPlan(e); if (!x) return {};
+  const m = modeOf(x), rt = unhx(x.ritmo || (x.detail && x.detail.ritmo) || ""), fc = unhx(x.fc || (x.detail && x.detail.fc) || "");
+  const p = m === "FÁCIL" || /^TESTE-FACEIS/i.test(unhx(x.code || "")) ? rt.match(/teto (\d):(\d{2})/i) : null, h = fc.match(/(?:teto|travão)\D{0,3}(\d{3})/i);
+  return {pace: p ? +p[1] * 60 + +p[2] : null, hr: h ? +h[1] : null};
+}
+/* gráfico de área ao estilo do Strava: perfil de elevação a cinzento por trás, linha da média tracejada; com teto, a linha é o teto e o que passa dele fica a laranja */
 function rlChart(e, key, o) {
   const S = e.s || {}, xs = rlArr(S.x).map(v => v / 100), ys = rlArr(S[key]), al = rlArr(S.a);
   if (ys.length < 3 || xs.length !== ys.length) return "";
   const W = 340, H = 170, l = 40, r = 6, t = 8, b = 22, pw = W - l - r, ph = H - t - b, xm = xs[xs.length - 1] || 1;
   let lo = o.lo != null ? o.lo : Math.min(...ys.slice(1)), hi = o.hi != null ? o.hi : Math.max(...ys.slice(1));
   if (o.pace) { const av = o.avg; lo = Math.max(lo, av - 60); hi = Math.min(Math.max(...ys.slice(1)), av + 75); }
+  if (o.cap != null) { lo = Math.min(lo, o.cap); hi = Math.max(hi, o.cap); }
   const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
   const X = x => l + x / xm * pw, Y = v => { v = Math.min(hi, Math.max(lo, v)); const f = (v - lo) / (hi - lo); return t + (o.pace ? f : 1 - f) * ph; };
   const area = (vals, yf) => `M${X(xs[0]).toFixed(1)} ${t + ph}` + vals.map((v, i) => `L${X(xs[i]).toFixed(1)} ${yf(v).toFixed(1)}`).join("") + `L${X(xm).toFixed(1)} ${t + ph}Z`;
   let g = "";
   if (al.length === xs.length && key !== "a") { const a0 = Math.min(...al), a1 = Math.max(...al) || 1; g += `<path d="${area(al, v => t + ph - (v - a0) / ((a1 - a0) || 1) * ph * .85)}" fill="#3a3a36" opacity=".9"/>`; }
-  g += `<path d="${area(o.pace ? ys.map(v => v) : ys, v => key === "a" ? t + ph - (v - lo) / (hi - lo) * ph : Y(v))}" fill="${o.col}" opacity="${key === "a" ? 1 : .85}"/>`;
-  if (o.avg != null && key !== "a") g += `<line x1="${l}" x2="${W - r}" y1="${Y(o.avg).toFixed(1)}" y2="${Y(o.avg).toFixed(1)}" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.2"/>`;
+  const dA = area(ys, v => key === "a" ? t + ph - (v - lo) / (hi - lo) * ph : Y(v));
+  g += `<path d="${dA}" fill="${o.col}" opacity="${key === "a" ? 1 : .85}"/>`;
+  if (o.cap != null) { const yc = Y(o.cap).toFixed(1);
+    g += `<clipPath id="rlc-${key}"><rect x="${l}" y="${t}" width="${pw}" height="${(yc - t).toFixed(1)}"/></clipPath><path d="${dA}" fill="var(--q-no)" clip-path="url(#rlc-${key})"/><line class="rl-cap" x1="${l}" x2="${W - r}" y1="${yc}" y2="${yc}" stroke="#fff" stroke-width="1.6"/>`; }
+  else if (o.avg != null && key !== "a") g += `<line x1="${l}" x2="${W - r}" y1="${Y(o.avg).toFixed(1)}" y2="${Y(o.avg).toFixed(1)}" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.2"/>`;
   let ax = "";
   for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * (o.pace ? k / 3 : 1 - k / 3), y = t + ph * k / 3; ax += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="#2c2c30"/><text x="${l - 5}" y="${y + 4}" text-anchor="end">${o.fmt(v)}</text>`; }
-  for (let k = 1; k < xm; k++) ax += `<line x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${t + ph}" stroke="#2c2c30"/><text x="${X(k)}" y="${H - 6}" text-anchor="middle">${k} km</text>`;
+  const kl = Math.ceil(xm) - 1, kEnd = X(kl) + 16 > W;   // o último km leva a unidade; os que ficavam por baixo dele não se escrevem
+  for (let k = 1; k <= kl; k++) ax += `<line x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${t + ph}" stroke="#2c2c30"/>${k < kl && X(kl) - X(k) < (kEnd ? 40 : 22) ? "" : `<text x="${kEnd && k === kl ? W - 2 : X(k)}" y="${H - 6}" text-anchor="${kEnd && k === kl ? "end" : "middle"}">${k}${k === kl ? " km" : ""}</text>`}`;
   return `<svg class="x-chart" viewBox="0 0 ${W} ${H}">${ax}${g}<rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="none" stroke="#444"/></svg>`;
 }
 /* parciais por volta do relógio (nas provas, voltas de 1 km); o 1.º km compara-se com o teto prescrito, sem juízo automático */
-function rlSplits(e) {
+function rlSplits(e, cap = {}) {
   const k = Array.isArray(e.k) ? e.k.filter(x => Array.isArray(x) && x[0] > 0 && x[1] > 0) : []; if (k.length < 2) return "";
   const hasL = k.some(x => x[5]), isRep = x => hasL ? (/^rep/i.test(x[5] || "") || (/^km/i.test(x[5] || "") && x[0] >= 900)) : x[0] >= 900;
   const pc = k.map(x => x[1] / (x[0] / 1000)), full = pc.filter((p, i) => isRep(k[i])), fmin = Math.min(...full), fmax = Math.max(...full);
   const sc = full.length ? full : pc, lo = Math.min(...sc) - 15, hi = Math.max(...sc) + 5;
+  const over = x => isRep(x) && (cap.pace ? Math.round(x[1] / (x[0] / 1000)) < cap.pace : cap.hr ? x[2] > cap.hr : false), judged = !!(cap.pace || cap.hr), hrOver = x => cap.hr && x[2] > cap.hr;
+  const nRep = k.filter(isRep).length, nOver = k.filter(over).length;
   let cum = 0;
   /* passos rotulados em piso plano (sem D+/D−): a coluna da elevação dá lugar à duração do passo; a FC mostra média/máx quando há máx (7.º elemento) */
   const durCol = hasL && k.some(isRep) && k.filter(isRep).every(x => !x[3] && !x[4]), fDur = sec => { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); };
-  const rows = k.map((x, i) => { cum += x[0]; const p = pc[i], w = Math.max(4, Math.min(100, Math.round(100 - (p - lo) / (hi - lo) * 70))), tag = isRep(x) && full.length > 2 ? (p === fmin ? " best" : p === fmax ? " worst" : "") : (hasL && !isRep(x) ? " rest" : "");
+  const rows = k.map((x, i) => { cum += x[0]; const p = pc[i], w = Math.max(4, Math.min(100, Math.round(100 - (p - lo) / (hi - lo) * 70))), tag = judged && isRep(x) ? (over(x) ? " best" : "") : isRep(x) && full.length > 2 ? (p === fmin ? " best" : p === fmax ? " worst" : "") : (hasL && !isRep(x) ? " rest" : "");
     const lab = hasL ? x[5] : x[0] >= 990 ? Math.round(cum / 1000) : (cum / 1000).toFixed(2).replace(".", ",");
-    return `<div class="rl-sp${tag}${hasL ? " lab" : ""}"><span>${lab}</span><b>${hasL && !isRep(x) && p > 600 ? `${Math.floor(x[1] / 60)}'${String(Math.round(x[1] % 60)).padStart(2, "0")}"` : rlPace(p)}</b><i><u style="width:${w}%"></u></i><em>${durCol ? fDur(x[1]) : x[3] || x[4] ? `+${x[3]}/−${x[4]}` : "0"}</em><small>${x[2] ? x[2] + (x[6] ? "/" + x[6] : "") : "–"}</small></div>`; }).join("");
+    return `<div class="rl-sp${tag}${hasL ? " lab" : ""}"><span>${lab}</span><b>${hasL && !isRep(x) && p > 600 ? `${Math.floor(x[1] / 60)}'${String(Math.round(x[1] % 60)).padStart(2, "0")}"` : rlPace(p)}</b><i><u style="width:${w}%"></u></i><em>${durCol ? fDur(x[1]) : x[3] || x[4] ? `+${x[3]}/−${x[4]}` : "0"}</em><small${hrOver(x) ? ' class="hi"' : ""}>${x[2] ? x[2] + (x[6] ? "/" + x[6] : "") : "–"}</small></div>`; }).join("");
   let t1 = "";
   if (e.t1) { const [m, s] = e.t1.split(":").map(Number), d = Math.round(pc[0] - (m * 60 + s)); t1 = `<div class="rl-t1${d < 0 ? " over" : ""}">1.º km em ${rlPace(pc[0])} · teto ${e.t1} · ${d < 0 ? `${-d} s mais rápido que o teto` : d === 0 ? "no teto" : `${d} s abaixo do teto`}${k[0][3] ? ` · subiu ${k[0][3]} m` : ""}</div>`; }
-  return `${t1}<div class="rl-sp head${hasL ? " lab" : ""}"><span>${hasL ? "Passo" : "Km"}</span><b>Ritmo</b><i></i><em>${durCol ? "Tempo" : "Elev."}</em><small>FC</small></div>${rows}<div class="rl-src">${hasL ? "Passos do treino programado, não as voltas automáticas. A laranja o passo principal mais rápido, a cinzento o mais lento. Nas recuperações paradas aparece a duração (2'00\")." : "Voltas do relógio. A laranja o km mais rápido, a cinzento o mais lento (só voltas completas)."}</div>`;
+  const unit = k.filter(isRep).every(x => /^rep/i.test(x[5] || "")) ? "reps" : "km", capT = cap.pace ? rlPace(cap.pace) : cap.hr + " bpm";
+  const ask = judged && nRep ? qa(unit === "reps" ? "Que reps passaram o teto?" : "Que km passaram o teto?", "teto " + capT, nOver ? nOver + " de " + nRep : "Nenhum" + (unit === "reps" ? "a" : ""), "", nOver ? "var(--q-no)" : "var(--q-ok)") : "";
+  const leg = judged ? `A laranja, ${cap.pace ? `${unit === "reps" ? "as reps mais rápidas" : "os km mais rápidos"} do que ${capT}` : `${unit === "reps" ? "as reps" : "os km"} com FC média acima de ${capT}`}${cap.pace && cap.hr ? ` e a FC média acima de ${cap.hr}` : ""}. Tetos da folha Plano.${/^F[ÁA]CIL/i.test(e.tipo || "") ? " A subida final para casa não conta como erro." : ""}` : "";
+  return `${ask}${t1}<div class="rl-sp head${hasL ? " lab" : ""}"><span>${hasL ? "Passo" : "Km"}</span><b>Ritmo</b><i></i><em>${durCol ? "Tempo" : "Elev."}</em><small>FC</small></div>${rows}<div class="rl-src">${hasL ? `Passos do treino programado, não as voltas automáticas. ${leg || "A laranja o passo principal mais rápido, a cinzento o mais lento."} Nas recuperações paradas aparece a duração (2'00").` : `Voltas do relógio. ${leg || "A laranja o km mais rápido, a cinzento o mais lento (só voltas completas)."}`}</div>`;
 }
+const RL_LO = [0, 133, 148, 156, 165];   // limite inferior de Z1 a Z5
 const RL_Z = [["Z5", "≥165"], ["Z4", "156–164"], ["Z3", "148–155"], ["Z2", "133–147"], ["Z1", "≤132"]];
 function rlPage(i, e0) {
   const e = e0 || rlAll()[i]; if (!e) return; window.__rlCur = e;
-  const sec = (t, body) => `<section class="rl-sec"><h3>${t}</h3>${body}</section>`, row = (k, v) => `<div class="rl-kv"><span>${k}</span><b>${v}</b></div>`;
-  const avgP = (() => { const [m, s] = e.r.split(":").map(Number); return m * 60 + s; })(), avgG = (() => { const [m, s] = (e.gap || e.r).split(":").map(Number); return m * 60 + s; })();
+  const sec = (t, body, tag) => `<section class="rl-sec"><div class="q-h"><h3>${t}</h3>${tag ? `<span class="q-tag">${tag}</span>` : ""}</div>${body}</section>`, row = (k, v) => `<div class="rl-kv"><span>${k}</span><b>${v}</b></div>`;
+  const pSec = v => { const m = String(v || "").match(/(\d+):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; }, avgP = pSec(e.r), avgG = pSec(e.gap || e.r);   // o RAI pode vir como "~4:02"
   const al = rlArr(e.s && e.s.a), cads = rlArr(e.s && e.s.c).filter(v => v > 120), pws = rlArr(e.s && e.s.w).filter(v => v > 0);
-  const grid = [["Distância", `${e.km} km`], ["Ritmo médio", `${e.r} /km`], ["Tempo (relógio)", e.t], e.of ? [e.ofl && e.ofl !== "oficial" ? `Oficial (${e.ofl})` : "Oficial", e.of] : null, ["Ganho de elevação", `${e.dp} m`], ["FC média", `${e.fc} bpm`], e.cal ? ["Calorias", `${e.cal}`] : null, e.rpe ? ["RPE", `${e.rpe}/10`] : null].filter(Boolean);
-  const z = e.z || [], zr = [4, 3, 2, 1, 0];
-  const h = `<div class="rl-top"><button class="rl-x" data-rlclose aria-label="fechar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>${e.kind === "treino" ? "Treino" : "Prova"}</span></div>
+  const cap = rlCaps(e), tr = e.kind === "treino", px = rlPlan(e), ex = px ? qExec(px) : null;
+  const grid = [["Distância", `${e.km} km`], ["Ritmo médio", `${e.r} /km`], ["Tempo (relógio)", e.t], e.of ? [e.ofl && e.ofl !== "oficial" ? `Oficial (${e.ofl})` : "Oficial", e.of] : null, ["FC média / máx.", `${e.fc}${e.fcx ? " / " + e.fcx : ""} bpm`], ["Ganho de elevação", `${e.dp} m`], e.cal ? ["Calorias", `${e.cal}`] : null, e.rpe ? ["RPE", `${e.rpe}/10`] : null].filter(Boolean);
+  /* resposta no topo: treino = cumprido ou não (D.execLog); prova = resultado. Uma nota longa fica fechada, por baixo */
+  const nota = String(e.nota || ""), notaL = nota.length > 160, day = dayLab(e.d).join(" ");
+  const pos = e.pos ? `${e.pos}${e.pts ? ` · <b>${e.pts} pts</b>` : ""}` : "";
+  const top = tr ? qa("Cumpri o treino?", day, ex ? (ex.ok ? "Sim" : "Não") : "Feito", nota ? (notaL ? qFirst(nota) : nota) : ex ? ex.txt : "Sem avaliação contra o prescrito.", ex ? (ex.ok ? "var(--q-ok)" : "var(--q-no)") : "")
+    : qa("Como correu a prova?", day, e.of || e.t, pos);
+  const notaH = tr ? (notaL ? `<details class="rl-more"><summary>Nota completa</summary><div>${nota}</div></details>` : "")
+    : nota ? (notaL ? `<details class="rl-more"><summary>Nota da prova</summary><div>${nota}</div></details>` : `<div class="rl-nota">${nota}</div>`) : "";
+  const z = e.z || [], zr = [4, 3, 2, 1, 0], zo = k => cap.hr && RL_LO[k] > cap.hr, zi = RL_LO.findIndex(v => cap.hr && v > cap.hr), zS = zi > 0 ? z.slice(zi).reduce((a, v) => a + v, 0) : 0;
+  const cP = rlChart(e, "p", {pace: 1, avg: avgP, cap: cap.pace, col: "#6f9fe0", fmt: rlPace}), cH = rlChart(e, "h", {avg: e.fc, cap: cap.hr, col: cap.hr ? "#8d8d94" : "#e07a78", fmt: v => Math.round(v)});
+  const zH = z.length === 5 ? `<h4>Zonas de FC <small>(zonas do plano)</small></h4>` + (zi > 0 ? `<div class="rl-zs"><b${zS ? "" : ' class="ok"'}>${zS}%</b> do tempo acima de ${RL_LO[zi] - 1} bpm</div>` : "") + zr.map((k, j) => `<div class="rl-zone"><span>${RL_Z[j][0]}</span><i><u style="width:${Math.max(z[k], 1)}%;${cap.hr ? `background:${zo(k) ? "var(--q-no)" : "#8d8d94"}` : `opacity:${.45 + .11 * (4 - j)}`}"></u></i><b>${z[k]}%</b><small>${RL_Z[j][1]}</small></div>`).join("") : "";
+  /* o resto dos gráficos num só bloco, um de cada vez */
+  const more = [
+    e.gap ? ["Ajustado", rlChart(e, "g", {pace: 1, avg: avgG, col: "#cfdff4", fmt: rlPace}) + row("Ritmo ajustado à inclinação", `${e.gap} /km`) + `<div class="rl-src">Estimado pelo painel a partir da inclinação (modelo de Minetti), não é o valor do Strava.</div>`] : null,
+    pws.length ? ["Potência", rlChart(e, "w", {avg: e.pw, col: "#c79cec", fmt: v => Math.round(v)}) + row("Potência média", `${e.pw} W`) + row("Potência máxima", `${Math.max(...pws)} W`)] : null,
+    cads.length ? ["Cadência", rlChart(e, "c", {avg: e.cad, col: "#e08ad0", fmt: v => Math.round(v), lo: Math.min(...cads)}) + row("Cadência média", `${e.cad} ppm`)] : null,
+    al.length ? ["Elevação", rlChart(e, "a", {col: "#66665f", fmt: v => Math.round(v)}) + row("Perda de elevação", `${e.dm} m`) + row("Elevação máx.", `${Math.max(...al)} m`)] : null].filter(Boolean);
+  const line = (c, avg) => c != null ? `<div class="rl-src">Linha branca = teto da folha Plano; a laranja, o que passou dele.</div>` : `<div class="rl-src">Tracejado = média (${avg}).</div>`;
+  const h = `<div class="rl-top"><button class="rl-x" data-rlclose aria-label="fechar"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>${tr ? "Treino" : "Prova"}</span></div>
 <div class="rl-body">
 <div class="rl-d">${rlDate(e.d)} · ${rlCls(e)}${e.tag ? " · " + e.tag : ""}</div>
 <h2 class="rl-n">${e.n}</h2>
-${e.pos ? `<div class="rl-pos">${e.pos}${e.pts ? ` · <b>${e.pts} pts</b>` : ""}</div>` : ""}
+<div class="rl-ans">${top}</div>
 <div class="rl-grid">${grid.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
-${e.nota ? `<div class="rl-nota">${e.nota}</div>` : ""}
+${notaH}
 ${(e.poly = e.poly || (D.routes && D.routes[e.d] && [].concat(D.routes[e.d]).sort((x, y) => y.length - x.length)[0]) || "") ? sec("Percurso", `<div class="rl-map" id="rl-map">${polySVG(e.poly, 340, 220)}<button class="rl-mapbtn" data-rlmap="${i}">Abrir mapa · ampliar</button></div>`) : ""}
-${(() => { const t = rlSplits(e); return t ? sec(e.k && e.k.some(x => x[5]) ? "Passos" : "Parciais", t) : ""; })()}
-${sec("Ritmo", rlChart(e, "p", {pace: 1, avg: avgP, col: "#6f9fe0", fmt: rlPace}) + row("Ritmo médio", `${e.r} /km`) + row("Tempo decorrido", e.t) + (e.of ? row("Tempo oficial", e.of) : ""))}
-${e.gap ? sec("Ritmo ajustado à inclinação", rlChart(e, "g", {pace: 1, avg: avgG, col: "#cfdff4", fmt: rlPace}) + row("RAI médio", `${e.gap} /km`) + `<div class="rl-src">Estimado pelo painel a partir da inclinação (modelo de Minetti), não é o valor do Strava.</div>`) : ""}
-${sec("Frequência cardíaca", rlChart(e, "h", {avg: e.fc, col: "#e07a78", fmt: v => Math.round(v)}) + row("FC média", `${e.fc} bpm`) + row("FC máxima", `${e.fcx} bpm`)
-  + (z.length === 5 ? `<h4>Zonas de FC <small>(zonas do plano)</small></h4>` + zr.map((k, j) => `<div class="rl-zone"><span>${RL_Z[j][0]}</span><i><u style="width:${Math.max(z[k], 1)}%;opacity:${.45 + .11 * (4 - j)}"></u></i><b>${z[k]}%</b><small>${RL_Z[j][1]}</small></div>`).join("") : ""))}
-${pws.length ? sec("Potência", rlChart(e, "w", {avg: e.pw, col: "#c79cec", fmt: v => Math.round(v)}) + row("Potência média", `${e.pw} W`) + row("Potência máxima", `${Math.max(...pws)} W`)) : ""}
-${cads.length ? sec("Cadência", rlChart(e, "c", {avg: e.cad, col: "#e08ad0", fmt: v => Math.round(v), lo: Math.min(...cads)}) + row("Cadência média", `${e.cad} ppm`)) : ""}
-${al.length ? sec("Elevação", rlChart(e, "a", {col: "#66665f", fmt: v => Math.round(v)}) + row("Ganho de elevação", `${e.dp} m`) + row("Perda de elevação", `${e.dm} m`) + row("Elevação máx.", `${Math.max(...al)} m`)) : ""}
-<div class="rl-src">Fontes: relógio (Garmin), séries do Strava${e.kind === "treino" ? ", passos do treino programado" : ", oficial e posições da folha Provas"}.</div>
+${(() => { const t = rlSplits(e, cap); return t ? sec(e.k && e.k.some(x => x[5]) ? "Passos" : "Parciais", t) : ""; })()}
+${cP ? sec("Ritmo", cP + line(cap.pace, `${e.r} /km`), cap.pace ? "teto " + rlPace(cap.pace) : "") : ""}
+${cH || zH ? sec("Frequência cardíaca", (cH ? cH + line(cap.hr, `${e.fc} bpm`) : "") + zH, cap.hr ? "teto " + cap.hr : "") : ""}
+${more.length ? sec("Mais dados", `<div class="rl-tabs">${more.map(([n], j) => `<button type="button" class="${j ? "" : "on"}" data-rltab="${j}">${n}</button>`).join("")}</div>${more.map(([, b], j) => `<div data-rlpane="${j}"${j ? " hidden" : ""}>${b}</div>`).join("")}`) : ""}
+<div class="rl-src">Fontes: relógio (Garmin), séries do Strava${tr ? ", passos do treino programado" : ", oficial e posições da folha Provas"}.</div>
 </div>`;
   let pg = document.getElementById("rl-page"); if (!pg) { pg = document.createElement("div"); pg.id = "rl-page"; document.body.appendChild(pg); }
   pg.innerHTML = h; pg.scrollTop = 0; pg.classList.add("on"); document.body.classList.add("rl-open");
+  if (!(history.state && history.state.rl)) history.pushState({rl: 1}, "");   // o botão "voltar" do telemóvel fecha a página em vez de sair do painel
 }
+function rlClose() { const pg = document.getElementById("rl-page"); if (pg) { pg.classList.remove("on"); pg.innerHTML = ""; } document.body.classList.remove("rl-open"); }
+window.addEventListener("popstate", rlClose);
 /* Leaflet 1.9.4 alojado no próprio site (vendor/leaflet, BSD-2): deixa de depender de um site externo para carregar código */
 function rlLeaflet() {
   if (window.L && window.L.map) return Promise.resolve();
@@ -2113,7 +2150,8 @@ function rlMap(i) {
 document.addEventListener("click", ev => {
   const c = ev.target.closest("[data-rl]"); if (c) { rlPage(+c.dataset.rl); return; }
   const dy = ev.target.closest("[data-rlday]"); if (dy) { const e = dayEntry(dy.dataset.rlday); if (e) { ev.preventDefault(); ev.stopPropagation(); rlPage(-1, e); } return; }
-  if (ev.target.closest("[data-rlclose]")) { const pg = document.getElementById("rl-page"); if (pg) { pg.classList.remove("on"); pg.innerHTML = ""; } document.body.classList.remove("rl-open"); return; }
+  if (ev.target.closest("[data-rlclose]")) { if (history.state && history.state.rl) history.back(); else rlClose(); return; }
+  const tb = ev.target.closest("[data-rltab]"); if (tb) { const s = tb.closest(".rl-sec"); s.querySelectorAll("[data-rltab]").forEach(x => x.classList.toggle("on", x === tb)); s.querySelectorAll("[data-rlpane]").forEach(x => { x.hidden = x.dataset.rlpane !== tb.dataset.rltab; }); return; }
   const mb = ev.target.closest("[data-rlmap]"); if (mb) rlMap(+mb.dataset.rlmap);
 });
 
@@ -2193,7 +2231,7 @@ function renderProgresso() {
   window.PGI.dia = wDays.map(dayInfo);
   const tIdx = Math.max(0, wDays.indexOf(today));
   out.push(`<div class="pg-card pg-open">${qa("Como vai a semana?", `${dlab(wDays[0])}–${dlab(wDays[6])}`, (parseFloat(D.weekTarget) || pKm) ? Math.round(dKm / (parseFloat(D.weekTarget) || pKm) * 100) + "%" : dec(dKm) + " km", "")}
-    <div class="pg-rings">${ring(dKm, parseFloat(D.weekTarget) || pKm, dec(dKm), "/ " + (parseFloat(D.weekTarget) ? D.weekTarget : dec(pKm)) + " km", "var(--orange)")}${ring(dSes, pSes, dSes + "/" + pSes, "sessões · " + hm(dMin / 60), "var(--teal)")}</div>
+    <div class="pg-rings">${ring(dKm, parseFloat(D.weekTarget) || pKm, dec(dKm), "/ " + dec(parseFloat(D.weekTarget) || pKm) + " km", "var(--orange)")}${ring(dSes, pSes, dSes + "/" + pSes, "sessões · " + hm(dMin / 60), "var(--teal)")}</div>
     <div class="pg-days">${wDays.map((iso, i) => { const r = dOf(iso), p = planOf(iso); return `<button class="pg-day${i === tIdx ? " sel" : ""}" data-pgk="dia" data-pgi="${i}"><span>${"STQQSSD"[i]}</span><i style="background:${r && r.km ? "var(--teal)" : iso < today && p.length ? "var(--orange)" : p.length ? "var(--dim)" : "transparent"};border-color:${p.length ? "var(--dim)" : "var(--border)"}"></i></button>`; }).join("")}</div>
     <div class="pg-info" id="pgi-dia">${window.PGI.dia[tIdx]}</div></div>`);
 
@@ -2238,7 +2276,7 @@ function renderProgresso() {
   out.push(card("Execução contra o prescrito", `${exThis.over}/${exThis.n} <small>acima do teto esta semana</small>`, EX.length ? `${EX.filter(e => !e.ok).length} de ${EX.length} sessões registadas desde ${dlab(EX[0].d)}` : "sem registos",
     `<div class="pg-dots">${EX.slice(-10).map(e => `<span style="background:${e.ok ? "var(--teal)" : "var(--orange)"}"></span>`).join("")}</div>`,
     `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
-    <table class="pg-tab">${EX.slice().reverse().map(e => `<tr><td>${dlab(e.d)}</td><td>${e.s}</td><td style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</td></tr><tr><td></td><td colspan="2" class="pg-dim">${e.t}</td></tr>`).join("")}</table>
+    <div class="ex-l">${EX.slice().reverse().map(e => `<details><summary><span>${dlab(e.d)}</span><b>${e.s}</b><em style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</em></summary><div>${e.t}</div></details>`).join("")}</div>
     <div class="pg-note">${txOne("Nota · tetos", "O teto é o campo que controla cada sessão: ritmo 4:46 nos fáceis até 50' (FC 147 como travão), FC 147 nos fáceis longos e shakeouts, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.")}</div>`, "ponto cego"));
 
   // Distribuição de carga (Garmin)
@@ -2250,7 +2288,7 @@ function renderProgresso() {
     "Garmin"));
 
   // Volume
-  out.push(card("Volume semanal", `${dec(last.km)} <small>km</small>`, `${lastWeekLabel}${tgt && lastWeekCurrent ? " · alvo " + tgt : ""} · ${hm(last.h)} · ${last.el} m D+`, spark(full.map(x => x.km), "var(--orange)"),
+  out.push(card("Volume semanal", `${dec(last.km)} <small>km</small>`, `${lastWeekLabel}${tgt && lastWeekCurrent ? " · alvo " + dec(tgt) : ""} · ${hm(last.h)} · ${last.el} m D+`, spark(full.map(x => x.km), "var(--orange)"),
     bars(W.map(x => x.km), "#FF5422", labels, v => Math.round(v), tgt, "vol", W.map(x => `<b>Semana de ${dlab(x.w)}</b> · ${dec(x.km)} km · ${hm(x.h)} · ${x.el} m D+ · ${x.nQ} qualidade/prova · eficiência ${mmss(x.eff)} a FC 140 · sono ${hm(x.sl)}`)) +
     `<div class="pg-note">Últimas ${W.length} semanas (segunda a domingo; ${lastWeekCurrent ? "a última está em curso" : "a última semana registada já terminou"}). Média das completas: ${dec(full.reduce((a, x) => a + x.km, 0) / full.length)} km · tracejado = alvo da semana. Sessões de qualidade/prova por semana: ${full.slice(-6).map(x => x.nQ).join(" · ")} (últimas 6). [medido]</div>`));
 
@@ -2265,10 +2303,11 @@ function renderProgresso() {
     out.push("</div>" + tabOpen("mk") + `<div class="x-card">${qa("Quais são as minhas marcas?", "registo", prs.length ? prs[0][1] : "Sem marcas", prs.length ? prs[0][0] : "")}${prs.length ? prs.map(p => `<div class="x-listrow"><div><b>${p[0]}</b><small>${p[2]}</small></div><b style="font-size:20px;font-variant-numeric:tabular-nums">${p[1]}</b></div>`).join("") : '<p class="x-note">Sem marcas registadas (D.progress.prs).</p>'}<p class="x-note" style="margin:10px 0 0">Oficial = chip. Tempos do relógio ou do Strava ficam identificados como tal.</p></div>`); }
   out.push("</div>" + tabOpen("te")); out.push(sec("Testes e calibrações"));
   // Teste A
+  const nxA = PLAN.find(x => x.iso >= todayISO() && x.status === "planned" && /^TESTE-A\b/i.test(unhx(x.code || "")));
   const tA = P.testeA || [], tl = tA[tA.length - 1];
   out.push(card("Teste A (FC 135–139)", tl ? `${mmss(tl.pace)} <small>/km</small>` : "—", tl ? `${dlab(tl.d)} · ${tl.note || ""}` : "sem leituras", "",
     `<table class="pg-tab"><tr><th>Data</th><th>Ritmo</th><th>FC</th><th>Nota</th></tr>${tA.slice().reverse().map(x => `<tr><td>${dlab(x.d)}</td><td>${mmss(x.pace)}</td><td>${x.hr || "—"}</td><td>${x.note || ""}</td></tr>`).join("")}</table>
-    <div class="pg-note">Ritmo dos últimos 15' do bloco de 20' a FC 135–139, mesmo percurso e hora. Só é progresso ou regressão com diferença ≥15 s/km ou a mesma direção em duas leituras. Próximas: 20 Nov (férias, não decide) e 27 Nov.</div>`));
+    <div class="pg-note">Ritmo dos últimos 15' do bloco de 20' a FC 135–139, mesmo percurso e hora. Só é progresso ou regressão com diferença ≥15 s/km ou a mesma direção em duas leituras.${nxA ? ` Próximo: ${dlab(nxA.iso)}, folha Plano.` : ""}</div>`));
 
   // Limiar de lactato
   const LT = P.lt || [], ll = LT[LT.length - 1];
@@ -2287,13 +2326,15 @@ function renderProgresso() {
   // VDOT oficial vs estimado
   const VD = P.vdot;
   if (VD) out.push(card("VDOT", `${dec(VD.official)} <small>oficial · estimado ${VD.est}</small>`, `próximo patamar ${dec(VD.next)}: chip ≤${VD.nextTime} num 10 km plano`, "",
-    `<div class="gauge-wrap">${renderVDOTGauge(VD.official, D.vdotEst)}</div>${raceTrendData().length > 1 ? renderRaceTrendChart(raceTrendData(), VD.official) : ""}<table class="pg-tab"><tr><th>Prova</th><th>Chip</th><th>VDOT (fórmula)</th></tr>${(VD.hist || []).slice().reverse().map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td><td>${dec(h[2])}</td></tr>`).join("")}</table>
+    `<table class="pg-tab"><tr><th>Prova</th><th>Chip</th><th>VDOT (fórmula)</th></tr>${(VD.hist || []).slice().reverse().map(h => `<tr><td>${h[0]}</td><td>${h[1]}</td><td>${dec(h[2])}</td></tr>`).join("")}</table>
     <div class="pg-note">${txOne("Nota · VDOT e ritmos", "O oficial sai só da fórmula Daniels sobre o chip de um 10 km plano (prova A ou teste formal). Calor, subida e ritmo irregular ficam no estimado. Ritmos de treino em vigor: T 4:03–4:07 · 10K 3:56–4:00 · I 3:41–3:46.")}</div>`, "oficial"));
 
   // Próximas calibrações
-  const CA = (P.calib || []).filter(c => c[0] > todayISO());
-  if ((P.calib || []).length) out.push(card("Calibrações", CA[0] ? `${dlab(CA[0][0])} <small>${CA[0][1]}</small>` : `<span class="pg-empty">nenhuma marcada</span>`, CA[0] ? CA[0][2] : "", `<div class="pg-dots">${(P.calib || []).map(c => `<span style="background:${c[0] <= todayISO() ? "var(--teal)" : "var(--dim)"}"></span>`).join("")}</div>`,
-    `<table class="pg-tab"><tr><th>Data</th><th>Calibração</th><th>Critério / resultado</th></tr>${(P.calib || []).map(c => `<tr><td>${dlab(c[0])}</td><td>${c[1]}</td><td class="pg-dim">${c[3] || c[2]}</td></tr>`).join("")}</table>
+  /* as próximas vêm também dos dias de teste da folha Plano: a lista D.progress.calib só guarda as que a revisão semanal lá escreveu */
+  const CP = PLAN.filter(x => x.iso >= todayISO() && x.status === "planned" && modeOf(x) === "TESTE" && !(P.calib || []).some(c => c[0] === x.iso)).map(x => [x.iso, x.code, x.nota || "", ""]);
+  const CL = (P.calib || []).concat(CP).sort((a, b) => a[0] < b[0] ? -1 : 1), CA = CL.filter(c => c[0] > todayISO() || CP.includes(c));
+  if (CL.length) out.push(card("Calibrações", CA[0] ? `${dlab(CA[0][0])} <small>${CA[0][1]}</small>` : `<span class="pg-empty">nenhuma marcada</span>`, CA[0] ? cut(CA[0][2], 90) : "", `<div class="pg-dots">${CL.map(c => `<span style="background:${!CA.includes(c) ? "var(--teal)" : "var(--dim)"}"></span>`).join("")}</div>`,
+    `<table class="pg-tab"><tr><th>Data</th><th>Calibração</th><th>Critério / resultado</th></tr>${CL.slice().reverse().map(c => `<tr><td>${dlab(c[0])}</td><td>${c[1]}</td><td class="pg-dim">${c[3] || c[2]}</td></tr>`).join("")}</table>
     <div class="pg-note">Uma calibração ajusta a tabela de ritmos, não a semana. Só muda o plano com confirmação tua.</div>`));
 
   out.push("</div>" + tabOpen("ha")); out.push(sec("Hábitos e consistência"));
@@ -2337,7 +2378,7 @@ ${cmpRow("Volume · km/semana", "km", v => dec(v), v => dec(v) + " km", 0, 2)}${
   pane.innerHTML = `<div class="pg-head">Progresso <span>atualizado ${dlab(P.asOf)} · toca num cartão para ver o detalhe</span></div>` + `<div class="x-pills">${[["ev", "Evolução"], ["mk", "Marcas"], ["te", "Testes e estimativas"], ["ha", "Hábitos"]].map(([k, l]) => `<button data-pgtab="${k}"${PT === k ? ' class="on"' : ""}>${l}</button>`).join("")}</div>` + (() => { const cut4 = heroP.indexOf('<div class="sh q-sec"><h2>4 semanas'), vd = cut4 > 0 ? heroP.slice(0, cut4) : heroP, c4 = cut4 > 0 ? heroP.slice(cut4).replace("@@CMP@@", () => cmpQ) : "", o = out.join(""), k = o.indexOf('data-pgt="te"'), e = o.indexOf(">", k) + 1; return tabOpen("ev") + c4 + (k > 0 ? o.slice(0, e) + vd + o.slice(e) : o + vd); })() + "</div>";
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-pgtab]"); if (!b) return; window.PGT = b.dataset.pgtab;
-  document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
+  document.querySelectorAll("[data-pgtab]").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll(".pg-tab[data-pgt]").forEach(x => x.style.display = x.dataset.pgt === b.dataset.pgtab ? "" : "none"); });
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-tf]"); if (!b) return; const box = b.closest(".tf");
   box.querySelectorAll("[data-tf]").forEach(x => x.classList.toggle("on", x === b)); box.querySelectorAll("[data-tfp]").forEach(x => x.style.display = x.dataset.tfp === b.dataset.tf ? "" : "none"); });
 document.addEventListener("click", ev => { const el = ev.target.closest("[data-pgk]"); if (!el) return; const k = el.dataset.pgk, i = +el.dataset.pgi, box = document.getElementById("pgi-" + k);
@@ -2376,7 +2417,7 @@ function mChip() {
   }
   if (I && I.score != null && I.asOf === t) bits.push("doença " + Math.round(I.score));
   if (!bits.length) return "";
-  return `<div class="gz-ctx sd-go" data-go="saude">☀ Manhã: <b style="color:var(--text)">${bits.join(" · ")}</b> ›</div>`;
+  return `<div class="gz-ctx sd-go" data-go="saude">Manhã: <b style="color:var(--text)">${bits.join(" · ")}</b> ›</div>`;
 }
 function morningHTML() {
   const M = D.morning, t = todayISO();
