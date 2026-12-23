@@ -1,4 +1,4 @@
-const CACHE = "nc-corrida-v26";
+const CACHE = "nc-corrida-v27";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
