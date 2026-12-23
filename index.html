@@ -1181,6 +1181,10 @@ details.tlr[open] .c .t{color:var(--text)}
 .tlr .kv-l{padding:3px 0}.tlr .kv-n>span:last-child{font-weight:400}
 .dd-r{padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--line)}.dd-r>b{font-size:17px}.dd-n{color:var(--sub);margin-top:4px}
 .why>.body+*,.x-sigwhy+.gz-ctx{margin-top:12px!important}
+.xc-t{font-size:15px;font-weight:700;margin:14px 0 6px}.xc-r{display:grid;grid-template-columns:112px 1fr 62px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.xc-r i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}.xc-r i b{display:block;height:100%;border-radius:4px}.xc-r em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.k1-h,.k1-r{display:grid;grid-template-columns:1fr 40px 40px 72px;gap:8px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}.k1-h{color:var(--sub);font-size:12px;padding-bottom:4px}.k1-h span:not(:first-child),.k1-r>span{text-align:right}
+.k1-r{padding:9px 0;border-top:1px solid var(--line)}.k1-n{overflow-wrap:anywhere;line-height:1.3}.k1-n small{display:block;color:var(--sub);font-size:12px}.k1-d i{display:block;position:relative;height:5px;margin-top:4px;background:var(--line);border-radius:3px}.k1-d u{position:absolute;top:0;bottom:0;border-radius:3px}
 .ex-l{margin-top:12px}.pane.pane .ex-l details{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:none}
 .pane.pane .ex-l summary{display:grid!important;grid-template-columns:44px 1fr auto;gap:8px;padding:11px 0!important;font-size:13px;background:none;border:0}
 .ex-l summary::after{display:none!important}.ex-l summary span{color:var(--sub);font-weight:500}.ex-l summary b{font-weight:600;overflow-wrap:anywhere}.ex-l em{font-style:normal;font-weight:700}
@@ -1490,6 +1494,46 @@ function qExec(x) {
   const L = (D.execLog || []).filter(e => e && e.d === x.iso), bad = L.find(e => !e.ok);
   if (L.length) return {ok: !bad, txt: x.nota ? qFirst(x.nota) : qFirst((bad || L[L.length - 1]).t)};
   const ev = execEval(x); return ev ? {ok: ev.key === "ok", txt: x.nota ? qFirst(x.nota) : qCap(ev.label)} : null;
+}
+/* cruzamentos (23 Dez, pedido dele): só contam o que já está registado; não entram no veredicto.
+   xExec: D.execLog por tipo de sessão e, nos fáceis, pelo sinal da manhã (campo sig: 0 sem sinal, 1 amarelo, 2 vermelho; sem o campo, lê-se do texto; sem nenhum, não conta).
+   xKm1: 1.º km contra a média dos restantes km completos, em cada prova ou pacer do registo de provas */
+const X_DIAS = 56;
+function xTipo(e) {
+  const s = unhx(e.s || "");
+  if (/DESCANSO/i.test(s)) return null;
+  if (/TESTE/i.test(s)) return "Testes";
+  const p = PLAN.find(x => x.iso === e.d && !/DESCANSO/i.test(x.code)), m = p ? modeOf(p) : /RACE|PACER|PROVA|^GP /i.test(s) ? "PROVA" : /EASY|REC|SHAKEOUT/i.test(s) ? "FÁCIL" : "QUALIDADE";
+  return m === "PROVA" || m === "PACER" ? "Provas e pacers" : m === "TESTE" ? "Testes" : m === "FÁCIL" ? "Fáceis" : m === "DESCANSO" ? null : "Qualidade";
+}
+function xSig(e) {
+  if (e.sig === 0 || e.sig === 1 || e.sig === 2) return e.sig;
+  const t = String(e.t || "");
+  return /dia vermelho|check:? BAIXAR/i.test(t) ? 2 : /dia amarelo|MICROAJUSTAR|sinal amarelo/i.test(t) ? 1 : /dia verde|check:? CUMPRIR/i.test(t) ? 0 : null;
+}
+function xExec() {
+  const d0 = new Date(todayISO() + "T00:00:00"); d0.setDate(d0.getDate() - X_DIAS);
+  const L = (D.execLog || []).filter(e => e && e.d >= isoOf(d0)).map(e => ({ok: !!e.ok, tipo: xTipo(e), sig: xSig(e), d: e.d})).filter(e => e.tipo);
+  const c = f => { const a = L.filter(f); return [a.filter(e => e.ok).length, a.length]; };
+  return {de: L.length ? L.reduce((m, e) => e.d < m ? e.d : m, L[0].d) : "", tipos: ["Fáceis", "Qualidade", "Testes", "Provas e pacers"].map(t => [t, ...c(e => e.tipo === t)]).filter(x => x[2]),
+    sinais: [["Sem sinal", 0], ["Amarelo", 1], ["Vermelho", 2]].map(([t, k]) => [t, ...c(e => e.tipo === "Fáceis" && e.sig === k)]).filter(x => x[2]),
+    com: c(e => e.tipo === "Fáceis" && e.sig > 0), sem: c(e => e.tipo === "Fáceis" && e.sig === 0), nd: c(e => e.tipo === "Fáceis" && e.sig == null)[1]};
+}
+const xRows = (L, col) => `<div class="xc">${L.map(([t, a, n]) => `<div class="xc-r"><span>${t}</span><i><b style="width:${Math.round(a / n * 100)}%;background:${col ? col(t) : "var(--teal)"}"></b></i><em>${a} de ${n}</em></div>`).join("")}</div>`;
+function xKm1() {
+  return rlAll().map(e => { const K = e.k || [], k = K.filter(x => x && x[0] >= 900), sp = k.map(x => x[1] / x[0] * 1000);
+    if (k.length < 4 || k[0] !== K[0]) return null;   // o 1.º parcial tem de ser mesmo o 1.º km
+    const r = sp.slice(1), m = r.reduce((a, b) => a + b, 0) / r.length;
+    return {d: e.d, n: e.n, a: sp[0], m, dif: Math.round(sp[0]) - Math.round(m), des: Math.round((k[0][3] || 0) - (k[0][4] || 0))}; }).filter(Boolean);
+}
+function km1HTML() {
+  const L = xKm1(); if (L.length < 3) return "";
+  const f = L.filter(x => x.dif < 0).length, av = Math.round(L.reduce((a, x) => a + x.dif, 0) / L.length), mx = Math.max(10, ...L.map(x => Math.abs(x.dif)));
+  const ms = v => { v = Math.round(v); return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); }, sg = v => v > 0 ? "+" + v : v < 0 ? "−" + -v : "0";
+  return `<details class="pg-card x-km1"><summary><div class="q-h"><h2 class="q-q">Arranco depressa demais?</h2><span class="pg-more">›</span></div>
+<div class="pg-row"><div><div class="pg-big">${f} de ${L.length} <small>provas e pacers</small></div><div class="pg-sub">com o 1.º km mais rápido que o resto · em média ${av === 0 ? "igual" : Math.abs(av) + "&nbsp;s/km mais " + (av < 0 ? "rápido" : "lento")}</div></div></div></summary>
+<div class="pg-detail"><div class="k1"><div class="k1-h"><span>Prova</span><span>1.º km</span><span>Resto</span><span>Diferença</span></div>${L.map(x => `<div class="k1-r"><div class="k1-n">${x.n}<small>${rlDate(x.d).replace(/ \d{4}$/, "")} · ${Math.abs(x.des) < 5 ? "plano" : (x.des < 0 ? "desce " : "sobe ") + Math.abs(x.des) + " m"}</small></div><span>${ms(x.a)}</span><span>${ms(x.m)}</span><span class="k1-d"><b style="color:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}">${sg(x.dif)} s</b><i><u style="${x.dif < 0 ? "right" : "left"}:50%;width:${Math.abs(x.dif) / mx * 50}%;background:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}"></u></i></span></div>`).join("")}</div>
+<div class="pg-note">Resto = média dos outros km (900 m ou mais); o desnível é o do 1.º km. A descer, um 1.º km mais rápido é normal; o relevo dos km seguintes também pesa e não está corrigido. É contexto, não entra em nenhuma regra.</div></div></details>`;
 }
 /* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
 function qSess(x) {
@@ -1902,6 +1946,7 @@ function renderProvas() {
   html += `<details><summary>Regras do Troféu Sintra 26/27</summary><div class="body"><div class="small" style="line-height:1.6">
 ${txRows("Troféu · regras", TROFEU_REGRAS).map(([k, v]) => k ? `<div class="kv"><span>${k}</span><span>${v}</span></div>` : `<div style="margin-top:6px">${v}</div>`).join("")}
 </div></div></details>`;
+  html += km1HTML();
   const past = D.races.filter(r => daysUntil(r.dateISO) < 0 && !r.off).sort((a, b) => a.dateISO < b.dateISO ? 1 : -1);
   const rlD = new Set(rlAll().map(e => e.d)), pastX = past.filter(r => !rlD.has(r.dateISO));
   if (rlD.size) html += `<details open class="x-feitas"><summary>Provas já feitas (${past.length})</summary><div class="x-rl-list">${raceLogCards()}</div><div class="body" style="padding:0">${pastX.map(r => `
@@ -1992,6 +2037,7 @@ function provasTabs(pane) {
     let g = cur;
     if (el.tagName === "DETAILS" && /Regras do Trof/i.test(t)) g = "tf";
     if (el.tagName === "DETAILS" && /já feitas/i.test(t)) g = "fe";
+    if (el.classList.contains("x-km1")) g = "fe";
     if (el.id === "pg-provas") g = "tf";
     G[g].push(el);
   });
@@ -2273,9 +2319,13 @@ function renderProgresso() {
   // Execução contra o prescrito
   const EX = D.execLog || [], exW = {}; EX.forEach(e => { const k = wkOf(e.d); (exW[k] = exW[k] || { n: 0, over: 0 }); exW[k].n++; if (!e.ok) exW[k].over++; });
   const exThis = exW[last.w] || { n: 0, over: 0 }, exKeys = Object.keys(exW).sort();
-  out.push(card("Execução contra o prescrito", `${exThis.over}/${exThis.n} <small>acima do teto esta semana</small>`, EX.length ? `${EX.filter(e => !e.ok).length} de ${EX.length} sessões registadas desde ${dlab(EX[0].d)}` : "sem registos",
+  const XE = xExec(), xF = XE.tipos.find(t => t[0] === "Fáceis");
+  const xHTML = !XE.tipos.length ? "" : `<div class="xc-t">Que treinos cumpro?</div>${xRows(XE.tipos)}` +
+    (XE.sinais.length ? `<div class="xc-t">Nos fáceis, o sinal da manhã muda alguma coisa?</div>${xRows(XE.sinais, t => t === "Amarelo" ? "var(--z3)" : t === "Vermelho" ? "var(--z5)" : "var(--z1)")}` : "") +
+    `<div class="pg-note">Cumpridos desde ${dlab(XE.de)} (até ${X_DIAS / 7} semanas). Sinal = os 3 da v5.1, na manhã do treino${XE.nd ? ` · ${XE.nd} sem leitura do sinal, fora da conta` : ""}. Amostra pequena: lê os números, não as percentagens.</div>`;
+  out.push(card("Execução contra o prescrito", `${exThis.over}/${exThis.n} <small>acima do teto esta semana</small>`, EX.length ? `${EX.filter(e => !e.ok).length} de ${EX.length} sessões registadas desde ${dlab(EX[0].d)}${xF ? ` · fáceis cumpridos: ${xF[1]} de ${xF[2]}` : ""}` : "sem registos",
     `<div class="pg-dots">${EX.slice(-10).map(e => `<span style="background:${e.ok ? "var(--teal)" : "var(--orange)"}"></span>`).join("")}</div>`,
-    `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
+    xHTML + `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
     <div class="ex-l">${EX.slice().reverse().map(e => `<details><summary><span>${dlab(e.d)}</span><b>${e.s}</b><em style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</em></summary><div>${e.t}</div></details>`).join("")}</div>
     <div class="pg-note">${txOne("Nota · tetos", "O teto é o campo que controla cada sessão: ritmo 4:46 nos fáceis até 50' (FC 147 como travão), FC 147 nos fáceis longos e shakeouts, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.")}</div>`, "ponto cego"));
 
