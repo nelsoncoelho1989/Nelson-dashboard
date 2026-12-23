@@ -1521,8 +1521,8 @@ function xExec() {
 }
 const xRows = (L, col) => `<div class="xc">${L.map(([t, a, n]) => `<div class="xc-r"><span>${t}</span><i><b style="width:${Math.round(a / n * 100)}%;background:${col ? col(t) : "var(--teal)"}"></b></i><em>${a} de ${n}</em></div>`).join("")}</div>`;
 function xKm1() {
-  return rlAll().map(e => { const k = (e.k || []).filter(x => x && x[0] >= 950), sp = k.map(x => x[1] / x[0] * 1000);
-    if (k.length < 4) return null;
+  return rlAll().map(e => { const K = e.k || [], k = K.filter(x => x && x[0] >= 900), sp = k.map(x => x[1] / x[0] * 1000);
+    if (k.length < 4 || k[0] !== K[0]) return null;   // o 1.º parcial tem de ser mesmo o 1.º km
     const r = sp.slice(1), m = r.reduce((a, b) => a + b, 0) / r.length;
     return {d: e.d, n: e.n, a: sp[0], m, dif: Math.round(sp[0]) - Math.round(m), des: Math.round((k[0][3] || 0) - (k[0][4] || 0))}; }).filter(Boolean);
 }
@@ -1533,7 +1533,7 @@ function km1HTML() {
   return `<details class="pg-card x-km1"><summary><div class="q-h"><h2 class="q-q">Arranco depressa demais?</h2><span class="pg-more">›</span></div>
 <div class="pg-row"><div><div class="pg-big">${f} de ${L.length} <small>provas e pacers</small></div><div class="pg-sub">com o 1.º km mais rápido que o resto · em média ${av === 0 ? "igual" : Math.abs(av) + "&nbsp;s/km mais " + (av < 0 ? "rápido" : "lento")}</div></div></div></summary>
 <div class="pg-detail"><div class="k1"><div class="k1-h"><span>Prova</span><span>1.º km</span><span>Resto</span><span>Diferença</span></div>${L.map(x => `<div class="k1-r"><div class="k1-n">${x.n}<small>${rlDate(x.d).replace(/ \d{4}$/, "")} · ${Math.abs(x.des) < 5 ? "plano" : (x.des < 0 ? "desce " : "sobe ") + Math.abs(x.des) + " m"}</small></div><span>${ms(x.a)}</span><span>${ms(x.m)}</span><span class="k1-d"><b style="color:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}">${sg(x.dif)} s</b><i><u style="${x.dif < 0 ? "right" : "left"}:50%;width:${Math.abs(x.dif) / mx * 50}%;background:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}"></u></i></span></div>`).join("")}</div>
-<div class="pg-note">Resto = média dos outros km completos; o desnível é o do 1.º km. A descer, um 1.º km mais rápido é normal; o relevo dos km seguintes também pesa e não está corrigido. É contexto, não entra em nenhuma regra.</div></div></details>`;
+<div class="pg-note">Resto = média dos outros km (900 m ou mais); o desnível é o do 1.º km. A descer, um 1.º km mais rápido é normal; o relevo dos km seguintes também pesa e não está corrigido. É contexto, não entra em nenhuma regra.</div></div></details>`;
 }
 /* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
 function qSess(x) {
