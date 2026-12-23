@@ -1189,6 +1189,32 @@ details.tlr[open] .c .t{color:var(--text)}
 .pane.pane .ex-l summary{display:grid!important;grid-template-columns:44px 1fr auto;gap:8px;padding:11px 0!important;font-size:13px;background:none;border:0}
 .ex-l summary::after{display:none!important}.ex-l summary span{color:var(--sub);font-weight:500}.ex-l summary b{font-weight:600;overflow-wrap:anywhere}.ex-l em{font-style:normal;font-weight:700}
 .ex-l details>div{padding:0 0 12px 52px;font-size:13px;line-height:1.5;color:var(--sub)}
+/* visual em vez de texto corrido (23 Dez) */
+.xl-r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;font-size:13px;color:var(--text)}.xl-r em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.xl-r em.on{color:var(--q-am)}
+.xl-r small{grid-column:1/-1;font-size:12px;color:var(--sub);order:3}.xl-r i{grid-column:1/-1;order:2;display:block;position:relative;height:6px;border-radius:3px;background:var(--line);margin:5px 0 3px}
+.xl-r u{position:absolute;top:0;bottom:0;background:#ff6a3d66;border-radius:3px}.xl-r i b{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--teal);border:2px solid var(--card)}.xl-r i b.on{background:var(--q-am)}
+.xl-l{display:grid;gap:4px;margin-top:8px}.xl-l>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:12px;line-height:1.35;color:var(--sub)}.xl-l b{font-weight:700}
+.xl-l .on{color:#111}.xl-l .on.ok{background:var(--teal)}.xl-l .on.am{background:var(--q-am)}.xl-l .on.rd{background:var(--q-no)}.xl-c{font-size:12px;margin-top:10px}
+.co-m{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:4px 0 14px}.co-m small{display:block;font-size:12px;color:var(--sub);white-space:nowrap}.co-m b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.co-m em{font-style:normal;font-size:11px;font-weight:600;color:var(--sub);margin-left:2px}
+.cs-h,.cg-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}.cs-h span,.cg-h span{font-size:12px;color:var(--sub);white-space:nowrap}.cg-h em{font-style:normal;font-weight:700;color:var(--text)}.cg-h em.on{color:var(--gold)}
+.cs-g{position:relative;display:flex;gap:4px;height:132px;margin-top:10px;align-items:flex-end}.cs-c{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}.cs-c i{display:flex;align-items:flex-end;justify-content:center;width:100%;background:#4a4a50;border-radius:6px 6px 2px 2px}
+.cs-c em{display:block;font-style:normal;font-size:11px;font-weight:700;text-align:center;padding-bottom:6px;letter-spacing:-.3px;white-space:nowrap;overflow:visible}.cs-c.on i{background:var(--orange);color:#111}
+.cs-g>u{position:absolute;left:0;right:0;border-top:2px dashed #fff;opacity:.85}.cs-x{display:flex;gap:4px;margin-top:5px;text-align:center;font-variant-numeric:tabular-nums}.cs-x>div{flex:1;min-width:0}.cs-x b{display:block;font-size:12px}.cs-x small{font-size:11px;color:var(--sub);white-space:nowrap}.cs-x small.on{color:var(--orange);font-weight:700}
+.cs-n{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.4}
+.pane.pane details.nt{border:0;background:none;margin:10px 0 0;border-radius:0}.pane.pane details.nt>summary{background:none;border:0;padding:8px 0;font-size:13px;font-weight:600;color:var(--sub);min-height:0}.nt>.co-3{margin-top:4px}.nt>.pg-note{margin-top:0}
+.av{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:14px;line-height:1.45}.av+.av{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.av-f{grid-column:1/-1}.av b{display:block;font-size:14px;color:var(--text)}.av div>span{color:var(--sub);font-size:13px}
+.cg{margin-top:14px}.cg .xc-r{grid-template-columns:104px 1fr 56px}.cg .xc-r i{position:relative;overflow:visible}.cg .xc-r u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}.cg .cs-n{margin-top:2px}
+.cg-p{display:grid;grid-template-columns:52px 1fr auto;gap:10px;font-size:13px;padding:8px 0 0;align-items:baseline}.cg-p>span:last-child{color:var(--sub);font-size:12px}
+.xw>div{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:6px 0}.xw span{color:var(--sub)}.xw i{display:flex;gap:5px;flex-wrap:wrap}.xw u{width:14px;height:14px;border-radius:4px;background:var(--teal)}.xw u.on{background:var(--orange)}.xw em{font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap}
+.og-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.og-c small{flex:1 0 100%;font-size:12px;color:var(--sub)}.og-c span{font-size:12px;font-weight:600;background:#ffffff0d;border-radius:8px;padding:6px 9px}
+.rx-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.rx-g div{background:var(--card2);border-radius:12px;padding:9px 11px;min-width:0}.rx-g small{display:block;font-size:12px;color:var(--sub)}.rx-g b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.rx-g b.t{font-size:14px;font-weight:600;line-height:1.35}
+.rx-e{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--text)}.rx-e.on{background:var(--gold);color:#111}.rx-w{font-size:12px;font-weight:700;color:var(--gold);margin-top:3px}
+.rx-s{display:flex;gap:4px;margin-top:10px}.rx-s>div{background:#4a4a50;border-radius:8px;padding:10px 4px;text-align:center;min-width:0}.rx-s b{display:block;font-size:13px;white-space:nowrap;letter-spacing:-.3px}.rx-s small{font-size:12px;color:#d0d0d4}
+.rx-n{margin:0;padding:0 0 4px 16px;font-size:13px;line-height:1.45;color:var(--sub)}.rx-n li{margin:0 0 6px;overflow-wrap:anywhere}.nt>.rx-n{padding:6px 14px 8px 28px}
+.pane.pane .season-d{border:0;background:none;border-radius:0;margin:0}.pane.pane .season-d>summary{border:0;background:none;min-height:0}.pane.pane .season-d>summary.season-r{display:grid;padding:0 0 13px}.season-d>summary::after{display:none!important}.season-d>.rx-n{padding:0 0 12px 106px}.season-d>.race-row+.rx-n{padding:0 16px 12px 32px}.season-d>.race-row>.race-top{width:100%}
+.season-r .in small{display:block;font-size:12px;font-weight:700;margin-top:2px}.season-d:last-child .ax::before{display:none}
+.tf-q{margin:10px 0 4px}.tf-q>div{display:flex;gap:5px}.tf-q i{position:relative;flex:1;height:12px;border-radius:3px;background:var(--line)}.tf-q i.on{background:var(--teal)}.tf-q i.m::after{content:"";position:absolute;right:-4px;top:-4px;bottom:-4px;width:2px;background:#fff}.tf-q small{display:block;font-size:12px;color:var(--sub);margin-top:8px}
+.pane.pane .og-l .og-d{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:none}.pane.pane .og-l>:first-child{border-top:0}.pane.pane .og-d>summary{display:grid;grid-template-columns:62px 1fr auto;border:0;background:none;padding:12px 14px;min-height:0}.og-d>summary::after{display:none!important}.og-d>summary i{font-style:normal;color:var(--sub);transition:transform .15s}.og-d[open]>summary i{transform:rotate(90deg)}.og-d>.s{font-size:13px;color:var(--sub);line-height:1.45;padding:0 14px 14px 86px}
 </style>
 </head>
 
@@ -1429,7 +1455,6 @@ function execSummary(items) {
   if (n("over")) bits.push(`<span style="color:var(--z5)">${n("over")} com FC acima do teto</span>`);
   return `<div class="small" style="margin:-4px 0 10px 11px">${done.length} avaliadas · ${bits.join(" · ")}</div>`;
 }
-const goalLine = r => /^10\s?km/i.test(r.dist || "") ? `<div class="small" style="color:var(--gold);margin-top:3px">próximo marco: chip ≤39:19 num 10 km plano (VDOT 53) · atual ${GOAL.bestTxt}</div>` : "";
 function sessionDetailHTML(x) {
   const det = x.detail || {}, m = modeOf(x), done = x.status === "done" && m !== "DESCANSO", off = m === "DESCANSO" || x.status === "not_done";
   const ritmo = x.ritmo || det.ritmo, fc = x.fc || det.fc, est = det.estrutura, real = det.real, ex = done ? qExec(x) : null, pre = done ? " prescrit" : off ? " previst" : "";
@@ -1533,7 +1558,78 @@ function km1HTML() {
   return `<details class="pg-card x-km1"><summary><div class="q-h"><h2 class="q-q">Arranco depressa demais?</h2><span class="pg-more">›</span></div>
 <div class="pg-row"><div><div class="pg-big">${f} de ${L.length} <small>provas e pacers</small></div><div class="pg-sub">com o 1.º km mais rápido que o resto · em média ${av === 0 ? "igual" : Math.abs(av) + "&nbsp;s/km mais " + (av < 0 ? "rápido" : "lento")}</div></div></div></summary>
 <div class="pg-detail"><div class="k1"><div class="k1-h"><span>Prova</span><span>1.º km</span><span>Resto</span><span>Diferença</span></div>${L.map(x => `<div class="k1-r"><div class="k1-n">${x.n}<small>${rlDate(x.d).replace(/ \d{4}$/, "")} · ${Math.abs(x.des) < 5 ? "plano" : (x.des < 0 ? "desce " : "sobe ") + Math.abs(x.des) + " m"}</small></div><span>${ms(x.a)}</span><span>${ms(x.m)}</span><span class="k1-d"><b style="color:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}">${sg(x.dif)} s</b><i><u style="${x.dif < 0 ? "right" : "left"}:50%;width:${Math.abs(x.dif) / mx * 50}%;background:${x.dif < 0 ? "var(--orange)" : "var(--teal)"}"></u></i></span></div>`).join("")}</div>
-<div class="pg-note">Resto = média dos outros km (900 m ou mais); o desnível é o do 1.º km. A descer, um 1.º km mais rápido é normal; o relevo dos km seguintes também pesa e não está corrigido. É contexto, não entra em nenhuma regra.</div></div></details>`;
+<div class="pg-note pg-keep">Resto = média dos outros km (900 m ou mais); o desnível é o do 1.º km. A descer, um 1.º km mais rápido é normal; o relevo dos km seguintes também pesa e não está corrigido. É contexto, não entra em nenhuma regra.</div></div></details>`;
+}
+/* visual em vez de texto corrido (23 Dez, pedido dele). Só desenham o que já existe (verdict().sig, D.act, D.alerts); o texto completo fica a um toque.
+   xLimits: cada sinal contra o seu limite e o que a v5.1 manda fazer · coSteps: ritmo ou FC de cada km/rep contra o teto do Plano · avRow: aviso com dia, título e texto */
+function xLimits(v) {
+  const S = v.sig || {}, c = String, hm = h => Math.floor(h) + "h" + c(Math.round((h % 1) * 60)).padStart(2, "0"), n1 = x => c(x).replace(".", ","), lim = S.med != null ? S.med + 5 : null;
+  const row = (t, val, l, sig, a, b, x, low, ok) => {
+    if (!ok) return `<div class="xl-r"><span>${t}</span><em>${val || "sem dado"}</em><small>não conta</small></div>`;
+    const P = y => Math.max(0, Math.min(100, (y - a) / (b - a) * 100)).toFixed(1), k = P(l[0]);
+    return `<div class="xl-r"><span>${t}</span><em${sig ? ' class="on"' : ""}>${val}</em><small>${sig ? "sinal: " : "só é sinal "}${l[1]}</small><i><u style="${low ? `left:0;width:${k}%` : `left:${k}%;right:0`}"></u><b${sig ? ' class="on"' : ""} style="left:${P(x)}%"></b></i></div>`; };
+  const lad = [["ok", "Sem sinais", "Cumprir o plano"], ["am", "1 sinal", "Microajustar"], ["rd", "2 sinais, ou HRV baixa com FC ≥ mediana +3, ou sono abaixo de 5h", "A qualidade desce a fácil"]];
+  const noite = D.hrv != null && morningFresh() ? `HRV da noite ${D.hrv} ms` : "", ac = D.acwr != null ? `ACWR ${Number(D.acwr).toFixed(2).replace(".", ",")}` : "";
+  return `<div class="xl">${row("HRV · 7 dias", S.avg7 != null ? S.avg7 + " ms" : "", [S.balLo, "abaixo de " + S.balLo], S.sHrv, S.balLo - 15, S.balLo + 20, S.avg7, true, S.uH)}${row("Sono", S.sl != null ? hm(S.sl) : "", [5.5, "abaixo de 5h30"], S.sSono, 4, 9, S.sl, true, S.uS)}${row("FC repouso", S.rhr != null ? S.rhr + " bpm" : "", [lim, "com " + n1(lim) + " ou mais"], S.sRhr, lim - 12, lim + 7, S.rhr, false, S.uR)}</div>
+<div class="xl-l">${lad.map(([k, a, b]) => `<div class="${k === v.lvl ? "on " + k : ""}"><span>${a}</span><b>${b}</b></div>`).join("")}</div>
+<div class="xl-c">Só contexto: ${[noite, ac, "salto de volume", "Body Battery", "prontidão"].filter(Boolean).join(" · ")}. O aquecimento confirma ou corrige.</div>`;
+}
+function coSteps(e) {
+  if (!e || !Array.isArray(e.k)) return "";
+  const k = e.k.filter(x => Array.isArray(x) && x[1] > 0 && (/^rep/i.test(x[5] || "") ? x[0] > 0 : x[0] >= 900 && !/^(aquec|arref|rec|stride|fim)/i.test(x[5] || ""))); if (k.length < 2) return "";
+  const cap = rlCaps(e), pc = k.map(x => Math.round(x[1] / x[0] * 1000)), byHr = !cap.pace && cap.hr && k.every(x => x[2] > 0), val = byHr ? k.map(x => x[2]) : pc.map(p => -p), lim = byHr ? cap.hr : cap.pace ? -cap.pace : null;
+  const all = lim == null ? val : val.concat(lim), mn = Math.min(...all), mx = Math.max(...all), H = v => 30 + (v - mn) / ((mx - mn) || 1) * 62, reps = k.every(x => /^rep/i.test(x[5] || "")), many = k.length > 10;
+  const over = val.map(v => lim != null && v > lim), nO = over.filter(Boolean).length, capT = byHr ? cap.hr + " bpm" : cap.pace ? rlPace(cap.pace) : "";
+  return `<div class="cs"><div class="cs-h"><b>${lim == null ? "Ritmo" : `${nO || (reps ? "Nenhuma" : "Nenhum")}${nO ? " de " + k.length : ""} ${reps ? "rep" : "km"}${nO && reps ? "s" : ""} acima do teto`}</b><span>${lim == null ? (reps ? "por rep" : "por km") : "teto " + capT}</span></div>
+<div class="cs-g">${k.map((x, i) => `<div class="cs-c${over[i] ? " on" : ""}"><i style="height:${H(val[i]).toFixed(0)}%"><em>${many && i % 2 ? "" : byHr ? x[2] : rlPace(pc[i])}</em></i></div>`).join("")}${lim == null ? "" : `<u style="bottom:${H(lim).toFixed(0)}%"></u>`}</div>
+<div class="cs-x">${k.map((x, i) => `<div><b>${many && i % 2 ? "" : x[5] ? String(x[5]).replace(/^(km|rep)\s*/i, "").replace(/^(\d+) /, "$1 · ") : i + 1}</b><small${!byHr && cap.hr && x[2] > cap.hr ? ' class="on"' : ""}>${many && i % 2 ? "" : byHr ? rlPace(pc[i]) : x[2] || ""}</small></div>`).join("")}</div>
+<div class="cs-n">${byHr ? "Barra = FC média · em baixo o ritmo" : `Barra = ritmo, mais alta é mais rápida · em baixo a FC média${cap.hr ? ` (a laranja, acima de ${cap.hr})` : ""}`}${lim != null && /^F[ÁA]CIL/i.test(e.tipo || "") ? ". A subida final para casa não conta como erro." : ""}</div></div>`;
+}
+/* prova em campos: lê a linha da folha Provas (distância, função e observação) e tira só o que lá está escrito; o que não encontra não aparece.
+   A nota completa abre num toque, uma ideia por linha */
+function raceInfo(r) {
+  const k = unhx(r.km || ""), o = unhx(r.obs || r.dist || ""), f = unhx(r.func || ""), T = "(\\d{1,2}:\\d{2}(?::\\d{2})?)", g = (t, re) => (t.match(re) || [])[1] || "";
+  const pacer = g(k, /pacer[^\d]*(\d:\d{2})\/km/i), obj = o.match(new RegExp("melhor que (\\d{4}) = " + T, "i"));
+  const alvo = unhx(r.meta || "") || g(o, new RegExp("\\balvo " + T, "i")) || g(k, new RegExp("\\bmeta " + T, "i")) || (pacer ? g(o, new RegExp("média \\d:\\d{2} \\(" + T, "i")) : "") || (obj ? "< " + obj[2] : "");
+  const km = g(k, /(\d+(?:,\d+)?) ?km/i) || (/^pacer/i.test(k) ? g(o, /(\d+(?:,\d+)?) ?km/i) : ""), dist = km ? km + " km" : /milha/i.test(k) ? "1 milha" : /^cross/i.test(k) ? "cross" : "";
+  const h = o.match(/partida (\d{1,2}h\d{2})(?:[^·;]*? ou (\d{1,2}h\d{2}))?/i) || o.match(/\b(?:dom|sáb|seg|ter|qua|qui|sex) (\d{1,2}h\d{2})/i), hora = h ? h[1] + (h[2] ? " ou " + h[2] : "") : "", semHora = !hora && /hora por (confirmar|anunciar)/i.test(o);
+  const ate = o.match(/inscrição até (\d{1,2} [A-Za-zç]{3})[^·]*\ba fazer/i);
+  const est = ate ? ["Inscrever até " + ate[1], 1] : /\bINSCRITO\b/.test(o) ? ["Inscrito", 0] : /presença[^·.]*(a reconfirmar|por confirmar)/i.test(k + " · " + o) ? ["Presença por confirmar", 1] : /^CONFIRMADO|presença confirmada/i.test(o) ? ["Confirmado", 0] : null;
+  const pp = (g(o, /PacePro:\s*((?:\d:\d{2}\s*\/\s*)+\d:\d{2})/i).match(/\d:\d{2}/g) || []), ppT = g(o, /PacePro:[^·]*\(([^)]*)\)/i);
+  const seg = []; if (!pp.length) for (const m of o.matchAll(/\bkm (\d+)(?:[–-](\d+))? (?:a (\d:\d{2}(?:[–-]\d:\d{2})?)|(por [a-zç]+(?:ão)?))/gi)) { const a = +m[1], b = +(m[2] || m[1]), pv = seg[seg.length - 1]; if (a === (pv ? pv.b + 1 : 1)) seg.push({a, b, t: m[3] || m[4]}); }
+  const ref = o.match(new RegExp("referência (\\d{4}): " + T, "i"));
+  return {alvo, pacer, dist, hora, semHora, est, pp, ppT, seg: seg.length > 1 ? seg : [], ref: ref ? [ref[1], ref[2]] : null, teto: g(o, /teto (\d:\d{2}) no 1\.º km/i), perfil: unhx(r.perfil && r.perfil !== "-" ? r.perfil : "").split(" · ")[0]};
+}
+const raceEst = I => I.est ? `<span class="rx-e${I.est[1] ? " on" : ""}">${hx(I.est[0])}</span>` : "";
+const raceLine = I => [I.dist, I.alvo ? "alvo " + I.alvo : "", I.pacer ? "pacer " + I.pacer + "/km" : "", I.hora].filter(Boolean).map(hx).join(" · ");
+function raceNote(r) {
+  const L = [r.func, r.obs || r.dist].map(t => unhx(t || "")).filter(t => t && !/^[—-]$/.test(t)).join(" · ").split(/ · | \|\| /).map(t => t.trim()).filter(Boolean);
+  return L.length ? `<ul class="rx-n">${L.map(t => `<li>${hx(t[0].toUpperCase() + t.slice(1))}</li>`).join("")}</ul>` : "";
+}
+function racePlan(I) {
+  if (I.pp.length > 2) { const v = I.pp.map(p => +p[0] * 60 + +p.slice(2)), mn = Math.min(...v), mx = Math.max(...v), av = v.reduce((a, b) => a + b, 0) / v.length, H = x => (30 + (mx - x) / ((mx - mn) || 1) * 62).toFixed(0), many = v.length > 11;
+    return `<div class="cs"><div class="cs-h"><b>PacePro, km a km</b><span>${hx(I.ppT) || "média " + rlPace(av)}</span></div><div class="cs-g">${v.map((x, i) => `<div class="cs-c"><i style="height:${H(x)}%"><em>${many && i % 2 ? "" : I.pp[i]}</em></i></div>`).join("")}<u style="bottom:${H(av)}%"></u></div><div class="cs-x">${v.map((x, i) => `<div><b>${many && i % 2 ? "" : i + 1}</b></div>`).join("")}</div><div class="cs-n">Mais alta é mais rápida · traço = média ${rlPace(av)}/km</div></div>`; }
+  if (I.seg.length) return `<div class="cs"><div class="cs-h"><b>Plano de ritmo</b><span>${I.teto ? "teto " + I.teto + " no 1.º km" : "por km"}</span></div><div class="rx-s">${I.seg.map(x => `<div style="flex:${Math.max(2.6, x.b - x.a + 1)}"><b>${hx(x.t.replace(/^por /, ""))}</b><small>km ${x.a}${x.b > x.a ? "–" + x.b : ""}</small></div>`).join("")}</div></div>`;
+  return "";
+}
+/* cartão grande de uma prova: resposta, etiquetas, números, plano de ritmo e nota a um toque */
+function raceBig(r, q) {
+  const I = raceInfo(r), dd = daysUntil(r.dateISO), c = [["Alvo", I.alvo], I.pacer ? ["Pacer", I.pacer + "/km"] : null, ["Distância", I.dist], ["Partida", I.hora || (I.semHora ? "por confirmar" : "")], I.ref ? ["Em " + I.ref[0], I.ref[1]] : null, I.teto && !I.seg.length ? ["Teto no km 1", I.teto] : null, I.perfil ? ["Perfil", I.perfil] : null].filter(a => a && a[1]), n = raceNote(r);
+  return `<div class="rh">${qa(q, dayLab(r.dateISO)[0] + " " + r.date, qDays(dd), r.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ").replace(/ \((?:seg|ter|qua|qui|sex|sáb|dom)\)$/i, ""))}
+<div class="q-cls">${clsChip(r)}${raceEst(I)}</div>
+${c.length ? `<div class="rx-g">${c.map(([a, b]) => `<div><small>${a}</small><b${b.length > 13 || /^por /.test(b) ? ' class="t"' : ""}>${hx(b)}</b></div>`).join("")}</div>` : ""}${racePlan(I)}
+${n ? `<details class="nt"><summary>Ler a nota completa</summary>${n}</details>` : ""}</div>`;
+}
+function avRow(a) {
+  const m = String(a).match(/^(Segunda|Terça|Quarta|Quinta|Sexta|Sábado|Domingo|Seg|Ter|Qua|Qui|Sex|Sáb|Dom)(?:-feira)?,? (\d{1,2})(?: ([A-ZÇa-zç]{3})\w*)?[,:]\s*([\s\S]+)$/);
+  if (!m) return `<div class="av"><div class="av-f">${a}</div></div>`;
+  const k = m[4].indexOf(": "), t = k > 0 && k <= 48 ? m[4].slice(0, k) : "", up = x => x ? x[0].toUpperCase() + x.slice(1) : "";
+  return `<div class="av"><span class="co-d">${m[1].slice(0, 3)} ${m[2]}</span><div>${t ? `<b>${up(t)}</b>` : ""}<span>${up(t ? m[4].slice(k + 2) : m[4])}</span></div></div>`;
+}
+/* notas de leitura longas dentro dos cartões abertos: fecham em "Como se lê"; as que avisam de amostra ou viés (pg-keep) ficam à vista */
+function foldNotes(root) {
+  root.querySelectorAll(".pg-detail .pg-note:not(.pg-keep)").forEach(n => { if (n.textContent.trim().length < 120 || n.closest(".nt")) return;
+    const d = document.createElement("details"); d.className = "nt"; d.innerHTML = "<summary>Como se lê</summary>"; n.replaceWith(d); d.appendChild(n); });
 }
 /* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
 function qSess(x) {
@@ -1674,7 +1770,7 @@ function renderHoje() {
 
   /* estado: a cor vem só de verdict() (3 sinais v5.1) */
   html += `<div class="x-card x-status${v.lvl === "am" ? Q_AM : v.lvl === "rd" ? Q_NO : ""}">${qa("Como estou hoje?", lightN + " · regras v5.1", qCap(v.txt), v.lvl === "nd" ? act : head + " " + act, v.lvl === "ok" ? "var(--q-ok)" : "")}<div class="q-conf">Confiança <b>${conf[0].toUpperCase() + conf.slice(1)}</b> · ${3 - miss.length} de 3 sinais</div></div>`;
-  const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${v.reason.replace(/(ACWR \d)\.(\d)/g, "$1,$2")}</div></details></div>`;
+  const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${xLimits(v)}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
   const sessX = (x, label) => {
@@ -1710,7 +1806,7 @@ function renderHoje() {
   if (last) L += doneCardX(last, "Último treino");
   if (nextRace) {
     const dd = daysUntil(nextRace.dateISO);
-    L += `<div class="x-card x-racehero" data-go="provas">${qa("Quando é a próxima prova?", nextRace.cls ? "classe " + nextRace.cls : "sem classe", qDays(dd), "")}<div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${nextRace.date}${nextRace.dist ? " · " + cut(nextRace.dist, 40) : ""}</div></div></div></div>`;
+    L += `<div class="x-card x-racehero" data-go="provas">${qa("Quando é a próxima prova?", nextRace.cls ? "classe " + nextRace.cls : "sem classe", qDays(dd), "")}<div class="x-raceline"><div><div class="x-racename">${cut(nextRace.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 44)}</div><div class="x-detail">${[nextRace.date, raceLine(raceInfo(nextRace))].filter(Boolean).join(" · ")}</div></div></div></div>`;
   }
 
   /* coluna direita: os 3 sinais, semana, leitura do treinador, a seguir */
@@ -1733,7 +1829,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
     return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
   const AL = D.alerts || [];
   const morningMiss = !Mt ? `<div class="x-insight" style="border-color:var(--gold);margin-bottom:10px">Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>` : "";
-  if (AL.length || morningMiss) Rt += `<div class="x-card">${qa("Que avisos tenho?", "leitura do treinador", qNum(AL.length + (morningMiss ? 1 : 0)), "")}${morningMiss}${AL.length ? `<div class="x-insight">${AL[0]}</div>` : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(a => `<p style="margin:0 0 8px">${a}</p>`).join("")}</div></details>` : ""}</div>`;
+  if (AL.length || morningMiss) Rt += `<div class="x-card">${qa("Que avisos tenho?", "leitura do treinador", qNum(AL.length + (morningMiss ? 1 : 0)), "")}${morningMiss}${AL.length ? avRow(AL[0]) : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(avRow).join("")}</div></details>` : ""}</div>`;
 
   /* próximos 3 dias e carga (contexto) */
   const dayPlus = n => { const d = new Date(t + "T00:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
@@ -1744,7 +1840,10 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
   const soon = D.races.filter(r => !r.off && daysUntil(r.dateISO) >= 0 && daysUntil(r.dateISO) <= 14);
   Rt += `<div class="x-card">${(() => { const a = n3.find(x => x.code); return qa(!a ? "E a seguir?" : daysUntil(a.iso) === 1 ? "E amanhã?" : daysUntil(a.iso) === 2 ? "E depois de amanhã?" : "E a seguir?", "folha Plano", a ? qSess(a) : "Sem sessões", ""); })()}${n3.map(x => { const [wd, dn] = dayLab(x.iso), m = x.code ? modeOf(x) : null;
     return `<div class="x-listrow"><div><b>${x.code ? (x.icon || "") + " " + x.code : '<span style="color:var(--sub)">sem sessão na folha</span>'}</b><small>${[m ? m.toLowerCase() : "", x.fc || (x.detail && x.detail.fc) || ""].filter(Boolean).join(" · ")}</small></div><div class="r"><b>${wd} ${dn}</b><small>${x.km && x.km !== "0" ? String(x.km).replace(".", ",") + " km" : ""}</small></div></div>`; }).join("")}
-<p class="x-note" style="margin:10px 0 0">Carga (contexto): 7 dias <b>${f1(k7)} km</b>${jump != null ? ` · média das 4 semanas anteriores ${f1(avg4)} km · <b style="color:${jump > 1.3 ? "var(--gold)" : "inherit"}">×${jump.toFixed(2).replace(".", ",")}</b>${jump > 1.3 ? " · salto de volume" : ""}` : ""}${soon.length ? `<br>Provas e pacers em 14 dias: ${soon.map(r => `${r.date} ${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}${r.cls ? " (" + r.cls + ")" : ""}`).join(" · ")}` : ""}</p></div>`;
+${(() => { const mxL = jump != null ? Math.max(k7, avg4 * 1.3) * 1.04 : 0, w = x => (x / mxL * 100).toFixed(1);
+  return jump == null ? `<p class="x-note" style="margin:10px 0 0">Carga (contexto): 7 dias <b>${f1(k7)} km</b></p>` : `<div class="cg"><div class="cg-h"><b>Carga</b><span>contexto · <em${jump > 1.3 ? ' class="on"' : ""}>×${jump.toFixed(2).replace(".", ",")}${jump > 1.3 ? " · salto de volume" : ""}</em></span></div>
+<div class="xc-r"><span>Últimos 7 dias</span><i><b style="width:${w(k7)}%;background:${jump > 1.3 ? "var(--gold)" : "var(--orange)"}"></b><u style="left:${w(avg4 * 1.3)}%"></u></i><em>${f1(k7)} km</em></div><div class="xc-r"><span>Média 4 semanas</span><i><b style="width:${w(avg4)}%;background:#77777d"></b><u style="left:${w(avg4 * 1.3)}%"></u></i><em>${f1(avg4)} km</em></div><div class="cs-n">Traço = salto de volume (×1,3)</div></div>`; })()}
+${soon.length ? `<div class="cg-h" style="margin-top:12px"><b>Provas e pacers</b><span>em 14 dias</span></div>${soon.map(r => `<div class="cg-p"><span class="co-d">${dayLab(r.dateISO).join(" ")}</span><b>${cut(r.name.replace("Troféu Sintra a Correr · ", "Troféu · "), 34)}</b><span>${r.cls ? "classe " + r.cls : "sem classe"}</span></div>`).join("")}` : ""}</div>`;
 
   html += `<div class="x-grid x-two"><div class="x-grid" style="align-content:start;margin:0">${L}</div><div class="x-grid" style="align-content:start;margin:0">${Rt}</div></div>`;
   p.innerHTML = html;
@@ -1779,8 +1878,10 @@ function renderSemana() {
   { const by = new Map(); PLAN.filter(x => x.rule && x.rule.rows && x.iso >= wkNow[0] && x.iso <= wkNow[6]).sort((a, b) => a.iso < b.iso ? -1 : 1).forEach(x => x.rule.rows.filter(a => !ruleSess(a) && String(a[1] || "").trim()).forEach(a => by.set(String(a[0]).trim().toLowerCase(), [a[0], a[1], x]))); const C = D.coach && D.coach.d && D.coach.d >= wkNow[0] ? D.coach : null; if (C && C.semana) by.delete("semana"); const notes = [...by.values()];
     if (C) { const esc = v => String(v == null ? "" : v);       const cBad = /acima|abaixo|falh/i.test(C.veredicto || "");
       sec.coach += `<div class="x-card x-coach">${qa("O que diz o treinador?", "depois de " + dayLab(C.d).join(" "), C.veredicto ? esc(C.veredicto) : "Sem veredicto", esc(C.sess), C.veredicto ? (cBad ? "var(--q-no)" : "var(--q-ok)") : "")}
-<div class="co-3">${[["Planeado", C.plan], ["Prescrito", C.presc], ["Feito", C.feito]].filter(r => r[1]).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join("")}</div>
-${C.leitura ? `<div class="co-l">${esc(C.leitura)}</div>` : ""}
+${(() => { const e = dayEntry(C.d), viz = coSteps(e), px = PLAN.find(x => x.iso === C.d && x.kmReal != null), pk = px ? kmPlanOf(px) : 0, one = qFirst(C.leitura), more = C.leitura && one !== C.leitura;
+  const st = e ? [["Distância", e.km, "km", pk ? "de " + f1c(pk) : ""], ["Ritmo", e.r, "/km", ""], ["FC média", e.fc, "bpm", e.fcx ? "máx " + e.fcx : ""], e.rpe ? ["RPE", e.rpe, "/10", ""] : null].filter(a => a && a[1]) : [];
+  const txt = `<div class="co-3">${[["Planeado", C.plan], ["Prescrito", C.presc], ["Feito", C.feito], ["Leitura", viz && more ? C.leitura : ""]].filter(r => r[1]).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join("")}</div>`;
+  return viz ? `<div class="co-m">${st.map(([l, v, u, z]) => `<div><small>${l}</small><b>${v}<em>${u}</em></b><small>${z || "&nbsp;"}</small></div>`).join("")}</div>${viz}${C.leitura ? `<div class="co-l">${esc(one)}</div>` : ""}<details class="nt"><summary>Ler a análise completa</summary>${txt}</details>` : txt + (C.leitura ? `<div class="co-l">${esc(C.leitura)}</div>` : ""); })()}
 ${(C.proximos || []).length ? `<h3 class="co-h">Próximos treinos</h3><div class="co-n">${C.proximos.map(r => `<div><span class="co-d">${esc(r[0])}</span><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></div>`).join("")}</div>` : ""}
 ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</div>` : ""}
 <div class="ru-src" style="margin-top:10px">Escrita a ${dayLab(C.asOf || C.d).join(" ")} depois do treino. Dá indicações; o plano só muda com decisão tua.</div></div>`; }
@@ -1854,6 +1955,7 @@ function trofeuMarcasHTML() {
       return `<tr class="${x ? "" : "tf-dim"}"><td>${r[1]}</td><td>${dlab(r[0])}</td><td>${x ? x.pos + ".º" : r[0] < t0 ? "—" : ""}</td><td>${x ? "<b>" + ptsOf(x.pos) + "</b>" : ""}</td><td style="font-family:monospace">${x && x.time ? x.time : ""}</td></tr>`; }).join("")}<tr class="tf-tot"><td colspan="3">Total · ${done} de ${T.total} provas</td><td><b>${myPts}</b></td><td></td></tr></table>`;
     prov.push(`<div class="card tf"><div class="tf-h"><div>${qa("Em que lugar estou no Troféu?", "M35 · " + T.season, pos ? pos + ".º lugar" : "Sem lugar", `${pts ?? 0} pts · ${done}/${T.total} provas · Troféu "Sintra a Correr"`)}
       <div class="small">${ahead ? `a ${ahead[3] - pts} pt${ahead[3] - pts === 1 ? "" : "s"} do ${ahead[0]}.º` : pos === 1 ? "na frente" : ""}${behind ? ` · ${pts - behind[3]} pt${pts - behind[3] === 1 ? "" : "s"} de vantagem sobre o ${behind[0]}.º` : ""}${nx ? ` · próxima: ${nx[1]}, ${dlab(nx[0])}` : ""}</div></div></div>
+      ${T.total ? `<div class="tf-q"><div>${Array.from({length: T.total}, (_, i) => `<i class="${i < done ? "on" : ""}${i === T.min - 1 ? " m" : ""}"></i>`).join("")}</div><small>${done} de ${T.total} etapas · ${done < T.min ? `faltam ${T.min - done} para classificar (traço)` : "já classifica"}</small></div>` : ""}
       <div class="tf-tabs"><button class="on" data-tf="g">Troféu</button><button data-tf="p">Por prova</button></div>
       <div class="tf-note">Classificação provisória — válida a partir de ${T.min} provas.${SD && SD.asOf ? ` Site da Câmara, lido a ${dlab(SD.asOf)}.` : ""}</div>
       <div data-tfp="g">${geral}</div><div data-tfp="p" style="display:none">${porProva}<div class="pg-note">Pontos pelo regulamento (8.1): 1.º 15, 2.º 14 … 15.º e seguintes 1. Soma de todas as provas, sem descarte.</div></div></div>`);
@@ -1892,19 +1994,20 @@ function provaAHTML(r) {
   const meta = r.meta || (r.prep ? pr.goal || "sub-1:27" : ""), pace = r.pace || (r.prep ? pr.pace || "4:07" : "");
   const cps = (pr.checkpoints || []).filter(c => daysUntil(c) >= 0), cpTxt = cps.length ? (d => d.getDate() + " " + MESC[d.getMonth()])(new Date(cps[0] + "T00:00:00")) : "";
   const cells = meia ? [["PB (2016)", "1:27:04"], ["Meia 2026", "1:32:55"]] : dez ? [["PB (2007)", "36:24"], ["10 km 2026", GOAL.bestTxt]] : [];
-  const foot = r.prep ? `Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cpTxt ? " · próximo ponto de controlo " + cpTxt : ""}${(pr.mustDo || []).length ? " · obrigatórias: " + pr.mustDo.join(", ") : ""}`
+  const foot = r.prep ? `Blocos de meia ${pr.hmBlock || "4:05–4:07"}${cpTxt ? " · próximo ponto de controlo " + cpTxt : ""}`
     : dez ? `Chip ≤${vd.nextTime || "39:19"} sobe o VDOT oficial para ${vd.next || 53}` : "";
   return `<div class="og-hero">${qa("Qual é a meta?", `prova A · ${meia ? "meia maratona" : r.km || "distância por definir"}`, meta || "Sem meta", `${pace ? pace + "/km · " : ""}${dd === 0 ? "hoje" : dd === 1 ? "1 dia" : dd + " dias"}<br>${r.name} · ${dt.getDate()} ${MESC[dt.getMonth()]} ${dt.getFullYear()}`)}
 ${cells.length ? `<div class="og-g">${cells.concat([["VDOT", f1(vOff) + "→" + f1(vGoal)]]).map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>` : ""}
-${foot ? `<div class="small" style="margin-top:10px">${foot}</div>` : ""}</div>`;
+${foot ? `<div class="small" style="margin-top:10px">${foot}</div>` : ""}${r.prep && (pr.mustDo || []).length ? `<div class="og-c"><small>Sessões obrigatórias</small>${pr.mustDo.map(m => `<span>${m}</span>`).join("")}</div>` : ""}</div>`;
 }
 function objetivosHTML() {
   const as = provasA(), tf = D.trofeu || {};
   let h = as.length ? as.map(provaAHTML).join("") : `<div class="pn small">Sem prova A marcada na folha Provas.</div>`;
   h += `<div class="og-l">${txRows("Objetivo · por distância", GOALS_DIST).map(([d, txt]) => {
     const k = txt.indexOf("|"), t = (k < 0 ? txt : txt.slice(0, k)).trim(); let s = k < 0 ? "" : txt.slice(k + 1).trim();
-    if (d === "Troféu" && tf.pos) s = `Agora <b>${tf.pos} M35 · ${tf.pts} pts</b>. ` + s;
-    return `<div class="og-r"><div class="d">${d}</div><div><div class="t${/^sem /i.test(t) ? " none" : ""}">${t}</div><div class="s">${s}</div></div></div>`; }).join("")}</div>
+    const now = d === "Troféu" && tf.pos ? `<div class="s">Agora <b>${tf.pos} M35 · ${tf.pts} pts</b></div>` : "";
+    const hd = `<div class="d">${d}</div><div><div class="t${/^sem /i.test(t) ? " none" : ""}">${t}</div>${now}</div>`;
+    return s ? `<details class="og-d"><summary class="og-r">${hd}<i>›</i></summary><div class="s">${s}</div></details>` : `<div class="og-r">${hd}</div>`; }).join("")}</div>
 <div class="og-ft">As provas A vêm da folha Provas e os textos da aba Textos. Os objetivos mudam só por decisão tua.</div>`;
   return h;
 }
@@ -1913,16 +2016,11 @@ function renderProvas() {
   const p = document.getElementById("pane-provas");
   const up = D.races.filter(r => daysUntil(r.dateISO) >= 0 && !r.off && !/conclu/i.test(r.prio || ""));
   const hero = up[0], aRace = up.find(r => r.cls === "A" || r.prio === "PROVA A");
-  const clsTxt = r => r.cls || /conclu|compromisso|prova [ab]/i.test(r.prio || "") ? r.prio : `<span style="color:var(--gold)">⚠ sem classe A/B/C · ${r.prio || "—"}</span>`;
   const gap = GOAL.bestS - GOAL.targetS;
   const inDays = n => n === 0 ? "hoje" : n === 1 ? "amanhã" : "em " + n + " dias";
   let html = "";
-  if (hero) { const dd = daysUntil(hero.dateISO);
-    html += `<div class="rh">${qa("Quando é a próxima prova?", hero.date, qDays(dd), hero.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · "))}
-<div class="q-cls">${clsChip(hero)}<span class="small">${clsTxt(hero)}</span></div>
-<div class="ds">${hero.dist}</div>${goalLine(hero)}</div>`; }
-  if (aRace && aRace !== hero) { const dd = daysUntil(aRace.dateISO);
-    html += `<div class="rc" style="margin-top:0"><div><div class="eb" style="margin-bottom:4px;color:var(--orange)">Prova A · ${aRace.date}</div><div class="n">${aRace.name}</div><div class="small">${cut(aRace.dist, 120)}</div></div><div class="cd">${dd}<small>dias</small></div></div>`; }
+  if (hero) html += raceBig(hero, "Quando é a próxima prova?");
+  if (aRace && aRace !== hero) html += raceBig(aRace, "E a próxima prova A?");
 
   /* Troféu Sintra e marcas logo a seguir à próxima prova (pedido dele, 7 Dez) */
   html += `<div class="sh q-sec" data-k="tf"><h2>Troféu Sintra</h2><span>resultados</span></div>${trofeuMarcasHTML()}`;
@@ -1930,8 +2028,10 @@ function renderProvas() {
   /* época: linha do tempo das provas dos próximos 60 dias, cor = classe */
   const near = up.filter(r => daysUntil(r.dateISO) <= 60), later = up.filter(r => daysUntil(r.dateISO) > 60);
   const srow = r => { const d = new Date(r.dateISO + "T00:00:00"), dd = daysUntil(r.dateISO);
-    return `<div class="season-r"><div class="dt">${d.getDate()} ${MESC[d.getMonth()]}<small>${WDN[d.getDay()]}${d.getFullYear() !== new Date().getFullYear() ? " · " + d.getFullYear() : ""}</small></div><div class="ax"><i style="background:${clsCol(r)}"></i></div><div><div class="n" style="${r.cls === "A" ? "color:var(--orange)" : ""}">${r.name.replace("Troféu Sintra a Correr · ", "Troféu Sintra · ")}</div><div class="s">${clsTxt(r)}</div><div class="s">${cut(r.dist, 140)}</div></div><div class="in">${inDays(dd)}</div></div>`; };
-  html += `<div class="sh q-sec" data-k="pr"><h2>Época</h2></div><div class="pn season">${qa("Que provas tenho?", "próximos 60 dias", qNum(near.length, true), `<span class="q-leg"><span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C</span>`)}${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
+    const I = raceInfo(r), n = raceNote(r), clsND = /por definir/i.test(r.prio || ""), ln = raceLine(I) || (I.semHora || /por anunciar/i.test(r.dist) ? "distância e hora por anunciar" : "");
+    const hd = `<div class="dt">${d.getDate()} ${MESC[d.getMonth()]}<small>${WDN[d.getDay()]}${d.getFullYear() !== new Date().getFullYear() ? " · " + d.getFullYear() : ""}</small></div><div class="ax"><i style="background:${clsCol(r)}"></i></div><div><div class="n" style="${r.cls === "A" ? "color:var(--orange)" : ""}">${r.name.replace("Troféu Sintra a Correr · ", "Troféu · ").replace(/ \((?:seg|ter|qua|qui|sex|sáb|dom)\)$/i, "")}</div>${ln ? `<div class="s">${ln}</div>` : ""}${I.est && I.est[1] || !r.cls || clsND ? `<div class="rx-w">${[I.est && I.est[1] ? hx(I.est[0]) : "", clsND ? "classe por definir" : r.cls ? "" : "sem classe A/B/C"].filter(Boolean).join(" · ")}</div>` : ""}</div><div class="in">${inDays(dd)}<small style="color:${clsCol(r)}">${r.cls && !clsND ? "classe " + r.cls : ""}</small></div>`;
+    return n ? `<details class="season-d"><summary class="season-r">${hd}</summary>${n}</details>` : `<div class="season-r">${hd}</div>`; };
+  html += `<div class="sh q-sec" data-k="pr"><h2>Época</h2></div><div class="pn season">${qa("Que provas tenho?", "próximos 60 dias", qNum(near.length, true), `<span class="q-leg"><span style="color:var(--orange)">●</span> A <span style="color:var(--teal)">●</span> B <span style="color:var(--gold)">●</span> C · toca numa prova para ler a nota</span>`)}${near.map(srow).join("") || '<div class="small">Sem provas nos próximos 60 dias.</div>'}</div>`;
   if (later.length) html += `<details><summary>Mais à frente · ${later.length} prova${later.length === 1 ? "" : "s"}</summary><div class="body season">${later.map(srow).join("")}</div></details>`;
 
   /* objetivos por distância (8 Dez, pedido dele): só o que foi decidido no projeto; a meia lê D.prep */
@@ -1950,7 +2050,7 @@ ${txRows("Troféu · regras", TROFEU_REGRAS).map(([k, v]) => k ? `<div class="kv
   const past = D.races.filter(r => daysUntil(r.dateISO) < 0 && !r.off).sort((a, b) => a.dateISO < b.dateISO ? 1 : -1);
   const rlD = new Set(rlAll().map(e => e.d)), pastX = past.filter(r => !rlD.has(r.dateISO));
   if (rlD.size) html += `<details open class="x-feitas"><summary>Provas já feitas (${past.length})</summary><div class="x-rl-list">${raceLogCards()}</div><div class="body" style="padding:0">${pastX.map(r => `
-<div class="race-row" style="border-left:3px solid ${r.col}"><div class="race-top"><div><div class="race-prio">${r.prio}</div><div class="race-name">${r.name}</div><div class="race-dist">${r.dist}</div></div><div class="race-date" style="color:${r.col}">${r.date}</div></div></div>`).join("")}</div></details>`;
+<details class="season-d"><summary class="race-row"><div class="race-top"><div><div class="race-prio">${r.prio}</div><div class="race-name">${r.name}</div><div class="race-dist">${raceInfo(r).dist}</div></div><div class="race-date" style="color:${r.col}">${r.date}</div></div></summary>${raceNote(r)}</details>`).join("")}</div></details>`;
   else html += `<details><summary>Provas já feitas (${past.length})</summary><div class="body" style="padding:0">${past.map(r => `
 <div class="race-row" style="border-left:3px solid ${r.col}"><div class="race-top"><div><div class="race-prio">${r.prio}</div><div class="race-name">${r.name}</div><div class="race-dist">${r.dist}</div></div><div class="race-date" style="color:${r.col}">${r.date}</div></div></div>`).join("")}</div></details>`;
   p.innerHTML = html;
@@ -2322,10 +2422,10 @@ function renderProgresso() {
   const XE = xExec(), xF = XE.tipos.find(t => t[0] === "Fáceis");
   const xHTML = !XE.tipos.length ? "" : `<div class="xc-t">Que treinos cumpro?</div>${xRows(XE.tipos)}` +
     (XE.sinais.length ? `<div class="xc-t">Nos fáceis, o sinal da manhã muda alguma coisa?</div>${xRows(XE.sinais, t => t === "Amarelo" ? "var(--z3)" : t === "Vermelho" ? "var(--z5)" : "var(--z1)")}` : "") +
-    `<div class="pg-note">Cumpridos desde ${dlab(XE.de)} (até ${X_DIAS / 7} semanas). Sinal = os 3 da v5.1, na manhã do treino${XE.nd ? ` · ${XE.nd} sem leitura do sinal, fora da conta` : ""}. Amostra pequena: lê os números, não as percentagens.</div>`;
+    `<div class="pg-note pg-keep">Cumpridos desde ${dlab(XE.de)} (até ${X_DIAS / 7} semanas). Sinal = os 3 da v5.1, na manhã do treino${XE.nd ? ` · ${XE.nd} sem leitura do sinal, fora da conta` : ""}. Amostra pequena: lê os números, não as percentagens.</div>`;
   out.push(card("Execução contra o prescrito", `${exThis.over}/${exThis.n} <small>acima do teto esta semana</small>`, EX.length ? `${EX.filter(e => !e.ok).length} de ${EX.length} sessões registadas desde ${dlab(EX[0].d)}${xF ? ` · fáceis cumpridos: ${xF[1]} de ${xF[2]}` : ""}` : "sem registos",
     `<div class="pg-dots">${EX.slice(-10).map(e => `<span style="background:${e.ok ? "var(--teal)" : "var(--orange)"}"></span>`).join("")}</div>`,
-    xHTML + `<table class="pg-tab"><tr><th>Semana</th><th>Acima</th><th>Sessões</th></tr>${exKeys.slice().reverse().map(k => `<tr><td>${dlab(k)}</td><td>${exW[k].over}</td><td>${exW[k].n}</td></tr>`).join("")}</table>
+    xHTML + `<div class="xc-t">E semana a semana?</div><div class="xw">${exKeys.slice().reverse().map(k => `<div><span>${dlab(k)}</span><i>${EX.filter(e => wkOf(e.d) === k).map(e => `<u${e.ok ? "" : ' class="on"'}></u>`).join("")}</i><em>${exW[k].over} de ${exW[k].n} acima</em></div>`).join("")}</div>
     <div class="ex-l">${EX.slice().reverse().map(e => `<details><summary><span>${dlab(e.d)}</span><b>${e.s}</b><em style="color:${e.ok ? "var(--teal)" : "var(--orange)"}">${e.ok ? "✓" : "acima"}</em></summary><div>${e.t}</div></details>`).join("")}</div>
     <div class="pg-note">${txOne("Nota · tetos", "O teto é o campo que controla cada sessão: ritmo 4:46 nos fáceis até 50' (FC 147 como travão), FC 147 nos fáceis longos e shakeouts, 140 nas recuperações, FC 164 no limiar (3' iniciais com teto de ritmo), travão nas provas e pacers. Ponto cego n.º 2: o objetivo é este número descer semana a semana. A tarefa pós-treino acrescenta cada sessão.")}</div>`, "ponto cego"));
 
@@ -2690,7 +2790,7 @@ function applyProvasRows(rows) {
     const cls = /\bA\)|Prova A\b/.test(prio) ? "A" : /\bC\)|compromisso/i.test(prio) ? "C" : /\bB\)|Prova B\b/.test(prio) ? "B" : null;
     const d = new Date(iso + "T00:00:00");
     out.push({dateISO: iso, date: String(d.getDate()).padStart(2, "0") + " " + MES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""),
-      name: hx(name), prio: hx(prio || ""), cls, off, km: hx(cellTxt(c[2])), meta: mt ? hx(mt[1]) : "", pace: pace ? pace[1] : "", trofeu: /trof[ée]u sintra/i.test(name),
+      name: hx(name), prio: hx(prio || ""), cls, off, km: hx(cellTxt(c[2])), meta: mt ? hx(mt[1]) : "", pace: pace ? pace[1] : "", trofeu: /trof[ée]u sintra/i.test(name), obs: hx(obs), func: hx(cellTxt(c[5])), perfil: hx(perfil),
       dist: hx([cellTxt(c[2]), perfil && perfil !== "-" ? perfil : "", cut(cellTxt(c[6]), 180)].filter(Boolean).join(" · ")),
       col: off ? "var(--dim)" : cls === "A" ? "#FF5422" : cls === "B" ? "#2FB67C" : cls === "C" ? "#F5A623" : "#9B59FF"});
   });
@@ -2744,7 +2844,7 @@ setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } c
     const pane = document.getElementById("pane-" + fn.name.replace("render", "").toLowerCase());
     if (pane) pane.innerHTML = '<div class="alert">⚠ Erro ao desenhar esta página (' + String(err.message || err) + '). As outras páginas continuam a funcionar.</div>';
   }
-});
+});["pane-progresso", "pane-provas"].forEach(i => { try { foldNotes(document.getElementById(i)); } catch (e) { console.warn("notas de leitura", e); } });
 }
 /* releitura da folha: 3 tentativas se a primeira falhar (15 s, 45 s, 2 min) e sempre que a app volta ao ecrã com mais de 2 min desde a última leitura boa */
 function reload() {

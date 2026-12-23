@@ -42,7 +42,11 @@ test("os textos por distância vêm da aba Textos", async ({ page }) => {
   const ob = await objetivo(page, { now: "2026-12-22T09:00:00", textos: [["Objetivo · por distância", "5 km", "sub-19 | Texto <b>da</b> folha"]] });
   await expect(ob.locator(".og-r")).toHaveCount(1);
   await expect(ob.locator(".og-r .t")).toHaveText("sub-19");
-  await expect(ob.locator(".og-r .s")).toHaveText("Texto <b>da</b> folha");
+  const nota = ob.locator(".og-d > .s");
+  await expect(nota).toBeHidden(); // a explicação abre a um toque
+  await ob.locator(".og-d > summary").click();
+  await expect(nota).toBeVisible();
+  await expect(nota).toHaveText("Texto <b>da</b> folha");
 });
 
 test("o gráfico do VDOT aceita duas provas com o mesmo tempo em dias diferentes", async ({ page }) => {
