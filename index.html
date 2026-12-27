@@ -729,7 +729,7 @@ body{background-image:none!important}
 .x-card{padding:16px!important}
 .x-title h2{font-size:17px;font-weight:800;letter-spacing:-.2px}
 .x-muted,.x-detail.x-muted{color:var(--sub)}
-.x-tag{background:#ffffff10!important;color:var(--text)!important;border-radius:6px!important;font-weight:700;letter-spacing:.3px}
+.x-tag{background:#ffffff10!important;color:var(--text)!important;border-radius:999px!important;font-weight:700;letter-spacing:.3px}
 .x-tag.x-orange{background:#fc5a1e22!important;color:var(--orange)!important}
 /* separadores ao estilo Strava: texto simples com traço laranja por baixo */
 .x-pills{background:transparent!important;padding:0!important;border-bottom:1px solid var(--line);border-radius:0!important;gap:2px!important}
@@ -1052,6 +1052,7 @@ details.x-sess:not(.x-done)[data-mode]:not([data-mode="DESCANSO"]) .x-sbody .rl-
 .pane.pane .q-q{font-size:15px!important;font-weight:700;line-height:1.3;letter-spacing:-.1px;margin:0;color:var(--text);text-transform:none}
 .q-tag{flex:0 1 auto;font-size:13px;font-weight:600;color:var(--sub);text-align:right;line-height:1.3}
 body .q-a.q-a,body .pane.pane .pg-big,body .pane.pane .pg-big>span:not(.pg-empty){font-family:"Bricolage Grotesque","PJS",system-ui,sans-serif!important;font-weight:800!important}
+.q-adv{margin:12px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:var(--text)}
 .q-a{font-size:44px;line-height:1.02;letter-spacing:-1.6px;margin:4px 0 0;color:var(--text);overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 .q-a.q-long{font-size:34px;letter-spacing:-1.1px;line-height:1.05}
 .q-p{font-size:15px;font-weight:600;line-height:1.4;margin-top:8px;color:var(--text)}
@@ -1126,7 +1127,7 @@ body .q-a.q-a,body .pane.pane .pg-big,body .pane.pane .pg-big>span:not(.pg-empty
 .pane.pane .pg-row{margin-top:4px;align-items:center}
 .pane.pane .pg-sub{font-size:14px;color:var(--text);margin-top:6px;line-height:1.4}
 .pane.pane .pg-t{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--sub);margin-top:10px}
-.pane.pane .pg-tag{font-size:11px;color:var(--text);background:var(--card2)}
+.pane.pane .pg-tag{border-radius:999px;padding:3px 8px;font-size:11px;color:var(--text);background:var(--card2)}
 .pane.pane .pg-more{color:var(--sub);font-size:20px;line-height:1}
 .ph .big b.q-a{font-size:56px;line-height:.95}
 .pane.pane .cmp{padding:16px!important}
@@ -1637,8 +1638,26 @@ function raceBig(r, q) {
 ${c.length ? `<div class="rx-g">${c.map(([a, b]) => `<div><small>${a}</small><b${b.length > 13 || /^por /.test(b) ? ' class="t"' : ""}>${hx(b)}</b></div>`).join("")}</div>` : ""}${racePlan(I)}
 ${n ? `<details class="nt"><summary>Ler a nota completa</summary>${n}</details>` : ""}</div>`;
 }
+const AV_RE = /^(Segunda|Terça|Quarta|Quinta|Sexta|Sábado|Domingo|Seg|Ter|Qua|Qui|Sex|Sáb|Dom)(?:-feira)?,? (\d{1,2})(?: ([A-ZÇa-zç]{3})\w*)?[,:]\s*([\s\S]+)$/;
+/* conselho do dia: o aviso de D.alerts com o dia de hoje e o código da sessão no título ("Domingo 27 Dez, LR16-FACIL: …").
+   Tem de bater o dia, o mês (se vier escrito) e o código; na dúvida devolve null e o aviso fica só em "Que avisos tenho?".
+   O veredicto no início do texto sai apenas quando é o mesmo que o painel já mostra no topo. */
+function dayAdvice(x, verdictTxt) {
+  const mon = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][+x.iso.slice(5, 7) - 1];
+  for (const a of D.alerts || []) {
+    const m = String(a).match(AV_RE);
+    if (!m || +m[2] !== +x.iso.slice(8, 10) || (m[3] && m[3].toLowerCase() !== mon)) continue;
+    const k = m[4].indexOf(": ");
+    if (k < 0 || m[4].slice(0, k).trim().toUpperCase() !== String(x.code).trim().toUpperCase()) continue;
+    let txt = m[4].slice(k + 2).trim();
+    const vd = txt.match(/^(CUMPRIR|MICROAJUSTAR|BAIXAR)\b\s*(?:\([^)]*\))?\s*[.:]\s*/);
+    if (vd && vd[1] === String(verdictTxt || "").trim().toUpperCase() && txt.length > vd[0].length) txt = txt.slice(vd[0].length);
+    return {src: a, txt: txt[0].toUpperCase() + txt.slice(1)};
+  }
+  return null;
+}
 function avRow(a) {
-  const m = String(a).match(/^(Segunda|Terça|Quarta|Quinta|Sexta|Sábado|Domingo|Seg|Ter|Qua|Qui|Sex|Sáb|Dom)(?:-feira)?,? (\d{1,2})(?: ([A-ZÇa-zç]{3})\w*)?[,:]\s*([\s\S]+)$/);
+  const m = String(a).match(AV_RE);
   if (!m) return `<div class="av"><div class="av-f">${a}</div></div>`;
   const k = m[4].indexOf(": "), t = k > 0 && k <= 48 ? m[4].slice(0, k) : "", up = x => x ? x[0].toUpperCase() + x.slice(1) : "";
   return `<div class="av"><span class="co-d">${m[1].slice(0, 3)} ${m[2]}</span><div>${t ? `<b>${up(t)}</b>` : ""}<span>${up(t ? m[4].slice(k + 2) : m[4])}</span></div></div>`;
@@ -1790,6 +1809,7 @@ function renderHoje() {
   const whyX = `<div class="x-sigwhy">${v.cav ? `<div class="x-detail" style="color:var(--gold)">⚠ ${v.cav}</div>` : ""}<div class="x-muted">Confiança ${conf} · ${confWhy}</div><details class="why"><summary>Porquê · critério v5.1</summary><div class="body">${xLimits(v)}</div></details></div>`;
 
   /* coluna esquerda: treino de hoje, último treino, próxima prova */
+  let advSrc = null;   // aviso já mostrado no cartão de hoje: não se repete em "Que avisos tenho?"
   const sessX = (x, label) => {
     const m = modeOf(x), done = x.status === "done", km = String(x.km == null ? "" : x.km).replace("~", "").replace(".", ",");
     const tagC = isHard(m) ? " x-orange" : "";
@@ -1806,12 +1826,15 @@ function renderHoje() {
     const qh = isT && x.status === "not_done" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Não realizado", "")
       : isT && done && m !== "DESCANSO" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Feito", "Ainda sem km na folha Plano.")
       : qa(isT ? "O que faço hoje?" : dd === 1 ? "O que faço amanhã?" : "Qual é a próxima sessão?", dayLab(x.iso).join(" "), qSess(x), "");
-    let h = `<details class="x-card x-sess q-plan" data-mo="${m}"><summary>${qh}<div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-workname">${x.code}</div><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
+    /* hoje, por fazer: à vista fica o conselho do dia; a nota do Plano (histórico, porquê) passa inteira para o detalhe */
+    const adv = isT && !done && x.status !== "not_done" ? dayAdvice(x, v.txt) : null;
+    if (adv) advSrc = adv.src;
+    let h = `<details class="x-card x-sess q-plan" data-mo="${m}"><summary>${qh}<div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-workname">${x.code}</div><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span>${!adv && x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${adv ? `<p class="q-adv">${adv.txt}</p>` : ""}${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
     else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
       h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
-    if (!done && x.nota && x.nota.length > 90) h += `<div class="x-detail">${x.nota}</div>`;   // no resumo aparece cortada
+    if (!done && x.nota && (adv || x.nota.length > 90)) h += `<div class="x-detail">${x.nota}</div>`;   // no resumo aparece cortada ou dá lugar ao conselho do dia
     if (!done) h += `${x.rule ? ruleHTML(x.rule, "sess") : ""}${x.rule && x.rule.rows.some(a => !ruleSess(a)) ? `<button class="rl-go" data-go="semana">Notas do treinador para a semana <i>›</i></button>` : ""}`;
     return h + `</div></details>`;
   };
@@ -1844,7 +1867,7 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
   const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
   Rt += `<div class="x-card" data-go="semana" style="cursor:pointer">${qa("Como vai a semana?", `${f1c(kw.real)} / ${f1c(plan)} km`, pct + "%", "do planeado na folha Plano.")}<div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t;
     return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
-  const AL = D.alerts || [];
+  const AL = (D.alerts || []).filter(a => a !== advSrc);
   const morningMiss = !Mt ? `<div class="x-insight" style="border-color:var(--gold);margin-bottom:10px">Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>` : "";
   if (AL.length || morningMiss) Rt += `<div class="x-card">${qa("Que avisos tenho?", "leitura do treinador", qNum(AL.length + (morningMiss ? 1 : 0)), "")}${morningMiss}${AL.length ? avRow(AL[0]) : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(avRow).join("")}</div></details>` : ""}</div>`;
 
@@ -2961,9 +2984,13 @@ try { badgeColor(); } catch (e) {}
   const hhmm = hhmmOf;
   const src = SHEET_OK_AT ? (SHEET_FAILED ? " · ⚠ folha indisponível" + (CACHED ? " (cópia de " + hhmm(CACHED.at) + ")" : "") : SHEET_STALE ? " · ⚠ " + SHEET_STALE : "") : SHEET_FROM_CACHE ? " · cópia de " + hhmm(SHEET_FROM_CACHE) + (SHEET_FAILED ? " · ⚠ folha indisponível" : " · a atualizar…") : SHEET_FAILED ? " · ⚠ folha indisponível" : " · a ler a folha…";
   const stp = unhx(D.stamp || "—"), cut = stp.indexOf(" · ");   // data primeiro, avisos a seguir, nota do treino no fim (a nota do treino só aparece ao tocar)
-  el.textContent = "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)) + (age >= 1 ? " · ⚠ dados de há " + age + (age === 1 ? " dia" : " dias") : "") + src;
+  /* manhã e treino têm datas próprias: com a manhã de hoje na folha, o registo de ontem é normal e não é "dados antigos" */
+  const mo = SHEET_KEYS.has("morning") && D.morning && D.morning.asOf === todayISO() ? D.morning : null, old = age >= (mo ? 2 : 1);
+  const lastT = PLAN.reduce((m, x) => x.status === "done" && x.kmReal > 0 && x.iso <= todayISO() && x.iso > m ? x.iso : m, "");
+  el.textContent = (mo ? "Manhã de hoje" + (mo.time ? " " + unhx(mo.time) : "") + (lastT ? " · último treino " + +lastT.slice(8) + " " + MESC[+lastT.slice(5, 7) - 1] : "") : "Atualizado " + (cut < 0 ? stp : stp.slice(0, cut)))
+    + (old ? (mo ? " · ⚠ registo de há " : " · ⚠ dados de há ") + age + (age === 1 ? " dia" : " dias") : "") + src;
   if (cut >= 0) { const n = document.createElement("span"); n.className = "stamp-note"; n.textContent = stp.slice(cut); el.appendChild(n); }   // a nota do treino já está nos cartões: só aparece ao tocar
-  el.style.color = age >= 1 || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
+  el.style.color = old || SHEET_FAILED || SHEET_STALE ? "var(--gold)" : ""; })();
 setTimeout(() => { try { provasTabs(document.getElementById("pane-provas")); } catch (e) { console.warn("separadores das Provas", e); } }, 0);
 [renderHoje, renderSemana, renderProvas, renderProgresso, renderSaude].forEach(fn => {
   try { fn(); } catch (err) {
