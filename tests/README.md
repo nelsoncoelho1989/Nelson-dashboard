@@ -23,5 +23,6 @@ O `index.html` abre por `file://`; a folha Google é simulada com `tests/e2e/fix
 | `contexto-manha.spec.cjs` | ACWR, Bateria, Prontidão e Recuperar (Hoje e Saúde) só mostram valor com D.morning de hoje; senão «—» |
 | `progresso-contexto-manha.spec.cjs` | Estado fisiológico (Prontidão, Body Battery, ACWR) e nota «Garmin pede N h» só usam contexto da manhã de hoje; relatórios antigos, futuros ou ausentes não reutilizam valores soltos |
 | `atualidade.spec.cjs` | dados de hoje, antigos (4 dias), futuros e ausentes por separador; carimbo «dados de há N dias»; sem erros de JavaScript |
+| `ritmo-prova.spec.cjs` | um tempo total no Ritmo alvo («alvo 40:30», «meta 39:35») aparece como Alvo nas provas e nunca é lido como ritmo («0:30/km») |
 
 Não se testam dimensões nem alinhamentos. O spec das somas lê os totais da Semana por texto («dias fáceis … km», «qualidade, prova e pacer … km»): se esses rótulos mudarem, atualiza as expressões em `soma-sessoes.spec.cjs`.
