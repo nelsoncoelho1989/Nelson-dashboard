@@ -601,7 +601,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#1d3540,var(--bg) 55%) no-re
 .x-date b{display:block;color:var(--txt);font-size:14px}
 .x-card{background:linear-gradient(145deg,#192a34,#101a21);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 12px 30px #0003}
 .x-grid{display:grid;gap:14px}
-.x-two{grid-template-columns:1.1fr .9fr}
+
 .x-three{grid-template-columns:repeat(3,1fr)}
 .x-four{grid-template-columns:repeat(4,1fr)}
 .x-status{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#10352f,#10252a);border-color:#27d6a144}
@@ -665,7 +665,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#1d3540,var(--bg) 55%) no-re
 .x-note{font-size:11px;color:var(--muted);line-height:1.5}
 .x-eyebrow{color:var(--orange)}
 .x-head h1{font-size:32px;line-height:1.1;margin:4px 0 0;letter-spacing:-1px}
-@media(max-width:700px){.x-two,.x-three{grid-template-columns:1fr}.x-status{padding:15px}.x-verdict{font-size:23px}.x-card{padding:15px}.x-ring{width:74px;height:74px}.x-racename{font-size:23px}.x-calendar{gap:3px}.x-calday{padding:8px 1px}}
+@media(max-width:700px){.x-three{grid-template-columns:1fr}.x-status{padding:15px}.x-verdict{font-size:23px}.x-card{padding:15px}.x-ring{width:74px;height:74px}.x-racename{font-size:23px}.x-calendar{gap:3px}.x-calday{padding:8px 1px}}
 .x-card{margin-bottom:14px}.x-grid>.x-card{margin-bottom:0}.x-grid{margin-bottom:14px}
 .x-tag,.x-kind,.x-ringlabel,.x-stat small,.x-daybar b,.x-calday b,.x-calday small,.x-note,.x-listrow small,.x-ringin small{font-size:11px}
 .x-ring{background:conic-gradient(var(--c) calc(var(--p)*1%),#293941 0)}
@@ -673,6 +673,7 @@ button.x-ringbox{background:none;border:0;color:inherit;font:inherit;cursor:poin
 .x-check{flex:none}.x-status .x-detail{margin-top:2px}
 .x-card details{margin-top:12px}.x-card details summary{font-size:13px;color:var(--sub)}
 .x-daybar i.pl{background:none;border:1.5px dashed #ffffff40}
+.x-daybar i.pl.sw{opacity:.45}
 .x-daybar .v{font-size:11px;color:var(--sub)}
 .x-listrow .r{text-align:right}
 .x-ctx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:10px}.x-ctx b{color:var(--text)}
@@ -700,8 +701,8 @@ details.x-sess[open] .x-open i{transform:rotate(90deg)}
 .x-sbody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .x-sbody .x-detail{margin-bottom:4px}
 .x-grid>*{min-width:0}
-.x-two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-@media(max-width:700px){.x-two{grid-template-columns:minmax(0,1fr)}}
+/* a página tem 520 px no máximo (.wrap), também no PC: duas colunas não cabem, os cartões ficam sempre numa só */
+.x-two{grid-template-columns:minmax(0,1fr)}
 .x-sess summary{min-width:0}
 details.x-sess{padding:18px}
 details.x-sess>summary{display:block;padding:0;margin:0;background:none;border:0;min-height:0;font-size:inherit;color:inherit}
@@ -1419,12 +1420,15 @@ function weekOf(iso) {
   const mon = new Date(d); mon.setDate(d.getDate() - dow);
   return Array.from({length: 7}, (_, i) => { const x = new Date(mon); x.setDate(mon.getDate() + i); return isoOf(x); });
 }
-/* km de uma semana a partir da folha Plano (Km real dos dias feitos, Km alvo de todos) */
+/* km de uma semana a partir da folha Plano (Km real dos dias feitos, Km alvo de todos; sessão trocada por descanso tem Km alvo 0, ver x.swap) */
 function weekKm(mon) {
   const days = weekOf(mon); let real = 0, plan = 0, has = false;
   PLAN.forEach(x => { if (!days.includes(x.iso)) return; if (x.kmReal != null) { real += x.kmReal; has = true; } if (x.kmPlan != null) plan += x.kmPlan; });
   return {real, plan, has};
 }
+/* sessões da semana trocadas por descanso (Status "Descanso" na folha Plano): saem do alvo, mas o dia continua à vista */
+const swapsOf = days => PLAN.filter(x => days.includes(x.iso) && x.swap);
+const swapNote = days => { const s = swapsOf(days); return s.length ? `Fora do alvo: ${s.map(x => x.swap.code + " (" + f1c(x.swap.km) + " km)").join(", ")}, ${s.length > 1 ? "trocados" : "trocado"} por descanso.` : ""; };
 const fmtPace = v => { v = Math.round(v); return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0"); };
 function execEval(x) {
   const e = x.exec; if (!e || (!e.band && !e.hrCap)) return null;
@@ -1667,9 +1671,13 @@ function foldNotes(root) {
   root.querySelectorAll(".pg-detail .pg-note:not(.pg-keep)").forEach(n => { if (n.textContent.trim().length < 120 || n.closest(".nt")) return;
     const d = document.createElement("details"); d.className = "nt"; d.innerHTML = "<summary>Como se lê</summary>"; n.replaceWith(d); d.appendChild(n); });
 }
+/* ritmo (m:ss) ou banda de ritmos num texto; o "0:30" de um tempo total ("alvo 40:30", "1:17:00") não é ritmo */
+const PACE_RE = /(?<![\d:])\d:\d{2}(?![\d:])(?:\s*[–-]\s*\d:\d{2}(?![\d:]))?/;
+/* prova com tempo total escrito no Ritmo alvo ("alvo 40:30", "meta 39:35"): mostra-se esse tempo, não o ritmo do 1.º km */
+const raceGoal = (m, txt) => m === "PROVA" ? (txt.match(/(?<![\wÀ-ÿ])(?:alvo|meta)\s+(?:sub-)?(\d{1,2}:\d{2}(?::\d{2})?)(?![\d:]|\s*(?:[–-]\s*\d|\/km))/i) || [])[1] || "" : "";
 /* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
 function qSess(x) {
-  const m = modeOf(x), c = unhx(x.code || ""), r = (String(x.ritmo || (x.detail && x.detail.ritmo) || "").match(/\d:\d{2}/) || [""])[0], f = (String(x.fc || (x.detail && x.detail.fc) || "").match(/\d{3}\s*[–-]\s*\d{3}/) || [""])[0].replace(/\s*[–-]\s*/, "–");
+  const m = modeOf(x), c = unhx(x.code || ""), r = (String(x.ritmo || (x.detail && x.detail.ritmo) || "").match(PACE_RE) || [""])[0].split(/\s*[–-]/)[0], f = (String(x.fc || (x.detail && x.detail.fc) || "").match(/\d{3}\s*[–-]\s*\d{3}/) || [""])[0].replace(/\s*[–-]\s*/, "–");
   if (m === "DESCANSO") return "Descanso";
   if (m === "PROVA") return "Prova";
   if (m === "PACER") return "Pacer" + (r ? " a " + r : "");
@@ -1817,11 +1825,11 @@ function renderHoje() {
     /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
     if (done && x.kmReal > 0) return doneCardX(x, label);
     const rt0 = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fc0 = String(x.fc || (x.detail && x.detail.fc) || "");
-    const rm0 = rt0.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm0 = fc0.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+    const rm0 = rt0.match(PACE_RE), goal = raceGoal(m, rt0), fm0 = fc0.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
     const cell = (lab, val, u) => `<div><b>${val ? val + (u ? `<i>${u}</i>` : "") : "—"}</b><small>${lab}</small></div>`;
     /* tempo programado: coluna "Tempo alvo (min)" da folha Plano (x.dur), ou dur na linha S.; senão só o número do código EASY40/REC35 (nunca se inventa para os outros) */
     const durMin = (() => { if (m === "PACER" || m === "PROVA") return null; const e = x.dur != null ? x.dur : x.detail && x.detail.dur; const n = parseFloat(String(e ?? "").replace(",", ".")); if (isFinite(n) && n > 0) return Math.round(n); const mm = String(unhx(x.code) || "").match(/^(?:EASY|REC)(\d{2,3})(?!\d)/i); return mm ? +mm[1] : null; })();
-    const mrow = !done && m !== "DESCANSO" && (kmB || rm0 || fm0 || durMin) ? `<div class="x-mrow${durMin ? " x-m4" : ""}">${cell("Distância", kmB, "km")}${durMin ? cell("Tempo", String(durMin), "min") : ""}${cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
+    const mrow = !done && m !== "DESCANSO" && (kmB || goal || rm0 || fm0 || durMin) ? `<div class="x-mrow${durMin ? " x-m4" : ""}">${cell("Distância", kmB, "km")}${durMin ? cell("Tempo", String(durMin), "min") : ""}${goal ? cell("Alvo", goal, "") : cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
     const isT = x.iso === t, dd = daysUntil(x.iso);
     const qh = isT && x.status === "not_done" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Não realizado", "")
       : isT && done && m !== "DESCANSO" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Feito", "Ainda sem km na folha Plano.")
@@ -1831,9 +1839,9 @@ function renderHoje() {
     if (adv) advSrc = adv.src;
     let h = `<details class="x-card x-sess q-plan" data-mo="${m}"><summary>${qh}<div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-workname">${x.code}</div><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span>${!adv && x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${adv ? `<p class="q-adv">${adv.txt}</p>` : ""}${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
-    else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+    else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(PACE_RE), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
-      h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
+      h += `<div class="x-gts">${goal ? tile("Alvo", [goal], rt, "") : tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
     if (!done && x.nota && (adv || x.nota.length > 90)) h += `<div class="x-detail">${x.nota}</div>`;   // no resumo aparece cortada ou dá lugar ao conselho do dia
     if (!done) h += `${x.rule ? ruleHTML(x.rule, "sess") : ""}${x.rule && x.rule.rows.some(a => !ruleSess(a)) ? `<button class="rl-go" data-go="semana">Notas do treinador para a semana <i>›</i></button>` : ""}`;
     return h + `</div></details>`;
@@ -1865,8 +1873,8 @@ ${xRing("rhr", pr(rv == null ? null : 2 * rLim - rv, rLim - 10, rLim + 10), rC, 
   const rK = iso => PLAN.filter(x => x.iso === iso && x.kmReal != null).reduce((a, x) => a + x.kmReal, 0);
   const plan = kw.plan || D.weekTarget || 0, pct = plan ? Math.round(kw.real / plan * 100) : 0;
   const mxK = Math.max(1, ...wk.map(d => Math.max(pK(d), rK(d))));
-  Rt += `<div class="x-card" data-go="semana" style="cursor:pointer">${qa("Como vai a semana?", `${f1c(kw.real)} / ${f1c(plan)} km`, pct + "%", "do planeado na folha Plano.")}<div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t;
-    return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
+  Rt += `<div class="x-card" data-go="semana" style="cursor:pointer">${qa("Como vai a semana?", `${f1c(kw.real)} / ${f1c(plan)} km`, pct + "%", ["do planeado na folha Plano.", swapNote(wk)].filter(Boolean).join(" "))}<div class="x-bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="x-weekbars">${wk.map(d => { const r = rK(d), pk = pK(d), isT = d === t, sw = r || pk ? null : swapsOf([d])[0];
+    return `<div class="x-daybar${isT ? " x-current" : ""}"><span class="v">${r ? f1c(r) : pk ? f1c(pk) : sw ? `<s>${f1c(sw.swap.km)}</s>` : ""}</span>${r ? `<i style="--h:${(r / mxK * 100).toFixed(0)}%"></i>` : pk ? `<i class="pl" style="--h:${(pk / mxK * 100).toFixed(0)}%"></i>` : sw ? `<i class="pl sw" style="--h:${Math.min(100, sw.swap.km / mxK * 100).toFixed(0)}%"></i>` : `<i style="--h:3%;opacity:.3"></i>`}<b>${WDN[new Date(d + "T00:00:00").getDay()].slice(0, 3)}</b></div>`; }).join("")}</div></div>`;
   const AL = (D.alerts || []).filter(a => a !== advSrc);
   const morningMiss = !Mt ? `<div class="x-insight" style="border-color:var(--gold);margin-bottom:10px">Ainda sem relatório da manhã de hoje: a HRV de 7 dias fica fora do veredicto até o check matinal escrever.</div>` : "";
   if (AL.length || morningMiss) Rt += `<div class="x-card">${qa("Que avisos tenho?", "leitura do treinador", qNum(AL.length + (morningMiss ? 1 : 0)), "")}${morningMiss}${AL.length ? avRow(AL[0]) : ""}${AL.length > 1 ? `<details><summary>Mais ${AL.length - 1} aviso${AL.length > 2 ? "s" : ""}</summary><div class="body small">${AL.slice(1).map(avRow).join("")}</div></details>` : ""}</div>`;
@@ -1907,7 +1915,7 @@ function renderSemana() {
   /* D.weekLabel só vale na semana a que se refere ("Semana NN" = semana ISO de hoje); senão, fica o rótulo genérico */
   const wkNo = (() => { const t = new Date(wkNow[3] + "T12:00:00"), y0 = new Date(t.getFullYear(), 0, 1); return Math.ceil((Math.floor((t - y0) / 864e5) + 1) / 7); })();
   const lbl0 = D.weekLabel ? D.weekLabel.split(" · ") : [], lbl = lbl0[0] === "Semana " + wkNo ? lbl0 : [];
-  let html = `<div class="pn wh">${qa("Quanto falta esta semana?", `${lbl[0] ? lbl[0] + " · " : ""}${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}`, !plan ? "Sem plano" : remain > 0 ? f1c(remain) + " km" : "Nada", lbl.slice(2).join(" · ") || "Para cumprir a folha Plano.")}
+  let html = `<div class="pn wh">${qa("Quanto falta esta semana?", `${lbl[0] ? lbl[0] + " · " : ""}${dayLab(wkNow[0]).join(" ")}–${dayLab(wkNow[6]).join(" ")}`, !plan ? "Sem plano" : remain > 0 ? f1c(remain) + " km" : "Nada", [lbl.slice(2).join(" · ") || "Para cumprir a folha Plano.", swapNote(wkNow)].filter(Boolean).join(" "))}
 <div class="pbar"><i style="width:${plan ? Math.min(100, real / plan * 100).toFixed(1) : 0}%"></i></div>
 <div class="trio"><div><small>Sessões</small><b>${doneDays.length}/${pDays.length}</b><em>feitas</em></div><div><small>Feitos</small><b>${f1c(real)}</b><em>de ${f1c(plan)} km</em></div><div><small>Dias fortes</small><b>${plan ? Math.round(hard / plan * 100) : 0}%</b><em>do volume</em></div></div>
 <div class="dist"><i style="width:${plan ? easy / plan * 100 : 0}%;background:var(--teal)"></i><i style="width:${plan ? hard / plan * 100 : 0}%;background:var(--qual)"></i></div>
@@ -1929,9 +1937,9 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
   /* calendário da semana (visual do index de 8 Dez): um dia por coluna, feito = ✓ */
   const lDays = pDays.filter(iso => iso >= t && !doneDays.includes(iso) && !planOfDay(iso).every(x => x.status === "not_done")), nMiss = wkNow.filter(iso => PLAN.some(x => x.iso === iso && x.status === "not_done")).length;
   sec.cal += `<div class="x-card">${qa("Que treinos tenho?", pDays.length + " sessões planeadas", !pDays.length ? "Sem plano" : !lDays.length ? "Nenhum por fazer" : (lDays.length === 1 ? "Falta " : "Faltam ") + qNum(lDays.length).toLowerCase(), [lDays.map((iso, i) => { const w = qSess(planOfDay(iso)[0]).replace(/ a .*$/, ""); return i ? w.toLowerCase() : w; }).join(", "), nMiss ? nMiss + (nMiss === 1 ? " não realizada" : " não realizadas") : ""].filter(Boolean).join(" · "))}<div class="x-calendar">${wkNow.map(iso => {
-    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), missed = PLAN.some(x => x.iso === iso && x.status === "not_done"), pk = planKm(iso), rk = realKm(iso);
-    const lbl = m === "DESCANSO" ? "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
-    return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : missed ? "!" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : "—"}</small></div>`;
+    const ps = planOfDay(iso), m = ps[0] ? modeOf(ps[0]) : "DESCANSO", isT = iso === t, dn = PLAN.some(x => x.iso === iso && x.status === "done" && x.kmReal > 0), missed = PLAN.some(x => x.iso === iso && x.status === "not_done"), pk = planKm(iso), rk = realKm(iso), sw = swapsOf([iso])[0];
+    const lbl = m === "DESCANSO" ? sw ? "Troca" : "Folga" : m === "FÁCIL" ? "Fácil" : m === "QUALIDADE" ? "Qualid." : m === "PROVA" ? "Prova" : m === "PACER" ? "Pacer" : "Teste";
+    return `<div class="x-calday${isT ? " x-active" : ""}${dn ? " done" : ""}${m === "DESCANSO" ? " rest" : ""}"><b>${WDN[new Date(iso + "T00:00:00").getDay()].slice(0, 3).toUpperCase()}<br>${new Date(iso + "T00:00:00").getDate()}</b><small style="color:${modeColor(m)}">${lbl}</small><strong>${dn ? "✓" : missed ? "!" : isT ? "●" : "·"}</strong><small>${rk ? f1c(rk) + " km" : pk ? f1c(pk) + " km" : sw ? `<s>${f1c(sw.swap.km)} km</s>` : "—"}</small></div>`;
   }).join("")}</div></div>`;
 
   /* o gráfico dos 7 dias saiu: o calendário acima mostra o mesmo (cada coisa num só sítio) */
@@ -1944,7 +1952,7 @@ ${C.semana ? `<h3 class="co-h">Semana</h3><div class="co-l">${esc(C.semana)}</di
       return xs.map(x => { const m = modeOf(x), c = isT && x.status !== "done" ? "var(--orange)" : x.status === "done" ? modeColor(m) : "var(--card2)";
         const brd = x.status === "done" || isT ? "var(--bg)" : modeColor(m);
         const kmTxt = x.status === "done" && x.kmReal != null ? f1c(x.kmReal) : String(x.km || "").replace("~", "").replace(".", ",");
-        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.code}</div><div class="s">${modeTag(m)} ${x.status === "done" ? (m !== "DESCANSO" && (qExec(x) || {}).ok === false ? '<span style="color:var(--q-no)">feito, não cumprido</span>' : "feito") : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" && (m === "DESCANSO" || (qExec(x) || {}).ok !== false) ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
+        return `<details class="tlr"${open && isT ? " open" : ""}><summary class="${isT ? "today" : ""}"><div class="d" style="${isT ? "color:var(--orange)" : ""}">${wd}<b>${dn}</b></div><div class="ax" style="position:relative;min-height:40px"><i style="position:absolute;left:3px;top:5px;width:12px;height:12px;border-radius:50%;background:${c};border:2px solid ${brd}"></i></div><div class="c"><div class="t">${x.icon || ""} ${x.swap ? x.swap.code + " → descanso" : x.code}</div><div class="s">${modeTag(m)} ${x.swap ? `${f1c(x.swap.km)} km fora do alvo` : x.status === "done" ? (m !== "DESCANSO" && (qExec(x) || {}).ok === false ? '<span style="color:var(--q-no)">feito, não cumprido</span>' : "feito") : x.status === "not_done" ? "não realizado" : isT ? "hoje" : "planeado"}${x.status === "done" && !x.swap && (m === "DESCANSO" || (qExec(x) || {}).ok !== false) ? glyphHTML(x) : ""}</div></div><div class="km">${kmTxt && kmTxt !== "0" ? kmTxt : ""}</div></summary><div class="body">${sessionDetailHTML(x)}${x.rule ? ruleHTML(x.rule) : ""}${x.status === "done" && dayEntry(x.iso) ? `<button class="rl-go" data-rlday="${x.iso}">Abrir a página do treino <i>›</i></button>` : ""}</div></details>`; }).join("");
     }).join("");
   };
   sec.dia += `<div class="pn tl">${qa("O que faço em cada dia?", "toca num dia", doneDays.length + " de " + pDays.length + (pDays.length === 1 ? " feita" : " feitas"), "")}${execSummary(itemsNow).replace('class="small" style="margin:-4px 0 10px 11px"', 'class="exs"')}${timeline(wkNow, false)}</div>`;
@@ -2364,29 +2372,48 @@ D.trofeu = D.trofeu || {"season":"26/27","min":7,"total":12,"prev":"3.º em 25/2
 D.daily = D.daily || [{"d":"2026-10-21","atl":1110,"ctl":1116,"km":8.4,"min":51,"hr":124},{"d":"2026-10-22","atl":1058,"ctl":1097,"km":7.3,"min":40,"hr":132},{"d":"2026-10-23","atl":972,"ctl":1077,"km":7.5,"min":44,"hr":130},{"d":"2026-10-24","atl":924,"ctl":1063,"km":5.5,"min":30,"hr":136},{"d":"2026-10-25","atl":1225,"ctl":1111,"km":13.4,"min":61,"hr":153},{"d":"2026-10-26","atl":1009,"ctl":1079,"km":0,"min":0,"hr":null},{"d":"2026-10-27","atl":1011,"ctl":1079,"km":8.3,"min":40,"hr":148},{"d":"2026-10-28","atl":975,"ctl":1073,"km":7.7,"min":40,"hr":140},{"d":"2026-10-29","atl":807,"ctl":1032,"km":0,"min":0,"hr":null},{"d":"2026-10-30","atl":707,"ctl":1006,"km":6.5,"min":41,"hr":123},{"d":"2026-10-31","atl":789,"ctl":1004,"km":7.1,"min":47,"hr":132},{"d":"2026-11-01","atl":972,"ctl":1023,"km":17.2,"min":80,"hr":149},{"d":"2026-11-02","atl":884,"ctl":1000,"km":7.2,"min":43,"hr":125},{"d":"2026-11-03","atl":965,"ctl":1008,"km":7.9,"min":44,"hr":130},{"d":"2026-11-04","atl":914,"ctl":997,"km":8.5,"min":51,"hr":129},{"d":"2026-11-05","atl":1054,"ctl":1008,"km":8.2,"min":45,"hr":130},{"d":"2026-11-06","atl":1006,"ctl":995,"km":8.2,"min":45,"hr":132},{"d":"2026-11-07","atl":979,"ctl":984,"km":6.7,"min":36,"hr":139},{"d":"2026-11-08","atl":1244,"ctl":1023,"km":12.2,"min":55,"hr":159},{"d":"2026-11-09","atl":1175,"ctl":1015,"km":5.9,"min":32,"hr":134},{"d":"2026-11-10","atl":1089,"ctl":1010,"km":7.4,"min":41,"hr":128},{"d":"2026-11-11","atl":884,"ctl":979,"km":0,"min":0,"hr":null},{"d":"2026-11-12","atl":960,"ctl":989,"km":7.0,"min":47,"hr":139},{"d":"2026-11-13","atl":900,"ctl":979,"km":7.2,"min":40,"hr":137},{"d":"2026-11-14","atl":1090,"ctl":1010,"km":10.6,"min":48,"hr":161},{"d":"2026-11-15","atl":1394,"ctl":1067,"km":13.8,"min":64,"hr":156},{"d":"2026-11-16","atl":1287,"ctl":1060,"km":6.5,"min":36,"hr":133},{"d":"2026-11-17","atl":1363,"ctl":1083,"km":10.7,"min":55,"hr":145}];
 /* ===== EU AGORA CONTRA EU DE ANTES (24 Dez 2026, pedido dele) =====
    Três provas de evolução, sempre igual com igual: fáceis à mesma FC, o mesmo teste ou treino, a mesma prova. Volume, HRV e sono são contexto e não contam para a resposta.
-   Ritmo a FC 140 = 1000 / (v × (140 − 60) / (FC − 60)). Os 60 são a ordenada da reta FC = 60 + k·v ajustada aos fáceis dele (60 no inverno de 2025/26, 60 no outono de 2026);
-   com ritmo ÷ FC simples, os treinos mais rápidos pareciam sempre mais eficientes.
+   Conta nova (27 Dez 2026): usa-se cada volta e não a média do treino todo. Entram as voltas dos 4 aos 45 minutos, com 600 m ou mais, sem subida a sério
+   (até 12 m líquidos por km) e abaixo de 6:10/km; a cada uma tira-se o relevo (1,1 s por m a subir, +0,3 s por m a descer) e a deriva (0,16 bpm por minuto, contada
+   dos 20 minutos), e passa-se para FC 140 a 2,5 s/km por batimento. Coeficientes ajustados a 33 treinos de Out a Dez de 2026 e verificados noutros 14 (Dez 2025, Jan e Set 2026).
+   A conta anterior, ritmo × (FC − 60) / 80 sobre a média do treino, dava pior resultado quanto mais forte fosse o fácil (correlação +0,7 com a FC).
+   Sem voltas guardadas: ritmo médio + 3,2 × (FC − 140) − 8, ajustada aos 184 fáceis do ano; o 8 põe as duas contas ao mesmo nível.
    CP_H: fáceis de rua anteriores à folha Plano atual (Garmin, sem provas, séries, longos nem passadeira): AAMMDD,km,segundos,FC. Daí para a frente lê-se a folha Plano.
    CP_W: semanas anteriores às de D.progress: [segunda, km, HRV, sono]. */
 const CP_H = "251020,6.9,2042,149;251021,8.0,2883,136;251023,7.4,2404,143;251024,5.5,2030,131;251028,8.2,2403,149;251029,4.7,1434,144;251030,8.0,2407,145;251031,8.8,2704,147;251103,6.5,2103,135;251105,14.4,4562,146;251106,9.2,2703,149;251107,10.0,2893,149;251108,8.1,2411,146;251111,14.8,4452,148;251112,9.6,2884,146;251114,6.2,2043,138;251118,9.0,2530,151;251119,9.2,2583,151;251120,7.4,2042,157;251121,10.7,3122,153;251122,8.4,2884,133;251125,10.2,2882,159;251127,10.0,2884,152;251129,5.1,1835,133;251202,10.1,2882,154;251203,10.9,2887,159;251204,6.9,2043,145;251205,8.4,2409,149;251209,5.2,1929,131;251218,10.0,3243,137;251219,10.0,2927,152;251220,10.0,2736,151;251222,10.0,2816,154;251225,10.0,2735,153;251229,10.0,2821,151;260103,10.0,2845,151;260106,8.0,2625,134;260108,11.0,3385,141;260110,5.4,1925,134;260113,10.0,3351,141;260123,8.0,2242,151;260127,11.0,3151,150;260130,10.0,2789,150;260131,8.0,3001,127;260205,10.0,2875,150;260206,10.0,3237,137;260210,11.0,3175,152;260212,11.0,3054,152;260216,7.9,2402,139;260217,8.0,2605,132;260218,8.3,2402,147;260219,10.0,2809,148;260220,10.0,2800,149;260224,10.0,2706,154;260225,9.0,2531,146;260226,10.0,2784,146;260227,10.0,2633,155;260228,8.4,2646,138;260304,8.0,2446,141;260305,10.0,3017,145;260314,5.5,1929,128;260318,9.6,2642,152;260319,10.0,2708,156;260321,8.3,2643,140;260323,10.0,2893,149;260325,7.0,1971,144;260328,7.0,2180,145;260330,10.0,2824,153;260331,10.0,2832,154;260401,8.4,2584,142;260406,10.0,2841,150;260409,10.0,2918,147;260410,10.0,2734,153;260411,10.0,3029,143;260415,10.0,2866,149;260416,8.0,2529,143;260423,6.8,2164,138;260424,7.6,2404,138;260427,10.0,3043,143;260429,9.6,3001,141;260502,9.2,2798,148;260506,8.5,2703,137;260508,6.3,2101,133;260513,8.5,2702,137;260519,8.8,2883,140;260520,10.0,3048,142;260522,8.8,2701,139;260524,7.4,2761,123;260525,8.5,2703,140;260527,9.0,3061,133;260531,6.6,2402,129;260601,7.4,2404,137;260603,9.0,3061,137;260608,7.7,2403,139;260609,9.5,3061,138;260610,8.7,2703,139;260614,7.6,2521,135;260615,8.3,2702,137;260617,8.9,3061,132;260619,8.0,2403,137;260620,5.2,1802,130;260622,6.9,2126,139;260624,9.6,3061,139;260630,9.6,3000,140;260701,9.6,3061,137;260703,8.2,2703,136;260704,7.0,2580,130;260706,8.4,2705,134;260708,9.2,3061,137;260710,7.3,2403,135;260711,7.3,2412,136;260715,9.3,3061,134;260717,7.5,2404,137;260718,8.1,2490,139;260720,9.2,3004,136;260722,9.4,3061,139;260724,7.3,2404,133;260725,7.6,2404,139;260729,9.3,3061,133;260803,8.6,2703,137;260804,9.2,3061,135;260805,8.7,2702,138;260807,7.4,2403,134;260808,7.5,2720,133;260810,8.5,2707,136;260812,10.1,3061,142;260814,7.5,2403,136;260817,8.5,2702,138;260819,9.2,3061,136;260821,7.8,2403,138;260822,7.4,2403,139;260824,8.6,2702,139;260826,9.3,3064,138;260828,7.6,2404,135;260829,6.7,2125,141;260831,8.4,2704,134;260902,9.0,3061,133;260904,7.6,2414,138;260906,7.2,2403,135;260907,7.5,2404,134;260909,9.4,3061,135;260912,5.2,1800,134;260915,7.6,2403,139;260916,9.3,3061,138;260918,8.8,2704,138;260919,5.2,1802,130;260923,12.0,3476,144;260925,7.7,2402,130;260926,6.2,2101,132;260928,8.2,2702,132;260930,8.4,3060,130;261002,7.4,2402,131;261004,5.5,1803,134;261006,8.3,3065,124;261007,6.2,1804,140;261009,5.2,1800,130;261013,7.7,2412,140;261014,8.9,3061,132;261015,8.6,2700,138;261016,10.0,2956,142;261017,6.6,2104,142;261021,8.4,3063,124;261024,5.5,1802,136";
 const CP_W = [["2025-10-27",47.7,46,6.33],["2025-11-03",73.8,50,6.77],["2025-11-10",60.7,44,6.66],["2025-11-17",71.1,47,7.4],["2025-11-24",61.6,50,7.95],["2025-12-01",52.5,45,7.34],["2025-12-08",40.7,40,6.58],["2025-12-15",46.7,40,6.57],["2025-12-22",48.8,43,6.8],["2025-12-29",53.2,42,7.33],["2026-01-05",54.7,41,6.79],["2026-01-12",29.2,41,7.58],["2026-01-19",50.0,44,7.15],["2026-01-26",65.9,43,6.91],["2026-02-02",50.4,46,6.82],["2026-02-09",39.3,42,6.79],["2026-02-16",51.8,49,6.95],["2026-02-23",77.4,43,6.72],["2026-03-02",50.9,46,6.62],["2026-03-09",34.8,44,6.62],["2026-03-16",44.9,null,null],["2026-03-23",49.2,null,null],["2026-03-30",46.5,null,null],["2026-04-06",51.8,null,null],["2026-04-13",52.5,null,null],["2026-04-20",48.6,null,null],["2026-04-27",70.7,null,null],["2026-05-04",55.7,null,null],["2026-05-11",40.4,null,null],["2026-05-18",61.5,null,null],["2026-05-25",49.4,null,null],["2026-06-01",51.5,null,null],["2026-06-08",57.9,null,null],["2026-06-15",55.2,null,null],["2026-06-22",50.2,null,null],["2026-06-29",71.9,null,null],["2026-07-06",66.6,null,null],["2026-07-13",66.3,null,null],["2026-07-20",69.5,null,null],["2026-07-27",33.6,null,null],["2026-08-03",66.4,null,null],["2026-08-10",70.8,null,null],["2026-08-17",71.7,null,null],["2026-08-24",70.9,55,6.64],["2026-08-31",59.2,51,6.12],["2026-09-07",53.5,53,6.37],["2026-09-14",59.9,50,5.96],["2026-09-21",60.1,48,6.84]];
-const CP_B0 = 60, CP_FC = 140;
+/* CP_V: treinos já reduzidos pelas voltas (12 Dez sem os 2 primeiros km, FC com erro do sensor): AAMMDD,ritmo sem relevo (s/km),FC sem deriva. Os seguintes calculam-se de D.voltas["AAAA-MM-DD"] = [[m, s, FC, D+, D−], …] ou da página do treino (D.act.NN, só 14 dias) */
+const CP_V = "251202,278,155.4;251218,325,135.6;251219,282,152.9;251222,275,153.8;251229,276,151.8;260106,324,133.5;260108,299,139.9;260113,340,137.1;260904,307,139.5;260907,309,135.6;260915,306,140.3;260918,297,138.6;260925,304,132.0;260928,319,133.0;261015,305,139.0;261016,290,141.2;261017,302,146.1;261021,322,130.5;261023,330,136.7;261024,316,139.0;261027,281,149.3;261028,307,142.1;261101,280,149.2;261102,345,128.0;261104,332,132.8;261107,302,142.3;261109,308,137.7;261116,317,135.4;261120,274,148.5;261121,292,147.5;261125,282,144.0;261201,305,134.9;261202,282,145.7;261207,306,137.6;261209,305,135.9;261210,306,139.6;261211,273,146.3;261212,330,134.6;261215,281,147.5;261216,319,132.3;261218,279,144.0;261222,275,151.1;261223,280,143.4;261226,277,152.0;261227,288,144.3";
+const CP_B0 = 60, CP_FC = 140, CP_K = 2.5;
 const cpMed = a => { const v = a.filter(x => x != null).sort((x, y) => x - y), n = v.length; return n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null; };
 const cpAdd = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return isoOf(d); };
 const cpGap = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
 const cpT = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? h + ":" + String(m).padStart(2, "0") + ":" + x : m + ":" + x; };
 const cpSec = t => { const p = String(t || "").split(":").map(Number); return p.length > 1 && p.every(isFinite) ? p.reduce((a, x) => a * 60 + x, 0) : null; };
 const cpDia = (iso, y) => +iso.slice(8) + " " + ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"][+iso.slice(5, 7) - 1] + (y ? " " + iso.slice(0, 4) : "");
-/* fáceis de rua com ritmo e FC: histórico + linhas feitas do Plano */
+/* ritmo sem relevo e FC sem deriva a partir das voltas; null se não houver duas voltas aproveitáveis */
+function cpLaps(k) {
+  let T = 0, w = 0, p = 0, h = 0, n = 0;
+  (Array.isArray(k) ? k : []).forEach(([m, s, fc, up, dn]) => {
+    const t0 = T; T += +s || 0; if (!(m >= 600 && s > 0 && fc > 0)) return;
+    const f = 1000 / m, r = s * f, mid = (t0 + T) / 120, u = (+up || 0) * f, d = (+dn || 0) * f;
+    if (t0 < 240 || mid > 45 || r > 370 || u - d > 12) return;
+    w += s; p += s * (r - 1.1 * u + .3 * d); h += s * (fc - .16 * (mid - 20)); n++; });
+  return n > 1 ? {rp: p / w, hp: h / w} : null;
+}
+/* fáceis de rua com ritmo e FC: histórico + linhas feitas do Plano. Os longos fáceis (LR) só entram com voltas, porque só contam os primeiros 45 minutos */
 function cpEasy() {
   const H = CP_H.split(";").map(r => { const [d, km, s, fc] = r.split(","); return {d: "20" + d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4), km: +km, s: +s, fc: +fc}; });
   const lim = H[H.length - 1].d;
   PLAN.forEach(x => { const c = unhx(x.code || "");
-    if (x.iso > lim && x.status === "done" && /^(EASY|REC\d|SHAKEOUT|TESTE-FACEIS)/i.test(c) && !/PASSADEIRA/i.test(c) && x.kmReal && x.secReal && x.fcReal) H.push({d: x.iso, km: x.kmReal, s: x.secReal, fc: x.fcReal}); });
-  return H.filter(r => r.km >= 4.5 && r.km <= 16 && r.fc >= 110 && r.fc <= 175 && r.s / r.km >= 240 && r.s / r.km <= 375)
-    .map(r => Object.assign(r, {r: r.s / r.km, p: r.s / r.km * (r.fc - CP_B0) / (CP_FC - CP_B0)}));
+    if (x.iso > lim && x.status === "done" && /^(EASY|REC\d|SHAKEOUT|TESTE-FACEIS|LR\d)/i.test(c) && !/PASSADEIRA|PROG|ESPEC/i.test(c) && x.kmReal && x.secReal && x.fcReal) H.push({d: x.iso, km: x.kmReal, s: x.secReal, fc: x.fcReal, lr: /^LR/i.test(c)}); });
+  const V = new Map(CP_V.split(";").map(r => { const [d, p, h] = r.split(","); return ["20" + d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4), {rp: +p, hp: +h}]; })), G = D.voltas || {};
+  const vol = d => V.get(d) || cpLaps(G[d]) || cpLaps((actAll().find(e => e.d === d) || {}).k);
+  return H.filter(r => r.km >= 4.5 && r.km <= (r.lr ? 30 : 16) && r.fc >= 110 && r.fc <= 175 && r.s / r.km >= 240 && r.s / r.km <= 375)
+    .map(r => { const q = r.s / r.km, v = vol(r.d); if (!v && r.lr) return null;
+      const p = v ? v.rp + CP_K * (v.hp - CP_FC) : q + 3.2 * (r.fc - CP_FC) - 8, hp = v ? v.hp : r.fc;
+      return Object.assign(r, {r: q, p, hp, rp: p - CP_K * (hp - CP_FC), est: !v}); }).filter(Boolean);
 }
-/* janela de "n" dias até hoje contra a mesma janela "gap" dias antes. ruído = 2 × 10 s ÷ raiz do n.º de treinos (10 s/km é o que um fácil varia sozinho) */
+/* janela de "n" dias até hoje contra a mesma janela "gap" dias antes. ruído = 20 s ÷ raiz do n.º de treinos (um fácil varia sozinho 7 a 9 s/km; a mediana precisa de um pouco mais de folga) */
 function cpHero(n, gap) {
   const t = todayISO(), E = cpEasy(), win = (a, b) => E.filter(r => r.d > a && r.d <= b);
   const B = win(cpAdd(t, -n), t), A = win(cpAdd(t, -n - gap), cpAdd(t, -gap)), a = cpMed(A.map(r => r.p)), b = cpMed(B.map(r => r.p));
@@ -2436,29 +2463,29 @@ function cpPairs(gap, lo, hi, rec) {
 }
 function cpChart(C) {
   const pts = C.A.concat(C.B), W = 326, H = 196, L = 30, R = 8, T = 12, Bm = 24;
-  const p0 = Math.min(...pts.map(r => r.r)) - 6, p1 = Math.max(...pts.map(r => r.r)) + 6, f0 = Math.min(136, ...pts.map(r => r.fc)) - 2, f1 = Math.max(144, ...pts.map(r => r.fc)) + 2;
+  const p0 = Math.min(...pts.map(r => r.rp)) - 6, p1 = Math.max(...pts.map(r => r.rp)) + 6, f0 = Math.min(136, ...pts.map(r => r.hp)) - 2, f1 = Math.max(144, ...pts.map(r => r.hp)) + 2;
   const X = p => (L + (p1 - p) / (p1 - p0) * (W - L - R)).toFixed(1), Y = f => (T + (f1 - f) / (f1 - f0) * (H - T - Bm)).toFixed(1);
-  const line = (m, c, d) => { const q = []; for (let p = p0; p <= p1 + .01; p += (p1 - p0) / 24) { const f = CP_B0 + (CP_FC - CP_B0) * m / p; if (f >= f0 && f <= f1) q.push(X(p) + "," + Y(f)); } return `<polyline points="${q.join(" ")}" fill="none" stroke="${c}" stroke-width="2"${d ? ' stroke-dasharray="4 4"' : ""}/>`; };
+  const line = (m, c, d) => { const q = []; for (let p = p0; p <= p1 + .01; p += (p1 - p0) / 24) { const f = CP_FC + (m - p) / CP_K; if (f >= f0 && f <= f1) q.push(X(p) + "," + Y(f)); } return `<polyline points="${q.join(" ")}" fill="none" stroke="${c}" stroke-width="2"${d ? ' stroke-dasharray="4 4"' : ""}/>`; };
   const tk = []; for (let p = Math.ceil(p0 / 30) * 30; p <= p1; p += 30) tk.push(p);
   const fk = []; for (let f = Math.ceil(f0 / 10) * 10; f <= f1; f += 10) fk.push(f);
   return `<svg class="cp-g" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ritmo e FC de cada treino fácil, antes e agora">${fk.map(f => `<line x1="${L}" x2="${W - R}" y1="${Y(f)}" y2="${Y(f)}" stroke="${f === CP_FC ? "#8f8f97" : "var(--line)"}"/><text x="0" y="${+Y(f) + 4}">${f}</text>`).join("")}${tk.map(p => `<text x="${X(p)}" y="${H - 6}" text-anchor="middle">${cpT(p)}</text>`).join("")}
-${line(C.a, "#8f8f97", true)}${line(C.b, "var(--orange)")}${C.A.map(r => `<circle cx="${X(r.r)}" cy="${Y(r.fc)}" r="4" fill="var(--card)" stroke="#8f8f97" stroke-width="2"/>`).join("")}${C.B.map(r => `<circle cx="${X(r.r)}" cy="${Y(r.fc)}" r="4.5" fill="var(--orange)"/>`).join("")}</svg>
-<div class="cp-k"><span><i></i>Antes</span><span class="now"><i></i>Agora</span><span>FC em cima, ritmo em baixo</span></div>`;
+${line(C.a, "#8f8f97", true)}${line(C.b, "var(--orange)")}${C.A.map(r => `<circle cx="${X(r.rp)}" cy="${Y(r.hp)}" r="4" fill="var(--card)" stroke="#8f8f97" stroke-width="2"/>`).join("")}${C.B.map(r => `<circle cx="${X(r.rp)}" cy="${Y(r.hp)}" r="4.5" fill="var(--orange)"/>`).join("")}</svg>
+<div class="cp-k"><span><i></i>Antes</span><span class="now"><i></i>Agora</span><span>FC à esquerda, ritmo em baixo, sem o efeito das subidas nem da deriva</span></div>`;
 }
 const CP_P = [
-  {k: "1s", l: "1 sem", q: "1 semana", n: 7, gap: 7, lo: 4, hi: 11, rec: 7, wk: 1, wg: 1, a: "7 dias antes", b: "últimos 7 dias"},
+  {k: "2s", l: "2 sem", q: "2 semanas", n: 14, gap: 14, lo: 8, hi: 21, rec: 14, wk: 2, wg: 2, a: "2 semanas antes", b: "últimas 2 semanas"},
   {k: "4s", l: "4 sem", q: "4 semanas", n: 28, gap: 28, lo: 14, hi: 45, rec: 42, wk: 4, wg: 4, a: "4 semanas antes", b: "últimas 4 semanas"},
   {k: "3m", l: "3 meses", q: "3 meses", n: 28, gap: 84, lo: 56, hi: 126, rec: 42, wk: 4, wg: 12, a: "há 3 meses", b: "últimas 4 semanas"},
   {k: "1a", l: "1 ano", q: "1 ano", n: 28, gap: 364, lo: 330, hi: 400, rec: 90, wk: 4, wg: 52, a: "há 1 ano", b: "últimas 4 semanas"}];
 function cpPane(p) {
   const C = cpHero(p.n, p.gap), D2 = cpPairs(p.gap, p.lo, p.hi, p.rec), ev = [C.dir, ...D2.map(x => x.dir)].filter(x => x != null), up = ev.filter(x => x > 0).length, dn = ev.filter(x => x < 0).length, y = p.k === "1a";
   const ans = !ev.length ? "Sem dados" : up && dn ? "Misto" : up ? "Sim" : dn ? "Não, pior" : "Igual";
-  const phr = !ev.length ? "Faltam treinos comparáveis nesta altura." : !up && !dn ? (p.k === "1s" ? "Numa semana a forma quase não muda: o que se vê é variação normal." : "As diferenças cabem na variação normal de treino para treino.")
+  const phr = !ev.length ? "Faltam treinos comparáveis nesta altura." : !up && !dn ? (p.k === "2s" ? "Em duas semanas a forma quase não muda: o que se vê é variação normal." : "As diferenças cabem na variação normal de treino para treino.")
     : [up ? `${up} de ${ev.length} comparações melhor${up === 1 ? "" : "es"}` : "", dn ? `${dn} de ${ev.length} pior${dn === 1 ? "" : "es"}` : ""].filter(Boolean).join(", ") + ".";
   const hero = `<h3>Fáceis à mesma FC</h3><p class="cp-s">Ritmo que dá a FC ${CP_FC}</p>` + (!C.ok ? `<p class="cp-s" style="margin-top:8px">Sem fáceis suficientes para comparar (${C.A.length} antes, ${C.B.length} agora).</p>` :
     `<div class="cp-v"><div class="old"><small>Eu, ${p.a}</small><b>${cpT(C.a)}</b><small>${C.A.length} treinos</small></div><div><small>Eu, ${p.b}</small><b>${cpT(C.b)}</b><small>${C.B.length} treinos</small></div></div>
 <div class="cp-d"${C.dir ? ` style="color:var(--${C.dir > 0 ? "teal" : "gold"})"` : ""}>${C.dif === 0 ? "Sem diferença" : `${Math.abs(C.dif)} s/km mais ${C.dif < 0 ? "rápido" : "lento"}`}<span> · ${C.dir ? "acima da" : "dentro da"} variação normal (${C.ru} s)</span></div>${cpChart(C)}
-<details class="cp-m"><summary>Ver os ${C.A.length + C.B.length} treinos</summary><table class="cp-t"><tr><th>Dia</th><th>Ritmo</th><th>FC</th><th>A FC ${CP_FC}</th></tr>${[["Agora", C.B], ["Antes", C.A]].map(([t, L]) => `<tr class="sep"><td colspan="4">${t}</td></tr>` + L.slice().reverse().map(r => `<tr><td>${cpDia(r.d)}</td><td>${cpT(r.r)}</td><td>${r.fc}</td><td>${cpT(r.p)}</td></tr>`).join("")).join("")}</table></details>`);
+<details class="cp-m"><summary>Ver os ${C.A.length + C.B.length} treinos</summary><table class="cp-t"><tr><th>Dia</th><th>Ritmo</th><th>FC</th><th>A FC ${CP_FC}</th></tr>${[["Agora", C.B], ["Antes", C.A]].map(([t, L]) => `<tr class="sep"><td colspan="4">${t}</td></tr>` + L.slice().reverse().map(r => `<tr><td>${cpDia(r.d)}</td><td>${cpT(r.r)}</td><td>${r.fc}</td><td>${r.est ? "~" : ""}${cpT(r.p)}</td></tr>`).join("")).join("")}</table><p class="cp-s">Ritmo e FC são a média do treino inteiro, como na Strava.${C.A.concat(C.B).some(r => r.est) ? " Com ~ faltam as voltas e a conta usa essas médias." : ""}</p></details>`);
   const val = (S, v, e) => S.t === "fc" ? v[1] + " <small style=\"display:inline\">bpm</small>" : cpT(e) + (S.t === "pace" ? ' <small style="display:inline">/km</small>' : "");
   const row = x => { const S = x.S, sub = v => S.eq ? " · real " + cpT(v[1]) : v[2] ? " · FC " + v[2] : "", u = S.t === "fc" ? " bpm" : " s" + (S.t === "pace" ? "/km" : ""), ad = Math.abs(x.dif), dT = S.t === "time" && ad >= 60 ? cpT(ad) : ad + u;
     const tag = x.dir == null ? "Esforço diferente" : x.dir === 0 ? "Igual" : (x.dir > 0 ? "−" : "+") + dT;
@@ -2476,7 +2503,7 @@ function cpPane(p) {
 function cpHTML() {
   const cur = window.CPP || "4s";
   return `<div class="cmp cp">${CP_P.map(p => { const c = cpPane(p); return `<div data-cpp="${p.k}"${p.k === cur ? "" : " hidden"}>${c.h}<div class="rl-tabs">${CP_P.map(o => `<button data-cpk="${o.k}"${o.k === p.k ? ' class="on"' : ""}>${o.l}</button>`).join("")}</div>${c.body}</div>`; }).join("")}
-<details class="cp-m"><summary>Como se lê</summary><div class="cp-x">Atualiza a cada treino registado, não só nas calibrações: a janela anda um dia por dia.<br><br>Cada fácil é passado para o ritmo que daria a FC ${CP_FC} e usa-se o treino do meio (mediana), para um dia mau não estragar a conta. No gráfico, a linha laranja abaixo da cinzenta quer dizer menos FC ao mesmo ritmo.<br><br>Um fácil varia uns 10 s/km sozinho, por calor, relevo ou cansaço. Com poucos treinos essa variação pesa mais, por isso a margem é maior a 1 semana do que a 4.<br><br>As provas só contam se a FC for parecida. [calculado]</div></details></div>`;
+<details class="cp-m"><summary>Como se lê</summary><div class="cp-x">Atualiza a cada treino registado, não só nas calibrações: a janela anda um dia por dia.<br><br>Não uso a média do treino, uso cada volta. Ficam de fora o aquecimento, as subidas a sério (como a de casa) e o que passa dos 45 minutos. Ao resto tiro o relevo e a deriva (a FC sobe sozinha com o tempo) e passo para FC ${CP_FC}: cada batimento vale 2,5 s/km.<br><br>É uma estimativa, não um ritmo que tenhas corrido. Depois conta o treino do meio (mediana), para um dia mau não estragar a conta. No gráfico, a linha laranja abaixo da cinzenta quer dizer menos FC ao mesmo ritmo.<br><br>Um fácil varia 7 a 9 s/km sozinho, por calor, sono ou cansaço, e isso nenhuma conta tira. Com poucos treinos pesa mais, por isso a margem é maior a 2 semanas do que a 4.<br><br>Os longos entram só com os primeiros 45 minutos. As provas só contam se a FC for parecida. [calculado]</div></details></div>`;
 }
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-cpk]"); if (!b) return; window.CPP = b.dataset.cpk;
   document.querySelectorAll("[data-cpp]").forEach(x => { x.hidden = x.dataset.cpp !== window.CPP; }); });
@@ -2574,7 +2601,7 @@ function renderProgresso() {
   const C4 = cpHero(28, 28), dTxt = !C4.ok ? "" : C4.dir === 0 ? "igual às 4 anteriores (dentro do normal)" : `${Math.abs(C4.dif)} s/km mais ${C4.dif < 0 ? "rápido" : "lento"} que nas 4 anteriores`;
   out.push(card("Eficiência nos fáceis", `${mmss(C4.b)} <small>/km a FC 140</small>`, `últimas 4 semanas${dTxt ? " · " + dTxt : ""}`, spark(effWk.map(x => x.eff), "var(--teal)", true),
     `<table class="pg-tab"><tr><th>Semana</th><th>Ritmo a FC 140</th><th>Fáceis</th></tr>${effWk.slice().reverse().map(x => `<tr><td>${dlab(x.w)}</td><td>${mmss(x.eff)}</td><td>${x.n}</td></tr>`).join("")}</table>
-    <div class="pg-note">Ritmo equivalente a FC 140 nos fáceis de rua de 4,5 a 16 km (mediana por semana; passadeira fora). É a métrica de evolução do plano: mais rápido à mesma FC = mais eficiência. Relevo e calor mexem 5–10 s/km: só conta uma tendência de várias semanas. [calculado]</div>`, "chave"));
+    <div class="pg-note">Ritmo equivalente a FC 140 nos fáceis de rua (mediana por semana; passadeira fora; dos longos só os primeiros 45 minutos). É a métrica de evolução do plano: mais rápido à mesma FC = mais eficiência. Calor, sono e cansaço mexem 5–10 s/km: só conta uma tendência de várias semanas. [calculado]</div>`, "chave"));
 
   // Execução contra o prescrito
   const EX = D.execLog || [], exW = {}; EX.forEach(e => { const k = wkOf(e.d); (exW[k] = exW[k] || { n: 0, over: 0 }); exW[k].n++; if (!e.ok) exW[k].over++; });
@@ -2899,13 +2926,15 @@ function applyPlanoRows(rows) {
       ok(cellTxt(c[11])) ? "FC " + cellTxt(c[11]) + (ok(cellTxt(c[12])) ? "/" + cellTxt(c[12]) : "") : ""].filter(ok).join(" · "));
     const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
     const tS = (cellTxt(c[9]).match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/) || []).slice(1), secReal = status === "done" && tS.length ? +(tS[0] || 0) * 3600 + +tS[1] * 60 + +tS[2] : null, fcReal = status === "done" ? num(cellTxt(c[11])) : null;   // para a comparação à mesma FC
-    const kmPlan = num(cellTxt(c[5])), kmReal = status === "done" ? (num(cellTxt(c[8])) ?? 0) : null;
+    const kmFolha = num(cellTxt(c[5])), kmPlan = rest ? 0 : kmFolha;   // descanso decidido sai do alvo da semana; "Não feito" continua a contar (Nelson, 27 Dez)
+    const swap = rest && kmFolha > 0 && !/^DESCANSO/i.test(code) ? {code: hx(code), km: kmFolha} : null;   // o que estava planeado, para mostrar a troca
+    const kmReal = status === "done" ? (num(cellTxt(c[8])) ?? 0) : null;
     const dur = num(cellTxt(c[14])), durOk = dur != null && dur > 0 && !rest;   // coluna O "Tempo alvo (min)" da folha Plano (só treinos)
     const restCode = rest && !/^DESCANSO/i.test(code) ? "DESCANSO" : code;   // código cru: é o que se compara; só o que se guarda para mostrar é escapado   // sessão planeada trocada por descanso: o dia passa a descanso
     const same = PLAN.filter(x => x.iso === iso && unhx(x.code) === restCode);
     if (same.length) {
       same.forEach(x => {
-        x.status = status; x.kmPlan = kmPlan; x.kmReal = kmReal; x.secReal = secReal; x.fcReal = fcReal;
+        x.status = status; x.kmPlan = kmPlan; x.kmReal = kmReal; x.secReal = secReal; x.fcReal = fcReal; x.swap = swap;
         if (durOk) x.dur = dur;
         if (ok(km)) x.km = km;
         if (ok(ritmo)) x.ritmo = ritmo;
@@ -2917,7 +2946,7 @@ function applyPlanoRows(rows) {
       const icon = svgIcon(mode === "DESCANSO" ? "rest" : mode === "PROVA" ? "race" : mode === "PACER" ? "pacer" : mode === "TESTE" ? "test"
         : mode === "FÁCIL" ? (/^REC/i.test(code) ? "rec" : "run") : /subida|HILL|CAVALAR/i.test(tipo + " " + code) ? "hill" : "qual");
       const d = new Date(iso + "T00:00:00"), dia = hx(cellTxt(c[1])) || ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][d.getDay()];
-      PLAN.push({day: dia + " " + d.getDate(), iso, code: hx(restCode), km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, secReal, fcReal, status, icon, mode, ritmo, fc, nota, dur: durOk ? dur : null,
+      PLAN.push({day: dia + " " + d.getDate(), iso, code: hx(restCode), km: rest ? "0" : ok(km) ? km : "", kmPlan, kmReal, secReal, fcReal, status, icon, mode, ritmo, fc, nota, swap, dur: durOk ? dur : null,
         detail: Object.assign({ritmo, fc}, status === "done" && real ? {real} : {})});
     }
     n++;

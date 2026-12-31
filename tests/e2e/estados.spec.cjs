@@ -95,3 +95,16 @@ test("Semana › Calendário: o km planeado de um dia soma todas as sessões (pl
   expect(kms[6]).toBe("17 km");
   expect(kms[1]).toBe("10 km");   // um dia com uma só sessão não muda
 });
+
+test("sessão trocada por descanso: sai do alvo e o dia continua à vista em Hoje e na Semana", async ({ page }) => {
+  const plano = PLANO.map(r => r[1] === "Seg" ? ["07/12/2026", "Seg", "Descanso", "REC35", "Rodagem fácil", "6", "", "", ""] : r);
+  await openDashboard(page, { now: "2026-12-12T18:30:00", plano, semSessoes: true });
+  const hoje = await openTab(page, "hoje");
+  await expect(hoje).toContainText("Fora do alvo: REC35 (6 km), trocado por descanso.");
+  await expect(hoje.locator(".x-daybar").first().locator("s")).toHaveText("6");
+  const sem = await openTab(page, "semana");
+  expect((await sem.textContent()).replace(/\s+/g, " ")).toContain(`de ${f1c(PLANEADO - 7)} km`);
+  await expect(sem.locator(".x-calday").first()).toContainText("Troca");
+  await expect(sem.locator(".x-calday").first().locator("s")).toHaveText("6 km");
+  await expect(sem.locator("details.tlr .t").first()).toContainText("REC35 → descanso");
+});

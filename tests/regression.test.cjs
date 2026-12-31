@@ -121,3 +121,17 @@ test("longo fácil conta como fácil; longo progressivo ou específico continua 
   ]);
   assert.deepEqual(Array.from(sandbox.PLAN, x => x.mode), ["FÁCIL", "QUALIDADE", "QUALIDADE"]);
 });
+
+test("sessão trocada por descanso sai do alvo da semana e guarda a troca; não feita continua no alvo", () => {
+  sandbox.PLAN.length = 0;
+  api.applyPlanoRows([
+    planoRow({ date: "Date(2026,11,21)", status: "Descanso", code: "REC35", plan: "6", real: null }),
+    planoRow({ date: "Date(2026,11,22)", status: "Não feito", code: "EASY45-R", plan: "8.5", real: null }),
+    planoRow({ date: "Date(2026,11,23)", status: "Feito", code: "EASY40", plan: "8", real: "8.3" }),
+    planoRow({ date: "Date(2026,11,24)", status: "Descanso", code: "DESCANSO", type: "Descanso", plan: "0", real: "0" }),
+  ]);
+  const k = api.weekKm("2026-12-21");
+  assert.equal(k.plan, 16.5);
+  assert.equal(k.real, 8.3);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.PLAN.map(x => x.swap))), [{ code: "REC35", km: 6 }, null, null, null]);
+});
