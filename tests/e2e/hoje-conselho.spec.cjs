@@ -3,7 +3,7 @@ const { test, expect } = require("@playwright/test");
 const { openDashboard } = require("./helpers.cjs");
 
 const NOW = "2026-12-27T10:00:00";
-const NOTA = "Nota de teste com histórico (era EASY75, 14 km; alterado a 15 Dez): degrau para uma distância maior e mais texto que passa dos noventa.";
+const NOTA = "Nota de teste com histórico (era EASY75, 14 km; alterado a 15 Dez): degrau para uma distância maior e mais texto que passa dos noventa. Segunda frase da nota.";
 const PLANO = [
   ["26/12/2026", "Sáb", "Feito", "EASY40-R", "Fácil", "8", "4:46/km", "teto 147", "8", "00:40:00", "5:00/km", "140", "147", ""],
   ["27/12/2026", "Dom", "Planeado", "LR16-FACIL", "Longo", "16", "sem alvo de ritmo", "teto 147", null, null, null, null, null, NOTA],
