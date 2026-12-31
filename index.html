@@ -1652,9 +1652,13 @@ function foldNotes(root) {
   root.querySelectorAll(".pg-detail .pg-note:not(.pg-keep)").forEach(n => { if (n.textContent.trim().length < 120 || n.closest(".nt")) return;
     const d = document.createElement("details"); d.className = "nt"; d.innerHTML = "<summary>Como se lê</summary>"; n.replaceWith(d); d.appendChild(n); });
 }
+/* ritmo (m:ss) ou banda de ritmos num texto; o "0:30" de um tempo total ("alvo 40:30", "1:17:00") não é ritmo */
+const PACE_RE = /(?<![\d:])\d:\d{2}(?![\d:])(?:\s*[–-]\s*\d:\d{2}(?![\d:]))?/;
+/* prova com tempo total escrito no Ritmo alvo ("alvo 40:30", "meta 39:35"): mostra-se esse tempo, não o ritmo do 1.º km */
+const raceGoal = (m, txt) => m === "PROVA" ? (txt.match(/(?<![\wÀ-ÿ])(?:alvo|meta)\s+(?:sub-)?(\d{1,2}:\d{2}(?::\d{2})?)(?![\d:]|\s*(?:[–-]\s*\d|\/km))/i) || [])[1] || "" : "";
 /* tipo de sessão em palavras, pelo modo e pelo código da folha Plano */
 function qSess(x) {
-  const m = modeOf(x), c = unhx(x.code || ""), r = (String(x.ritmo || (x.detail && x.detail.ritmo) || "").match(/\d:\d{2}/) || [""])[0], f = (String(x.fc || (x.detail && x.detail.fc) || "").match(/\d{3}\s*[–-]\s*\d{3}/) || [""])[0].replace(/\s*[–-]\s*/, "–");
+  const m = modeOf(x), c = unhx(x.code || ""), r = (String(x.ritmo || (x.detail && x.detail.ritmo) || "").match(PACE_RE) || [""])[0].split(/\s*[–-]/)[0], f = (String(x.fc || (x.detail && x.detail.fc) || "").match(/\d{3}\s*[–-]\s*\d{3}/) || [""])[0].replace(/\s*[–-]\s*/, "–");
   if (m === "DESCANSO") return "Descanso";
   if (m === "PROVA") return "Prova";
   if (m === "PACER") return "Pacer" + (r ? " a " + r : "");
@@ -1801,20 +1805,20 @@ function renderHoje() {
     /* cartão fechado: resumo à vista, o texto todo abre ao tocar */
     if (done && x.kmReal > 0) return doneCardX(x, label);
     const rt0 = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fc0 = String(x.fc || (x.detail && x.detail.fc) || "");
-    const rm0 = rt0.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm0 = fc0.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+    const rm0 = rt0.match(PACE_RE), goal = raceGoal(m, rt0), fm0 = fc0.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
     const cell = (lab, val, u) => `<div><b>${val ? val + (u ? `<i>${u}</i>` : "") : "—"}</b><small>${lab}</small></div>`;
     /* tempo programado: coluna "Tempo alvo (min)" da folha Plano (x.dur), ou dur na linha S.; senão só o número do código EASY40/REC35 (nunca se inventa para os outros) */
     const durMin = (() => { if (m === "PACER" || m === "PROVA") return null; const e = x.dur != null ? x.dur : x.detail && x.detail.dur; const n = parseFloat(String(e ?? "").replace(",", ".")); if (isFinite(n) && n > 0) return Math.round(n); const mm = String(unhx(x.code) || "").match(/^(?:EASY|REC)(\d{2,3})(?!\d)/i); return mm ? +mm[1] : null; })();
-    const mrow = !done && m !== "DESCANSO" && (kmB || rm0 || fm0 || durMin) ? `<div class="x-mrow${durMin ? " x-m4" : ""}">${cell("Distância", kmB, "km")}${durMin ? cell("Tempo", String(durMin), "min") : ""}${cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
+    const mrow = !done && m !== "DESCANSO" && (kmB || goal || rm0 || fm0 || durMin) ? `<div class="x-mrow${durMin ? " x-m4" : ""}">${cell("Distância", kmB, "km")}${durMin ? cell("Tempo", String(durMin), "min") : ""}${goal ? cell("Alvo", goal, "") : cell("Ritmo", rm0 && rm0[0].replace(/\s*[–-]\s*/, "–"), "/km")}${cell("FC", fm0 && fm0[0].replace(/\s*[–-]\s*/, "–"), "bpm")}</div>` : "";
     const isT = x.iso === t, dd = daysUntil(x.iso);
     const qh = isT && x.status === "not_done" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Não realizado", "")
       : isT && done && m !== "DESCANSO" ? qa("Cumpri o treino de hoje?", dayLab(x.iso).join(" "), "Feito", "Ainda sem km na folha Plano.")
       : qa(isT ? "O que faço hoje?" : dd === 1 ? "O que faço amanhã?" : "Qual é a próxima sessão?", dayLab(x.iso).join(" "), qSess(x), "");
     let h = `<details class="x-card x-sess q-plan" data-mo="${m}"><summary>${qh}<div class="x-workout"><div class="x-ico">${x.icon || "↗"}</div><div style="flex:1;min-width:0"><div class="x-workname">${x.code}</div><span class="x-tag${tagC}">${m}${done ? " · FEITO ✓" : ""}</span>${x.nota ? `<div class="x-detail">${cut(x.nota, 90)}</div>` : ""}</div>${kmB && !mrow ? `<div class="x-skm"><b>${kmB}</b><small>km</small></div>` : ""}</div>${mrow}<div class="x-open">${done ? "ver o realizado" : "ver ritmo, FC e estrutura"} <i>›</i></div></summary><div class="x-sbody">`;
     if (done) h += (x.detail && x.detail.real ? `<div class="x-detail">${x.detail.real}</div>` : "") + execHTML(x);
-    else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(/\d:\d{2}(?:\s*[–-]\s*\d:\d{2})?/), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
+    else { const rt = String(x.ritmo || (x.detail && x.detail.ritmo) || ""), fct = String(x.fc || (x.detail && x.detail.fc) || ""), rm = rt.match(PACE_RE), fm = fct.match(/\d{3}(?:\s*[–-]\s*\d{3})?/);
       const tile = (lab, m, full, u) => `<div class="x-gt"><small>${lab}</small>${m ? `<b>${m[0].replace(/\s*[–-]\s*/, "–")}<i>${u}</i></b>` : ""}<span>${full || "—"}</span></div>`;
-      h += `<div class="x-gts">${tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
+      h += `<div class="x-gts">${goal ? tile("Alvo", [goal], rt, "") : tile("Ritmo", rm, rt, "/km")}${tile("FC", fm, fct, "bpm")}</div>${stepsHTML(x)}`; }
     if (!done && x.nota && x.nota.length > 90) h += `<div class="x-detail">${x.nota}</div>`;   // no resumo aparece cortada
     if (!done) h += `${x.rule ? ruleHTML(x.rule, "sess") : ""}${x.rule && x.rule.rows.some(a => !ruleSess(a)) ? `<button class="rl-go" data-go="semana">Notas do treinador para a semana <i>›</i></button>` : ""}`;
     return h + `</div></details>`;
